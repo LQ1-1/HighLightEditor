@@ -1,0 +1,223 @@
+#include "myqsyntaxhighlighter.h"
+
+MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlighter(parent)
+{
+    addStringTextFormat();
+    addNumberTextFormat();
+    addKeywordTextFormat();
+    addQuickMoveTextFormat();
+    addLineMoveTextFormat();
+    addCircularArcMoveTextFormat2();
+    addCircularArcMoveTextFormat3();
+}
+
+void MyQSyntaxHighlighter::addNumberTextFormat()
+{
+    HighlightRule rule;
+
+    rule.pattern = QRegularExpression("\\d+\\.?\\d*");
+
+    QTextCharFormat normalTextFormal;
+    normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
+    normalTextFormal.setForeground(QColor(24,175,134));
+
+    rule.format=normalTextFormal;
+
+    HR.push_back(rule);
+}
+
+void MyQSyntaxHighlighter::addStringTextFormat()
+{
+    QTextCharFormat normalTextFormal;
+    normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
+    normalTextFormal.setForeground(QColor(255,165,0));
+
+    HighlightRule rule;
+    rule.format=normalTextFormal;
+
+    rule.pattern=QRegularExpression("'.*'");
+    HR.push_back(rule);
+
+    rule.pattern=QRegularExpression("\".*\"");
+    HR.push_back(rule);
+
+    rule.pattern=QRegularExpression("'.*'");
+    HR.push_back(rule);
+}
+
+void MyQSyntaxHighlighter::mSetPatternFormat(QTextCharFormat &f1,HighlightRule &r1,QTextCharFormat &f2,HighlightRule &r2,QString &Keyword,QColor &color1,QColor &color2)
+{
+    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f1.setForeground(color1);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression(Keyword+"(?=\\d+)");
+
+    HR.push_back(r1);
+
+    f2.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f2.setForeground(color2);
+
+    r2.format=f2;
+    r2.pattern=QRegularExpression("(?<="+Keyword+")\\d+");
+    HR.push_back(r2);
+}
+
+void MyQSyntaxHighlighter::addKeywordTextFormat()
+{
+    //-----------------------------------------X 100-------------------------------------//
+
+    QTextCharFormat f1;
+    HighlightRule r1;
+    QTextCharFormat f2;
+    HighlightRule r2;
+    QString Keyword="X";
+    QColor color1(245, 220, 228);
+    QColor color2(180, 190, 150);
+    mSetPatternFormat(f1,r1,f2,r2,Keyword,color1,color2);
+
+    //-----------------------------------------Y 100-------------------------------------//
+
+    QTextCharFormat f3;
+    HighlightRule r3;
+    QTextCharFormat f4;
+    HighlightRule r4;
+    QString Keyword2="Y";
+    QColor c3(245, 235, 215),c4(160, 175, 190);
+    mSetPatternFormat(f3,r3,f4,r4,Keyword2,c3,c4);
+
+    //-----------------------------------------Z 100-------------------------------------//
+
+    QTextCharFormat f5;
+    HighlightRule r5;
+    QTextCharFormat f6;
+    HighlightRule r6;
+    QString Keyword3="Z";
+    QColor c5(240, 220, 160),c6(180, 170, 190);
+    mSetPatternFormat(f5,r5,f6,r6,Keyword3,c5,c6);
+
+    //-----------------------------------------A 100-------------------------------------//
+
+    QTextCharFormat f7;
+    HighlightRule r7;
+    QTextCharFormat f8;
+    HighlightRule r8;
+    QString Keyword4="A";
+    QColor c7(200, 230, 220),c8(220, 160, 140);
+    mSetPatternFormat(f7,r7,f8,r8,Keyword4,c7,c8);
+
+    //-----------------------------------------B 100-------------------------------------//
+
+    QTextCharFormat f9;
+    HighlightRule r9;
+    QTextCharFormat f10;
+    HighlightRule r10;
+    QString Keyword5="B";
+    QColor c9(225, 210, 180),c10(190, 220, 225);
+    mSetPatternFormat(f9,r9,f10,r10,Keyword5,c9,c10);
+
+    //-----------------------------------------C 100-------------------------------------//
+
+    QTextCharFormat f11;
+    HighlightRule r11;
+    QTextCharFormat f12;
+    HighlightRule r12;
+    QString Keyword6="C";
+    QColor c11(200, 190, 210),c12(200, 190, 210);
+    mSetPatternFormat(f11,r11,f12,r12,Keyword6,c11,c12);
+
+    //-----------------------------------------TOOL 100-------------------------------------//
+
+    QTextCharFormat f13;
+    HighlightRule r13;
+    QTextCharFormat f14;
+    HighlightRule r14;
+    QString Keyword7="TOOL";
+    QColor c13(135, 206, 235);
+
+    f13.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f13.setForeground(c13);
+
+    r13.format=f13;
+    r13.pattern=QRegularExpression(Keyword7+"(?="+" CALL"+")");
+
+    HR.push_back(r13);
+}
+
+void MyQSyntaxHighlighter::addQuickMoveTextFormat()
+{
+    QString Keyword="G0";
+
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f1.setForeground(QColor(100, 100, 100));
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addLineMoveTextFormat()
+{
+    QString Keyword="G1";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f1.setForeground(QColor(230, 150, 130));
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addCircularArcMoveTextFormat2()
+{
+    QString Keyword="G2";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f1.setForeground(QColor(165, 180, 195));
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addCircularArcMoveTextFormat3()
+{
+    QString Keyword="G3";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    f1.setForeground(QColor(150, 220, 200));
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::highlightBlock(const QString &text)
+{
+    for(auto &e:HR)
+    {
+        QRegularExpression reg(e.pattern);
+        QRegularExpressionMatch match;
+        int offset=0;
+        while((match=reg.match(text,offset)).hasMatch())
+        {
+            int start=match.capturedStart(0);
+            int length=match.capturedLength(0);
+            setFormat(start,length,e.format);
+            offset=start+length;
+        }
+    }
+}

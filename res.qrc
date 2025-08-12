@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/fileicon.png</file>
+        <file>assets/saveicon.png</file>
+        <file>assets/othersaveicon.png</file>
+        <file>assets/optionicon.png</file>
+        <file>assets/copyicon.png</file>
+        <file>assets/cuticon.png</file>
+        <file>assets/pasteicon.png</file>
+        <file>assets/redoicon.png</file>
+        <file>assets/saveicon2.png</file>
+        <file>assets/withdrawicon.png</file>
+    </qresource>
+</RCC>

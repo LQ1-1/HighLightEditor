@@ -1,0 +1,45 @@
+#ifndef MYQSYNTAXHIGHLIGHTER_H
+#define MYQSYNTAXHIGHLIGHTER_H
+
+#include <QObject>
+#include<QRegularExpression>
+#include<QTextCharFormat>
+#include<QSyntaxHighlighter>
+#include<vector>
+
+class MyQSyntaxHighlighter:public QSyntaxHighlighter
+{
+public:
+    explicit MyQSyntaxHighlighter(QTextDocument *parent=nullptr);
+
+    void highlightBlock(const QString &text)override;
+
+    QString mFontFamily="Consolas";
+    int mFontSize=12;
+
+    struct HighlightRule
+    {
+        QRegularExpression pattern;
+        QTextCharFormat format;
+    };
+
+    void mSetPatternFormat(QTextCharFormat &f1,HighlightRule &r1,QTextCharFormat &f2,HighlightRule &r2,QString &Keyword,QColor &color,QColor &color2);
+
+    std::vector<HighlightRule>HR;
+
+    void addNumberTextFormat();
+
+    void addStringTextFormat();
+
+    void addKeywordTextFormat();
+
+    void addQuickMoveTextFormat();
+
+    void addLineMoveTextFormat();
+
+    void addCircularArcMoveTextFormat2();
+
+    void addCircularArcMoveTextFormat3();
+};
+
+#endif // MYQSYNTAXHIGHLIGHTER_H

@@ -1,0 +1,376 @@
+#include "highlighteditor.h"
+#include "ui_highlighteditor.h"
+#include<QMenuBar>
+#include<QToolBar>
+#include<QAction>
+#include<QDebug>
+#include<QFileDialog>
+#include<QFile>
+#include<QMessageBox>
+#include<QTextBlock>
+#include<QScrollBar>
+
+HighLightEditor::HighLightEditor(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::HighLightEditor)
+{
+    ui->setupUi(this);
+
+    this->clipboard=QApplication::clipboard();
+
+    Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());
+
+
+    connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);
+
+    //同步滚动
+    connect(ui->textEdit->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textEditScroll);
+    connect(ui->textBrowser->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textBrowserScroll);
+
+    //this->setCentralWidget(ui->widget);
+    //this->setCentralWidget(ui->textEdit);
+    ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    QSizePolicy policy = ui->textBrowser->sizePolicy();
+    policy.setHorizontalPolicy(QSizePolicy::Maximum);
+    ui->textBrowser->setSizePolicy(policy);
+    ui->textBrowser->setMinimumWidth(10);
+    ui->textBrowser->setMaximumWidth(50);
+
+    //添加菜单选项
+    QMenu * fileMenu= this->menuBar()->addMenu("文件");
+
+    QMenu * editMenu=this->menuBar()->addMenu("编辑");
+
+    QMenu * viewMenu=this->menuBar()->addMenu("视图");
+
+    QMenu * toolMenu=this->menuBar()->addMenu("工具");
+
+    //图标栏目
+    QToolBar * fileToolBar=this->addToolBar("文件");
+
+    //----------------------------------文件栏目------------------------------------//
+
+    //该栏目的操作（打开文件）
+    QAction * openfile=new QAction(QIcon(":/assets/fileicon.png"),"打开文件");
+    openfile->setShortcut(QKeySequence::Open);
+    connect(openfile,&QAction::triggered,this,&HighLightEditor::openFile);
+    fileMenu->addAction(openfile);
+    fileToolBar->addAction(openfile);
+
+    //保存文件
+    QAction * savefile=new QAction(QIcon(":/assets/saveicon.png"),"保存文件");
+    savefile->setShortcut(QKeySequence::Save);
+    connect(savefile,&QAction::triggered,this,&HighLightEditor::saveFile);
+    fileMenu->addAction(savefile);
+    fileToolBar->addAction(savefile);
+
+    //另存文件
+    QAction *savefileas=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件");
+    savefileas->setShortcut(QKeySequence::SaveAs);
+    connect(savefileas,&QAction::triggered,this,&HighLightEditor::saveFileas);
+    fileMenu->addAction(savefileas);
+    fileToolBar->addAction(savefileas);
+
+    //----------------------------------文件栏目------------------------------------//
+
+    //----------------------------------编辑栏目------------------------------------//
+    //撤销
+    QAction * withdraw=new QAction(QIcon(":/assets/withdrawicon.png"),"撤销");
+    withdraw->setShortcut(QKeySequence::Undo);
+    connect(withdraw,&QAction::triggered,this,&HighLightEditor::withdraw);
+    editMenu->addAction(withdraw);
+
+    //重做
+    QAction * redo=new QAction(QIcon(":/assets/redoicon.png"),"重做");
+    redo->setShortcut(QKeySequence::Redo);
+    connect(redo,&QAction::triggered,this,&HighLightEditor::redo);
+    editMenu->addAction(redo);
+
+    //剪切
+    QAction * cut=new QAction(QIcon(":/assets/cuticon.png"),"剪切");
+    cut->setShortcut(QKeySequence::Cut);
+    connect(cut,&QAction::triggered,this,&HighLightEditor::cut);
+    editMenu->addAction(cut);
+
+    //复制
+    QAction * copy=new QAction(QIcon(":/assets/copyicon.png"),"复制");
+    copy->setShortcut(QKeySequence::Copy);
+    connect(copy,&QAction::triggered,this,&HighLightEditor::copy);
+    editMenu->addAction(copy);
+
+    QAction * paste=new QAction(QIcon(":/assets/pasteicon.png"),"粘贴");
+    paste->setShortcut(QKeySequence::Paste);
+    connect(paste,&QAction::triggered,this,&HighLightEditor::paste);
+    editMenu->addAction(paste);
+
+    //----------------------------------编辑栏目------------------------------------//
+
+    //----------------------------------视图栏目------------------------------------//
+    //----------------------------------视图栏目------------------------------------//
+
+    //----------------------------------工具栏目------------------------------------//
+
+    QAction * option=new QAction(QIcon(":/assets/optionicon.png"),"选项");
+    option->setShortcut(Qt::Key_O);
+    connect(option,&QAction::triggered,this,&HighLightEditor::option);
+    toolMenu->addAction(option);
+
+    //----------------------------------工具栏目------------------------------------//
+
+
+
+
+    ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
+    ui->horizontalLayout->setSpacing(0); // 部件间间距
+    ui->centralwidget->setLayout(ui->horizontalLayout);
+
+
+
+    setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
+}
+
+HighLightEditor::~HighLightEditor()
+{
+    delete ui;
+}
+
+void HighLightEditor::openFile()
+{
+    //获取文件（绝对路径）
+    QString fileName=QFileDialog::getOpenFileName(this,"select a document");
+    qDebug()<<"路径 : "<<fileName;
+    if(fileName.size()>0)
+    {
+        InfoRefined(fileName);
+        // qDebug()<<this->FilePath<<" "<<this->FileName<<" "<<this->FileType;
+    }
+
+    QFile fileopen(fileName);
+    if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(fileName).arg(fileopen.errorString()));
+        return ;
+    }
+
+    QTextStream loadin(&fileopen);
+    loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+    QString context=loadin.readAll();//读取文件中的内容
+
+    fileopen.close();
+    ui->textEdit->setText(context);
+
+    QFont font(this->mFontFamily,this->mFontSize);
+    ui->textEdit->setFont(font);
+
+    QFont bfont(this->mFontFamily,this->mFontSize);
+    ui->textBrowser->setFont(bfont);
+}
+
+void HighLightEditor::saveFile()
+{
+    if(this->FilePath.size()==0)
+    {
+        //没有默认路径就当做Save As
+        saveFileas();
+    }
+    else
+    {
+        //覆盖掉原来的内容
+        QFile fileopen(this->FilePath);
+        if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(this->FilePath).arg(fileopen.errorString()));
+            return ;
+        }
+
+        QTextStream writein(&fileopen);
+        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
+        QString text=ui->textEdit->toPlainText();
+
+        writein<<text;
+        fileopen.close();
+    }
+}
+
+void HighLightEditor::saveFileas()
+{
+    QString filename= QFileDialog::getSaveFileName(this,"select a path","text");
+    // qDebug()<<"路径 : "<<filename;
+    bool TypeExist=FileTypeCheck(filename);
+    if(TypeExist==false)
+    {
+        if(this->FileType.size()==0)
+        {
+            filename+=".txt";
+        }
+        else
+        {
+            filename+=+"."+this->FileType;
+        }
+    }
+
+    QFile fileopen(filename);
+    if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(filename).arg(fileopen.errorString()));
+        return ;
+    }
+
+    QTextStream writein(&fileopen);
+    writein.setEncoding(QStringConverter::Utf8);//设置编码方式
+    QString text=ui->textEdit->toPlainText();
+
+    writein<<text;
+    fileopen.close();
+}
+
+void HighLightEditor::withdraw()
+{
+    ui->textEdit->undo();
+}
+
+void HighLightEditor::redo()
+{
+    ui->textEdit->redo();
+}
+
+void HighLightEditor::cut()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString selectedtext=temptextedit->textCursor().selectedText();
+    if(selectedtext.size()>0)
+    {
+        clipboard->setText(selectedtext);
+        temptextedit->textCursor().removeSelectedText();
+    }
+}
+
+void HighLightEditor::copy()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString selectedtext=temptextedit->textCursor().selectedText();
+    if(selectedtext.size()>0)
+    {
+        clipboard->setText(selectedtext);
+    }
+}
+
+void HighLightEditor::paste()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString text=clipboard->text();
+    if(text.size()>0)
+    {
+        temptextedit->insertPlainText(text);
+    }
+}
+
+void HighLightEditor::option()
+{
+
+}
+
+void HighLightEditor::InfoRefined(QString &fullstr)
+{
+    this->FilePath=fullstr;
+
+    QString Copy=fullstr;
+    MyStringReverse(Copy);
+
+    // qDebug()<<"Copy : "<<Copy;
+
+    QString filetype="";
+    QString filename="";
+
+    bool transfer=false;
+    for(int i=0;i<Copy.size();i++)
+    {
+        if(Copy[i]=='.')
+        {
+            transfer=true;
+            continue;
+        }
+        if(Copy[i]=='/')
+        {
+            break;
+        }
+
+        if(transfer==false)
+        {
+            filetype+=Copy[i];
+            continue;
+        }
+        if(transfer==true)
+        {
+            filename+=Copy[i];
+            continue;
+        }
+    }
+
+    MyStringReverse(filetype);
+    MyStringReverse(filename);
+    this->FileName=filename;
+    this->FileType=filetype;
+
+}
+
+bool HighLightEditor::FileTypeCheck(QString &fullstr)
+{
+    QString Copy=fullstr;
+    MyStringReverse(Copy);
+
+    QString file="";
+    for(int i=0;i<Copy.size();i++)
+    {
+        if(Copy[i]=='/')
+        {
+            break;
+        }
+        else
+        {
+            file+=Copy[i];
+        }
+    }
+
+    int p=file.indexOf('.');
+    if(p<0)
+    {
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
+void HighLightEditor::lineNumberIndicator()
+{
+    QFont font(this->mFontFamily,this->mFontSize);
+    ui->textEdit->setFont(font);
+
+    QFont bfont(this->mFontFamily,this->mFontSize);
+    ui->textBrowser->setFont(bfont);
+
+    int lineCount=ui->textEdit->document()->lineCount();
+    //qDebug()<<lineCount;
+    QString text="";
+    for(int i=0;i<lineCount;i++)
+    {
+        text+=QString::number(i+1)+"\n";
+    }
+    ui->textBrowser->setMaximumWidth(25+QString::number(lineCount).length()*8);
+    ui->textBrowser->setText(text);
+}
+
+void HighLightEditor::textEditScroll()
+{
+    ui->textBrowser->verticalScrollBar()->setValue(ui->textEdit->verticalScrollBar()->value());
+}
+
+void HighLightEditor::textBrowserScroll()
+{
+ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
+}
