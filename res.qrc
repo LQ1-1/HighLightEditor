@@ -10,5 +10,7 @@
         <file>assets/redoicon.png</file>
         <file>assets/saveicon2.png</file>
         <file>assets/withdrawicon.png</file>
+        <file>assets/windowicon.png</file>
+        <file>assets/searchicon.png</file>
     </qresource>
 </RCC>

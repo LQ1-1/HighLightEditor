@@ -10,6 +10,7 @@
 #define UI_HIGHLIGHTEDITOR_H
 
 #include <QtCore/QVariant>
+#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QMainWindow>
@@ -34,12 +35,15 @@ public:
     {
         if (HighLightEditor->objectName().isEmpty())
             HighLightEditor->setObjectName("HighLightEditor");
-        HighLightEditor->resize(679, 510);
+        HighLightEditor->resize(993, 684);
+        QIcon icon;
+        icon.addFile(QString::fromUtf8(":/assets/windowicon.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        HighLightEditor->setWindowIcon(icon);
         centralwidget = new QWidget(HighLightEditor);
         centralwidget->setObjectName("centralwidget");
         horizontalLayoutWidget = new QWidget(centralwidget);
         horizontalLayoutWidget->setObjectName("horizontalLayoutWidget");
-        horizontalLayoutWidget->setGeometry(QRect(20, 50, 621, 371));
+        horizontalLayoutWidget->setGeometry(QRect(10, 50, 971, 601));
         horizontalLayout = new QHBoxLayout(horizontalLayoutWidget);
         horizontalLayout->setObjectName("horizontalLayout");
         horizontalLayout->setContentsMargins(0, 0, 0, 0);
@@ -56,7 +60,7 @@ public:
         HighLightEditor->setCentralWidget(centralwidget);
         menubar = new QMenuBar(HighLightEditor);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 679, 21));
+        menubar->setGeometry(QRect(0, 0, 993, 21));
         HighLightEditor->setMenuBar(menubar);
 
         retranslateUi(HighLightEditor);
@@ -66,7 +70,7 @@ public:
 
     void retranslateUi(QMainWindow *HighLightEditor)
     {
-        HighLightEditor->setWindowTitle(QCoreApplication::translate("HighLightEditor", "HighLightEditor", nullptr));
+        HighLightEditor->setWindowTitle(QCoreApplication::translate("HighLightEditor", "MyEditor", nullptr));
     } // retranslateUi
 
 };

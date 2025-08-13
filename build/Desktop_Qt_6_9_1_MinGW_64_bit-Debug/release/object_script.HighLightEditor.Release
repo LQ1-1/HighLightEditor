@@ -1,0 +1,13 @@
+release/MySmallTools.o
+release/fontfamilywidget.o
+release/main.o
+release/highlighteditor.o
+release/myqsyntaxhighlighter.o
+release/option.o
+release/palette.o
+release/textfont.o
+release/qrc_res.o
+release/moc_fontfamilywidget.o
+release/moc_highlighteditor.o
+release/moc_option.o
+release/moc_textfont.o

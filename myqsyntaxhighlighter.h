@@ -5,12 +5,16 @@
 #include<QRegularExpression>
 #include<QTextCharFormat>
 #include<QSyntaxHighlighter>
-#include<vector>
+#include"textfont.h"
+#include"palette.h"
+
+extern TEXTFONT * SOUL;
 
 class MyQSyntaxHighlighter:public QSyntaxHighlighter
 {
 public:
     explicit MyQSyntaxHighlighter(QTextDocument *parent=nullptr);
+    void TextFormatChange();
 
     void highlightBlock(const QString &text)override;
 

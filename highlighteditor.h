@@ -3,8 +3,12 @@
 
 #include <QMainWindow>
 #include<QClipboard>
+#include"textfont.h"
 #include"myqsyntaxhighlighter.h"
 #include"MySmallTools.h"
+#include"option.h"
+
+extern TEXTFONT * SOUL;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -40,13 +44,13 @@ public:
     void copy();
     void paste();
 
-    void option();
+    void optionact();
 
     MyQSyntaxHighlighter * Highlighter=nullptr;
 
     //默认字体是Consolas,字号是12
-    QString mFontFamily="Consolas";
-    int mFontSize=12;
+    // QString mFontFamily="Consolas";
+    // int mFontSize=12;
 
 private:
     Ui::HighLightEditor *ui;

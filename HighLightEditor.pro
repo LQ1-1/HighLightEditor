@@ -10,19 +10,27 @@ CONFIG += c++17
 
 SOURCES += \
     MySmallTools.cpp \
+    fontfamilywidget.cpp \
     main.cpp \
     highlighteditor.cpp \
     myqsyntaxhighlighter.cpp \
-    palette.cpp
+    option.cpp \
+    palette.cpp \
+    textfont.cpp
 
 HEADERS += \
     MySmallTools.h \
+    fontfamilywidget.h \
     highlighteditor.h \
     myqsyntaxhighlighter.h \
-    palette.h
+    option.h \
+    palette.h \
+    textfont.h
 
 FORMS += \
-    highlighteditor.ui
+    fontfamilywidget.ui \
+    highlighteditor.ui \
+    option.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

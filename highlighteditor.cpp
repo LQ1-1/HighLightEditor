@@ -9,6 +9,7 @@
 #include<QMessageBox>
 #include<QTextBlock>
 #include<QScrollBar>
+#include"option.h"
 
 HighLightEditor::HighLightEditor(QWidget *parent)
     : QMainWindow(parent)
@@ -16,9 +17,9 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 {
     ui->setupUi(this);
 
-    this->clipboard=QApplication::clipboard();
+    this->clipboard=QApplication::clipboard();//剪切板
 
-    Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());
+    Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
 
 
     connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);
@@ -33,7 +34,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     QSizePolicy policy = ui->textBrowser->sizePolicy();
     policy.setHorizontalPolicy(QSizePolicy::Maximum);
     ui->textBrowser->setSizePolicy(policy);
-    ui->textBrowser->setMinimumWidth(10);
+    ui->textBrowser->setMinimumWidth(10);//设置行标指示器的宽度
     ui->textBrowser->setMaximumWidth(50);
 
     //添加菜单选项
@@ -110,22 +111,25 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //----------------------------------工具栏目------------------------------------//
 
-    QAction * option=new QAction(QIcon(":/assets/optionicon.png"),"选项");
-    option->setShortcut(Qt::Key_O);
-    connect(option,&QAction::triggered,this,&HighLightEditor::option);
-    toolMenu->addAction(option);
+    QAction * optionact=new QAction(QIcon(":/assets/optionicon.png"),"选项");
+    optionact->setShortcut(Qt::Key_O);
+    connect(optionact,&QAction::triggered,this,&HighLightEditor::optionact);
+    toolMenu->addAction(optionact);
+    fileToolBar->addAction(optionact);
 
     //----------------------------------工具栏目------------------------------------//
 
 
 
 
+    //layout自适应窗口变化
     ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
     ui->horizontalLayout->setSpacing(0); // 部件间间距
     ui->centralwidget->setLayout(ui->horizontalLayout);
 
 
 
+    setStyleSheet("background - color: white;");
     setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 }
 
@@ -159,10 +163,10 @@ void HighLightEditor::openFile()
     fileopen.close();
     ui->textEdit->setText(context);
 
-    QFont font(this->mFontFamily,this->mFontSize);
+    QFont font(SOUL->mFontFamily,SOUL->mFontSize);
     ui->textEdit->setFont(font);
 
-    QFont bfont(this->mFontFamily,this->mFontSize);
+    QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
     ui->textBrowser->setFont(bfont);
 }
 
@@ -268,9 +272,11 @@ void HighLightEditor::paste()
     }
 }
 
-void HighLightEditor::option()
+void HighLightEditor::optionact()
 {
-
+    option * optionwindow_s=new option(this);
+    optionwindow_s->setWindowModality(Qt::ApplicationModal);
+    optionwindow_s->show();
 }
 
 void HighLightEditor::InfoRefined(QString &fullstr)
@@ -348,10 +354,10 @@ bool HighLightEditor::FileTypeCheck(QString &fullstr)
 
 void HighLightEditor::lineNumberIndicator()
 {
-    QFont font(this->mFontFamily,this->mFontSize);
+    QFont font(SOUL->mFontFamily,SOUL->mFontSize);
     ui->textEdit->setFont(font);
 
-    QFont bfont(this->mFontFamily,this->mFontSize);
+    QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
     ui->textBrowser->setFont(bfont);
 
     int lineCount=ui->textEdit->document()->lineCount();

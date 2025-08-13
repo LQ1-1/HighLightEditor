@@ -1,0 +1,13 @@
+debug/MySmallTools.o
+debug/fontfamilywidget.o
+debug/main.o
+debug/highlighteditor.o
+debug/myqsyntaxhighlighter.o
+debug/option.o
+debug/palette.o
+debug/textfont.o
+debug/qrc_res.o
+debug/moc_fontfamilywidget.o
+debug/moc_highlighteditor.o
+debug/moc_option.o
+debug/moc_textfont.o

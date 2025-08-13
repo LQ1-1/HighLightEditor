@@ -9,8 +9,28 @@ MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlig
     addLineMoveTextFormat();
     addCircularArcMoveTextFormat2();
     addCircularArcMoveTextFormat3();
+
+    connect(SOUL,&TEXTFONT::HighLightStyleChange,this,&MyQSyntaxHighlighter::TextFormatChange);
 }
 
+void MyQSyntaxHighlighter::TextFormatChange()
+{
+    while(this->HR.size()>0)
+    {
+        HR.pop_back();
+    }
+    addStringTextFormat();
+    addNumberTextFormat();
+    addKeywordTextFormat();
+    addQuickMoveTextFormat();
+    addLineMoveTextFormat();
+    addCircularArcMoveTextFormat2();
+    addCircularArcMoveTextFormat3();
+
+    rehighlight();
+}
+
+//Palette[SOUL.mHighlightstyle][MAP[std::tring]]
 void MyQSyntaxHighlighter::addNumberTextFormat()
 {
     HighlightRule rule;
@@ -19,7 +39,8 @@ void MyQSyntaxHighlighter::addNumberTextFormat()
 
     QTextCharFormat normalTextFormal;
     normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
-    normalTextFormal.setForeground(QColor(24,175,134));
+    // normalTextFormal.setForeground(QColor(24,175,134));
+    normalTextFormal.setForeground(Palette[SOUL->mHighlightstyle][MAP["NUM"]]);
 
     rule.format=normalTextFormal;
 
@@ -30,7 +51,8 @@ void MyQSyntaxHighlighter::addStringTextFormat()
 {
     QTextCharFormat normalTextFormal;
     normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
-    normalTextFormal.setForeground(QColor(255,165,0));
+    // normalTextFormal.setForeground(QColor(255,165,0));
+    normalTextFormal.setForeground(Palette[SOUL->mHighlightstyle][MAP["STRING"]]);
 
     HighlightRule rule;
     rule.format=normalTextFormal;
@@ -72,8 +94,12 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f2;
     HighlightRule r2;
     QString Keyword="X";
-    QColor color1(245, 220, 228);
-    QColor color2(180, 190, 150);
+    // QColor color1(245, 220, 228);
+    // QColor color2(180, 190, 150);
+
+    QColor color1=Palette[SOUL->mHighlightstyle][MAP["X"]];
+    QColor color2=Palette[SOUL->mHighlightstyle][MAP["XP"]];
+
     mSetPatternFormat(f1,r1,f2,r2,Keyword,color1,color2);
 
     //-----------------------------------------Y 100-------------------------------------//
@@ -83,7 +109,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f4;
     HighlightRule r4;
     QString Keyword2="Y";
-    QColor c3(245, 235, 215),c4(160, 175, 190);
+    QColor c3=Palette[SOUL->mHighlightstyle][MAP["Y"]],c4=Palette[SOUL->mHighlightstyle][MAP["YP"]];
     mSetPatternFormat(f3,r3,f4,r4,Keyword2,c3,c4);
 
     //-----------------------------------------Z 100-------------------------------------//
@@ -93,7 +119,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f6;
     HighlightRule r6;
     QString Keyword3="Z";
-    QColor c5(240, 220, 160),c6(180, 170, 190);
+    QColor c5=Palette[SOUL->mHighlightstyle][MAP["Z"]],c6=Palette[SOUL->mHighlightstyle][MAP["ZP"]];
     mSetPatternFormat(f5,r5,f6,r6,Keyword3,c5,c6);
 
     //-----------------------------------------A 100-------------------------------------//
@@ -103,7 +129,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f8;
     HighlightRule r8;
     QString Keyword4="A";
-    QColor c7(200, 230, 220),c8(220, 160, 140);
+    QColor c7=Palette[SOUL->mHighlightstyle][MAP["A"]],c8=Palette[SOUL->mHighlightstyle][MAP["AP"]];
     mSetPatternFormat(f7,r7,f8,r8,Keyword4,c7,c8);
 
     //-----------------------------------------B 100-------------------------------------//
@@ -113,7 +139,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f10;
     HighlightRule r10;
     QString Keyword5="B";
-    QColor c9(225, 210, 180),c10(190, 220, 225);
+    QColor c9=Palette[SOUL->mHighlightstyle][MAP["B"]],c10=Palette[SOUL->mHighlightstyle][MAP["BP"]];
     mSetPatternFormat(f9,r9,f10,r10,Keyword5,c9,c10);
 
     //-----------------------------------------C 100-------------------------------------//
@@ -123,7 +149,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f12;
     HighlightRule r12;
     QString Keyword6="C";
-    QColor c11(200, 190, 210),c12(200, 190, 210);
+    QColor c11=Palette[SOUL->mHighlightstyle][MAP["C"]],c12=Palette[SOUL->mHighlightstyle][MAP["CP"]];
     mSetPatternFormat(f11,r11,f12,r12,Keyword6,c11,c12);
 
     //-----------------------------------------TOOL 100-------------------------------------//
@@ -133,7 +159,7 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QTextCharFormat f14;
     HighlightRule r14;
     QString Keyword7="TOOL";
-    QColor c13(135, 206, 235);
+    QColor c13=Palette[SOUL->mHighlightstyle][MAP["TOOL"]];
 
     f13.setFont(QFont(this->mFontFamily,this->mFontSize));
     f13.setForeground(c13);
@@ -152,7 +178,8 @@ void MyQSyntaxHighlighter::addQuickMoveTextFormat()
     HighlightRule r1;
 
     f1.setFont(QFont(this->mFontFamily,this->mFontSize));
-    f1.setForeground(QColor(100, 100, 100));
+    //f1.setForeground(QColor(100, 100, 100));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G0"]]);
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
@@ -167,7 +194,8 @@ void MyQSyntaxHighlighter::addLineMoveTextFormat()
     HighlightRule r1;
 
     f1.setFont(QFont(this->mFontFamily,this->mFontSize));
-    f1.setForeground(QColor(230, 150, 130));
+    // f1.setForeground(QColor(230, 150, 130));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G1"]]);
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
@@ -182,7 +210,8 @@ void MyQSyntaxHighlighter::addCircularArcMoveTextFormat2()
     HighlightRule r1;
 
     f1.setFont(QFont(this->mFontFamily,this->mFontSize));
-    f1.setForeground(QColor(165, 180, 195));
+    // f1.setForeground(QColor(165, 180, 195));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G2"]]);
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
@@ -197,7 +226,8 @@ void MyQSyntaxHighlighter::addCircularArcMoveTextFormat3()
     HighlightRule r1;
 
     f1.setFont(QFont(this->mFontFamily,this->mFontSize));
-    f1.setForeground(QColor(150, 220, 200));
+    // f1.setForeground(QColor(150, 220, 200));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G2"]]);
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
