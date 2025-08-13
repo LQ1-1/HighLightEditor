@@ -26,7 +26,7 @@
     <string>字体(F):</string>
    </property>
   </widget>
-  <widget class="QFontComboBox" name="fontComboBox">
+  <widget class="QFontComboBox" name="fontComboBox_fontfamily">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -49,7 +49,7 @@
     <string>大小(S):</string>
    </property>
   </widget>
-  <widget class="QComboBox" name="comboBox">
+  <widget class="QComboBox" name="comboBox_fontsize">
    <property name="geometry">
     <rect>
      <x>210</x>
@@ -164,7 +164,7 @@
     </property>
    </item>
   </widget>
-  <widget class="QCheckBox" name="cbh_bold">
+  <widget class="QCheckBox" name="chb_bold">
    <property name="geometry">
     <rect>
      <x>200</x>

@@ -17,16 +17,25 @@ public:
     explicit TEXTFONT(QObject *parent = nullptr);
     ~TEXTFONT();
 
+    bool mBold;
+    bool mLean;
+    bool mUnderline;
+    bool mEliminateline;
     int mHighlightstyle;
     QString mFontFamily;
     int mFontSize;
 
     void setTextEditText(QTextEdit &textedit,QTextBrowser &textbrowser);
+
+    void Coverup(const TEXTFONT &OTHER);
 signals:
     void HighLightStyleChange();
+
+    void FontChange();
 };
 
 extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 
 #endif // TEXTFONT_H

@@ -21,6 +21,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
 
+    connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);
 
     connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);
 
@@ -277,6 +278,28 @@ void HighLightEditor::optionact()
     option * optionwindow_s=new option(this);
     optionwindow_s->setWindowModality(Qt::ApplicationModal);
     optionwindow_s->show();
+}
+
+void HighLightEditor::TextFontChange()
+{
+    //textedit里面要变
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+
+    newFont.setItalic(SOUL->mLean);
+
+    newFont.setUnderline(SOUL->mUnderline);
+
+    ui->textEdit->setFont(newFont);
+
+    QTextCharFormat newFormat;
+    newFormat.setFont(newFont);
+
+    newFormat.setFontStrikeOut(SOUL->mEliminateline);
+
+    ui->textEdit->setCurrentCharFormat(newFormat);
+    //行标指示器里的也要变
+    ui->textBrowser->setFont(newFont);
 }
 
 void HighLightEditor::InfoRefined(QString &fullstr)

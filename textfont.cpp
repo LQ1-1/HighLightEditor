@@ -2,6 +2,10 @@
 
 TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
 {
+    this->mBold=false;
+    this->mLean=false;
+    this->mUnderline=false;
+    this->mEliminateline=false;
     this->mHighlightstyle=0;
     this->mFontFamily="Consolas";
     this->mFontSize=12;
@@ -19,4 +23,15 @@ void TEXTFONT::setTextEditText(QTextEdit &textedit,QTextBrowser &textbrowser)
     QFont font(this->mFontFamily,mFontSize);
     textedit.setFont(font);
     textbrowser.setFont(font);
+}
+
+void TEXTFONT::Coverup(const TEXTFONT &OTHER)
+{
+    this->mBold=OTHER.mBold;
+    this->mLean=OTHER.mLean;
+    this->mUnderline=OTHER.mUnderline;
+    this->mEliminateline=OTHER.mEliminateline;
+    this->mHighlightstyle=OTHER.mHighlightstyle;
+    this->mFontFamily=OTHER.mFontFamily;
+    this->mFontSize=OTHER.mFontSize;
 }

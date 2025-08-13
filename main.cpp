@@ -3,6 +3,7 @@
 #include"textfont.h"
 
 TEXTFONT * SOUL=nullptr;
+TEXTFONT NEW_FONT;
 
 //关键词设置高亮的编辑器
 int main(int argc, char *argv[])

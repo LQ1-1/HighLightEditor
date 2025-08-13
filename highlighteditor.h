@@ -9,6 +9,7 @@
 #include"option.h"
 
 extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +22,8 @@ class HighLightEditor : public QMainWindow
     Q_OBJECT
 
 public:
+    void TextFontChange();
+
     QClipboard * clipboard;
 
     QString FilePath="";

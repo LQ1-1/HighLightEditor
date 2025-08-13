@@ -38,7 +38,17 @@ void MyQSyntaxHighlighter::addNumberTextFormat()
     rule.pattern = QRegularExpression("\\d+\\.?\\d*");
 
     QTextCharFormat normalTextFormal;
-    normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    normalTextFormal.setFont(newFont);
+    normalTextFormal.setFontStrikeOut(SOUL->mEliminateline);
+
+
     // normalTextFormal.setForeground(QColor(24,175,134));
     normalTextFormal.setForeground(Palette[SOUL->mHighlightstyle][MAP["NUM"]]);
 
@@ -50,8 +60,17 @@ void MyQSyntaxHighlighter::addNumberTextFormat()
 void MyQSyntaxHighlighter::addStringTextFormat()
 {
     QTextCharFormat normalTextFormal;
-    normalTextFormal.setFont(QFont(this->mFontFamily,this->mFontSize));
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    normalTextFormal.setFont(newFont);
+    normalTextFormal.setFontStrikeOut(SOUL->mEliminateline);
     // normalTextFormal.setForeground(QColor(255,165,0));
+
     normalTextFormal.setForeground(Palette[SOUL->mHighlightstyle][MAP["STRING"]]);
 
     HighlightRule rule;
@@ -69,7 +88,15 @@ void MyQSyntaxHighlighter::addStringTextFormat()
 
 void MyQSyntaxHighlighter::mSetPatternFormat(QTextCharFormat &f1,HighlightRule &r1,QTextCharFormat &f2,HighlightRule &r2,QString &Keyword,QColor &color1,QColor &color2)
 {
-    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+
     f1.setForeground(color1);
 
     r1.format=f1;
@@ -77,12 +104,12 @@ void MyQSyntaxHighlighter::mSetPatternFormat(QTextCharFormat &f1,HighlightRule &
 
     HR.push_back(r1);
 
-    f2.setFont(QFont(this->mFontFamily,this->mFontSize));
-    f2.setForeground(color2);
+    // f2.setFont(QFont(this->mFontFamily,this->mFontSize));
+    // f2.setForeground(color2);
 
-    r2.format=f2;
-    r2.pattern=QRegularExpression("(?<="+Keyword+")\\d+");
-    HR.push_back(r2);
+    // r2.format=f2;
+    // r2.pattern=QRegularExpression("(?<="+Keyword+")\\d+");
+    // HR.push_back(r2);
 }
 
 void MyQSyntaxHighlighter::addKeywordTextFormat()
@@ -161,7 +188,14 @@ void MyQSyntaxHighlighter::addKeywordTextFormat()
     QString Keyword7="TOOL";
     QColor c13=Palette[SOUL->mHighlightstyle][MAP["TOOL"]];
 
-    f13.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f13.setFont(newFont);
+    f13.setFontStrikeOut(SOUL->mEliminateline);
     f13.setForeground(c13);
 
     r13.format=f13;
@@ -177,12 +211,20 @@ void MyQSyntaxHighlighter::addQuickMoveTextFormat()
     QTextCharFormat f1;
     HighlightRule r1;
 
-    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
     //f1.setForeground(QColor(100, 100, 100));
     f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G0"]]);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    // r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
 
     HR.push_back(r1);
 }
@@ -193,12 +235,20 @@ void MyQSyntaxHighlighter::addLineMoveTextFormat()
     QTextCharFormat f1;
     HighlightRule r1;
 
-    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
     // f1.setForeground(QColor(230, 150, 130));
     f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G1"]]);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    // r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
 
     HR.push_back(r1);
 }
@@ -209,12 +259,19 @@ void MyQSyntaxHighlighter::addCircularArcMoveTextFormat2()
     QTextCharFormat f1;
     HighlightRule r1;
 
-    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
     // f1.setForeground(QColor(165, 180, 195));
     f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G2"]]);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
 
     HR.push_back(r1);
 }
@@ -225,12 +282,19 @@ void MyQSyntaxHighlighter::addCircularArcMoveTextFormat3()
     QTextCharFormat f1;
     HighlightRule r1;
 
-    f1.setFont(QFont(this->mFontFamily,this->mFontSize));
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
     // f1.setForeground(QColor(150, 220, 200));
     f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["G2"]]);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b(?= \\d+)");
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
 
     HR.push_back(r1);
 }

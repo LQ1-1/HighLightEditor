@@ -42,12 +42,26 @@ template <> constexpr inline auto FontFamilyWidget::qt_create_metaobjectdata<qt_
         "FontFamilyWidget",
         "on_comboBox_highlightstyle_currentTextChanged",
         "",
-        "arg1"
+        "arg1",
+        "on_btn_apply_clicked",
+        "on_fontComboBox_currentFontChanged",
+        "f",
+        "on_comboBox_currentTextChanged"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Slot 'on_comboBox_highlightstyle_currentTextChanged'
         QtMocHelpers::SlotData<void(const QString &)>(1, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 3 },
+        }}),
+        // Slot 'on_btn_apply_clicked'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_fontComboBox_currentFontChanged'
+        QtMocHelpers::SlotData<void(const QFont &)>(5, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QFont, 6 },
+        }}),
+        // Slot 'on_comboBox_currentTextChanged'
+        QtMocHelpers::SlotData<void(const QString &)>(7, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QString, 3 },
         }}),
     };
@@ -74,6 +88,9 @@ void FontFamilyWidget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->on_comboBox_highlightstyle_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 1: _t->on_btn_apply_clicked(); break;
+        case 2: _t->on_fontComboBox_currentFontChanged((*reinterpret_cast< std::add_pointer_t<QFont>>(_a[1]))); break;
+        case 3: _t->on_comboBox_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         default: ;
         }
     }
@@ -98,14 +115,14 @@ int FontFamilyWidget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 1;
+        _id -= 4;
     }
     return _id;
 }

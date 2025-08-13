@@ -9,6 +9,7 @@
 #include"palette.h"
 
 extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 class MyQSyntaxHighlighter:public QSyntaxHighlighter
 {
@@ -18,8 +19,8 @@ public:
 
     void highlightBlock(const QString &text)override;
 
-    QString mFontFamily="Consolas";
-    int mFontSize=12;
+    // QString mFontFamily="Consolas";
+    // int mFontSize=12;
 
     struct HighlightRule
     {
