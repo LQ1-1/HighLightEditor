@@ -12,5 +12,8 @@
         <file>assets/withdrawicon.png</file>
         <file>assets/windowicon.png</file>
         <file>assets/searchicon.png</file>
+        <file>assets/confirmicon .png</file>
+        <file>assets/selecticon.png</file>
+        <file>assets/unknownicon.png</file>
     </qresource>
 </RCC>

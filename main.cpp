@@ -14,7 +14,10 @@ int main(int argc, char *argv[])
     //-------------使用数据库检查之前用户的设置-------------//
 
     SOUL=new TEXTFONT();
+
     InitMap(MAP);
+    InitColorMAP(ColorMAP);
+
     QApplication a(argc, argv);
 
     // OptionWindow=new option();

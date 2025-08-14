@@ -3,7 +3,9 @@
 
 #include <QMainWindow>
 #include<QClipboard>
+#include<QPalette>
 #include"textfont.h"
+#include"palette.h"
 #include"myqsyntaxhighlighter.h"
 #include"MySmallTools.h"
 #include"option.h"
@@ -21,20 +23,12 @@ class HighLightEditor : public QMainWindow
 {
     Q_OBJECT
 
+
 public:
     void TextFontChange();
-
-    QClipboard * clipboard;
-
-    QString FilePath="";
-    QString FileName="";
-    QString FileType="";//没有保存到'.'
-    void InfoRefined(QString &fullstr);
-    bool FileTypeCheck(QString &fullstr);
-
-    HighLightEditor(QWidget *parent = nullptr);
-    ~HighLightEditor();
-
+    void lineNumberIndicator();
+    void textEditScroll();
+    void textBrowserScroll();
     //文件
     void openFile();
     void saveFile();
@@ -49,6 +43,18 @@ public:
 
     void optionact();
 
+public:
+    QClipboard * clipboard;
+
+    QString FilePath="";
+    QString FileName="";
+    QString FileType="";//没有保存到'.'
+    void InfoRefined(QString &fullstr);
+    bool FileTypeCheck(QString &fullstr);
+
+    explicit HighLightEditor(QWidget *parent = nullptr);
+    ~HighLightEditor();
+
     MyQSyntaxHighlighter * Highlighter=nullptr;
 
     //默认字体是Consolas,字号是12
@@ -57,9 +63,5 @@ public:
 
 private:
     Ui::HighLightEditor *ui;
-
-    void lineNumberIndicator();
-    void textEditScroll();
-    void textBrowserScroll();
 };
 #endif // HIGHLIGHTEDITOR_H

@@ -53,21 +53,21 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     //----------------------------------文件栏目------------------------------------//
 
     //该栏目的操作（打开文件）
-    QAction * openfile=new QAction(QIcon(":/assets/fileicon.png"),"打开文件");
+    QAction * openfile=new QAction(QIcon(":/assets/fileicon.png"),"打开文件",fileMenu);
     openfile->setShortcut(QKeySequence::Open);
     connect(openfile,&QAction::triggered,this,&HighLightEditor::openFile);
     fileMenu->addAction(openfile);
     fileToolBar->addAction(openfile);
 
     //保存文件
-    QAction * savefile=new QAction(QIcon(":/assets/saveicon.png"),"保存文件");
+    QAction * savefile=new QAction(QIcon(":/assets/saveicon.png"),"保存文件" ,fileMenu);
     savefile->setShortcut(QKeySequence::Save);
     connect(savefile,&QAction::triggered,this,&HighLightEditor::saveFile);
     fileMenu->addAction(savefile);
     fileToolBar->addAction(savefile);
 
     //另存文件
-    QAction *savefileas=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件");
+    QAction *savefileas=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件",fileMenu);
     savefileas->setShortcut(QKeySequence::SaveAs);
     connect(savefileas,&QAction::triggered,this,&HighLightEditor::saveFileas);
     fileMenu->addAction(savefileas);
@@ -77,30 +77,30 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //----------------------------------编辑栏目------------------------------------//
     //撤销
-    QAction * withdraw=new QAction(QIcon(":/assets/withdrawicon.png"),"撤销");
+    QAction * withdraw=new QAction(QIcon(":/assets/withdrawicon.png"),"撤销",editMenu);
     withdraw->setShortcut(QKeySequence::Undo);
     connect(withdraw,&QAction::triggered,this,&HighLightEditor::withdraw);
     editMenu->addAction(withdraw);
 
     //重做
-    QAction * redo=new QAction(QIcon(":/assets/redoicon.png"),"重做");
+    QAction * redo=new QAction(QIcon(":/assets/redoicon.png"),"重做",editMenu);
     redo->setShortcut(QKeySequence::Redo);
     connect(redo,&QAction::triggered,this,&HighLightEditor::redo);
     editMenu->addAction(redo);
 
     //剪切
-    QAction * cut=new QAction(QIcon(":/assets/cuticon.png"),"剪切");
+    QAction * cut=new QAction(QIcon(":/assets/cuticon.png"),"剪切",editMenu);
     cut->setShortcut(QKeySequence::Cut);
     connect(cut,&QAction::triggered,this,&HighLightEditor::cut);
     editMenu->addAction(cut);
 
     //复制
-    QAction * copy=new QAction(QIcon(":/assets/copyicon.png"),"复制");
+    QAction * copy=new QAction(QIcon(":/assets/copyicon.png"),"复制",editMenu);
     copy->setShortcut(QKeySequence::Copy);
     connect(copy,&QAction::triggered,this,&HighLightEditor::copy);
     editMenu->addAction(copy);
 
-    QAction * paste=new QAction(QIcon(":/assets/pasteicon.png"),"粘贴");
+    QAction * paste=new QAction(QIcon(":/assets/pasteicon.png"),"粘贴",editMenu);
     paste->setShortcut(QKeySequence::Paste);
     connect(paste,&QAction::triggered,this,&HighLightEditor::paste);
     editMenu->addAction(paste);
@@ -112,7 +112,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //----------------------------------工具栏目------------------------------------//
 
-    QAction * optionact=new QAction(QIcon(":/assets/optionicon.png"),"选项");
+    QAction * optionact=new QAction(QIcon(":/assets/optionicon.png"),"选项",toolMenu);
     optionact->setShortcut(Qt::Key_O);
     connect(optionact,&QAction::triggered,this,&HighLightEditor::optionact);
     toolMenu->addAction(optionact);
@@ -121,21 +121,22 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     //----------------------------------工具栏目------------------------------------//
 
 
-
-
     //layout自适应窗口变化
     ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
     ui->horizontalLayout->setSpacing(0); // 部件间间距
     ui->centralwidget->setLayout(ui->horizontalLayout);
 
 
+    QPalette qpw=this->palette();
+    qpw.setColor(QPalette::Window,BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);//默认给黑色
+    this->setPalette(qpw);
 
-    setStyleSheet("background - color: white;");
     setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 }
 
 HighLightEditor::~HighLightEditor()
 {
+    delete SOUL;SOUL=nullptr;
     delete ui;
 }
 
@@ -199,14 +200,22 @@ void HighLightEditor::saveFile()
 
 void HighLightEditor::saveFileas()
 {
-    QString filename= QFileDialog::getSaveFileName(this,"select a path","text");
-    // qDebug()<<"路径 : "<<filename;
+    QString filename=QFileDialog::getSaveFileName(this,"select a path","text");
     bool TypeExist=FileTypeCheck(filename);
     if(TypeExist==false)
     {
         if(this->FileType.size()==0)
         {
-            filename+=".txt";
+            if(SOUL->mAutoCompleteFileType==true)
+            {
+                // filename+=".txt";
+                filename+=SOUL->mDefaultFileType;
+            }
+            else
+            {
+                QMessageBox::information(this,"","请指定文件类型");
+                return ;
+            }
         }
         else
         {
@@ -282,24 +291,21 @@ void HighLightEditor::optionact()
 
 void HighLightEditor::TextFontChange()
 {
+    // qDebug()<<"here286";
     //textedit里面要变
     QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
     newFont.setBold(SOUL->mBold);
 
     newFont.setItalic(SOUL->mLean);
 
-    newFont.setUnderline(SOUL->mUnderline);
-
-    ui->textEdit->setFont(newFont);
-
-    QTextCharFormat newFormat;
-    newFormat.setFont(newFont);
-
-    newFormat.setFontStrikeOut(SOUL->mEliminateline);
-
-    ui->textEdit->setCurrentCharFormat(newFormat);
     //行标指示器里的也要变
     ui->textBrowser->setFont(newFont);
+
+    newFont.setUnderline(SOUL->mUnderline);
+
+    newFont.setStrikeOut(SOUL->mEliminateline);
+
+    ui->textEdit->setFont(newFont);
 }
 
 void HighLightEditor::InfoRefined(QString &fullstr)

@@ -2,6 +2,12 @@
 
 TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
 {
+    //normal1的部分
+    this->mBackgroundColor="黑色";
+    this->mToolBar=true;
+
+    //字体字号的部分
+    this->mKeywordhighlightStyle="STYLE1";
     this->mBold=false;
     this->mLean=false;
     this->mUnderline=false;
@@ -9,6 +15,11 @@ TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
     this->mHighlightstyle=0;
     this->mFontFamily="Consolas";
     this->mFontSize=12;
+
+    //normal2的部分
+    this->mDefaultFileType=".txt";
+    this->mAutoCompleteFileType=true;
+    this->mDefaultFilePath="";                      //路径为空，会要求选择路径
 }
 
 TEXTFONT::~TEXTFONT()
@@ -25,8 +36,19 @@ void TEXTFONT::setTextEditText(QTextEdit &textedit,QTextBrowser &textbrowser)
     textbrowser.setFont(font);
 }
 
-void TEXTFONT::Coverup(const TEXTFONT &OTHER)
+void TEXTFONT::CoverupNormal1(const TEXTFONT &OTHER)
 {
+    //影响背景颜色和工具条，这部分内容需要改完马上就生效
+    //normal1的部分
+    this->mBackgroundColor=OTHER.mBackgroundColor;
+    this->mToolBar=OTHER.mToolBar;
+}
+
+void TEXTFONT::CoverupFontFamily(const TEXTFONT &OTHER)
+{
+    //影响字体，这部分内容需要改完马上就生效
+    //字体字号的部分
+    this->mKeywordhighlightStyle=OTHER.mKeywordhighlightStyle;
     this->mBold=OTHER.mBold;
     this->mLean=OTHER.mLean;
     this->mUnderline=OTHER.mUnderline;
@@ -34,4 +56,13 @@ void TEXTFONT::Coverup(const TEXTFONT &OTHER)
     this->mHighlightstyle=OTHER.mHighlightstyle;
     this->mFontFamily=OTHER.mFontFamily;
     this->mFontSize=OTHER.mFontSize;
+}
+
+void TEXTFONT::CoverupNormal2(const TEXTFONT &OTHER)
+{
+    //影响路径，这部分内容只会在点击保存或者另存为的时候发挥作用(不是改完马上发挥作用)
+    //normal2的部分
+    this->mDefaultFileType=OTHER.mDefaultFileType;
+    this->mAutoCompleteFileType=OTHER.mAutoCompleteFileType;
+    this->mDefaultFilePath=OTHER.mDefaultFilePath;                      //路径为空，会要求选择路径
 }

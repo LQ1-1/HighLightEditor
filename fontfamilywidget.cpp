@@ -8,7 +8,19 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
-    setStyleSheet("background - color: white;");
+    //展示字体字号和高亮风格的样例
+    QVBoxLayout * layoutFontexample=new QVBoxLayout(ui->fontexample);
+    QVBoxLayout * layoutKeywordexample=new QVBoxLayout(ui->keywordexample);
+
+    this->FontExampleWindow=new fontexample(ui->fontexample);
+    this->KeywordExampleWindow=new keywordexample(ui->keywordexample);
+
+    layoutFontexample->addWidget(FontExampleWindow);
+    layoutKeywordexample->addWidget(KeywordExampleWindow);
+
+    layoutFontexample->setContentsMargins(0,0,0,0);
+    layoutKeywordexample->setContentsMargins(0,0,0,0);
+
     setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 
     ui->chb_bold->setChecked(SOUL->mBold);
@@ -16,7 +28,9 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
     ui->chb_underline->setChecked(SOUL->mUnderline);
     ui->chb_eliminateline->setChecked(SOUL->mEliminateline);
 
-    // ui->comboBox_highlightstyle->set
+    ui->fontComboBox_fontfamily->setCurrentFont(QFont(SOUL->mFontFamily));
+    ui->comboBox_fontsize->setCurrentText(QString::number(SOUL->mFontSize));
+    ui->comboBox_highlightstyle->setCurrentText(SOUL->mKeywordhighlightStyle);//默认先选style1
 }
 
 FontFamilyWidget::~FontFamilyWidget()
@@ -26,7 +40,9 @@ FontFamilyWidget::~FontFamilyWidget()
 
 void FontFamilyWidget::on_comboBox_highlightstyle_currentTextChanged(const QString &arg1)
 {
-    qDebug()<<"here";
+    KeywordExampleWindow->update();
+    NEW_FONT.mKeywordhighlightStyle=arg1;
+    // qDebug()<<"here";
     if(arg1=="STYLE1")
     {
         NEW_FONT.mHighlightstyle=0;
@@ -64,18 +80,50 @@ void FontFamilyWidget::on_btn_apply_clicked()
     NEW_FONT.mUnderline=ui->chb_underline->isChecked();
     NEW_FONT.mEliminateline=ui->chb_eliminateline->isChecked();
 
-    SOUL->Coverup(NEW_FONT);
+    SOUL->CoverupFontFamily(NEW_FONT);
     emit SOUL->HighLightStyleChange();//新的标亮方式
-
+    emit SOUL->FontChange();
 }
 
-void FontFamilyWidget::on_fontComboBox_currentFontChanged(const QFont &f)
+void FontFamilyWidget::on_fontComboBox_fontfamily_currentFontChanged(const QFont &f)
 {
     NEW_FONT.mFontFamily=f.toString();
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
 }
 
-void FontFamilyWidget::on_comboBox_currentTextChanged(const QString &arg1)
+void FontFamilyWidget::on_comboBox_fontsize_currentTextChanged(const QString &arg1)
 {
     int Size=MyToNum(arg1);
     NEW_FONT.mFontSize=Size;
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
+}
+
+void FontFamilyWidget::on_chb_bold_checkStateChanged(const Qt::CheckState &arg1)
+{
+    NEW_FONT.mBold=ui->chb_bold->isChecked();
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
+}
+
+void FontFamilyWidget::on_chb_eliminateline_checkStateChanged(const Qt::CheckState &arg1)
+{
+    NEW_FONT.mEliminateline=ui->chb_eliminateline->isChecked();
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
+}
+
+void FontFamilyWidget::on_chb_lean_checkStateChanged(const Qt::CheckState &arg1)
+{
+    NEW_FONT.mLean=ui->chb_lean->isChecked();
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
+}
+
+void FontFamilyWidget::on_chb_underline_checkStateChanged(const Qt::CheckState &arg1)
+{
+    NEW_FONT.mUnderline=ui->chb_underline->isChecked();
+    FontExampleWindow->update();
+    KeywordExampleWindow->update();
 }

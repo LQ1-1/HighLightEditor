@@ -10,6 +10,7 @@
 #define UI_FONTFAMILYWIDGET_H
 
 #include <QtCore/QVariant>
+#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
@@ -33,7 +34,6 @@ public:
     QCheckBox *chb_eliminateline;
     QCheckBox *chb_underline;
     QLabel *lb_FontExample;
-    QWidget *fontexample;
     QPushButton *btn_apply;
     QScrollArea *sa_keywordexample;
     QWidget *scrollAreaWidgetContents;
@@ -41,6 +41,9 @@ public:
     QLabel *lb_highlightstyle;
     QComboBox *comboBox_highlightstyle;
     QLabel *label;
+    QScrollArea *scrollArea;
+    QWidget *scrollAreaWidgetContents_2;
+    QWidget *fontexample;
 
     void setupUi(QWidget *FontFamilyWidget)
     {
@@ -95,12 +98,12 @@ public:
         lb_FontExample = new QLabel(FontFamilyWidget);
         lb_FontExample->setObjectName("lb_FontExample");
         lb_FontExample->setGeometry(QRect(200, 140, 31, 16));
-        fontexample = new QWidget(FontFamilyWidget);
-        fontexample->setObjectName("fontexample");
-        fontexample->setGeometry(QRect(200, 160, 161, 61));
         btn_apply = new QPushButton(FontFamilyWidget);
         btn_apply->setObjectName("btn_apply");
         btn_apply->setGeometry(QRect(550, 450, 51, 23));
+        QIcon icon;
+        icon.addFile(QString::fromUtf8(":/assets/confirmicon .png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        btn_apply->setIcon(icon);
         sa_keywordexample = new QScrollArea(FontFamilyWidget);
         sa_keywordexample->setObjectName("sa_keywordexample");
         sa_keywordexample->setGeometry(QRect(10, 140, 171, 351));
@@ -127,6 +130,17 @@ public:
         label = new QLabel(FontFamilyWidget);
         label->setObjectName("label");
         label->setGeometry(QRect(10, 120, 31, 16));
+        scrollArea = new QScrollArea(FontFamilyWidget);
+        scrollArea->setObjectName("scrollArea");
+        scrollArea->setGeometry(QRect(200, 160, 401, 80));
+        scrollArea->setWidgetResizable(true);
+        scrollAreaWidgetContents_2 = new QWidget();
+        scrollAreaWidgetContents_2->setObjectName("scrollAreaWidgetContents_2");
+        scrollAreaWidgetContents_2->setGeometry(QRect(0, 0, 399, 78));
+        fontexample = new QWidget(scrollAreaWidgetContents_2);
+        fontexample->setObjectName("fontexample");
+        fontexample->setGeometry(QRect(10, 10, 371, 61));
+        scrollArea->setWidget(scrollAreaWidgetContents_2);
 
         retranslateUi(FontFamilyWidget);
 

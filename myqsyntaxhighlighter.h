@@ -45,6 +45,13 @@ public:
     void addCircularArcMoveTextFormat2();
 
     void addCircularArcMoveTextFormat3();
+
+    void addGTxtFormat();
+
+    void addFTextFormat();
+
+    void addMTextFormat();
+
 };
 
 #endif // MYQSYNTAXHIGHLIGHTER_H

@@ -10,27 +10,51 @@ CONFIG += c++17
 
 SOURCES += \
     MySmallTools.cpp \
+    advancedwidget.cpp \
+    copilotwidget.cpp \
+    fontexample.cpp \
     fontfamilywidget.cpp \
+    keywordexample.cpp \
     main.cpp \
     highlighteditor.cpp \
     myqsyntaxhighlighter.cpp \
+    normal1widget.cpp \
+    normal2widget.cpp \
     option.cpp \
     palette.cpp \
+    productinfowidget.cpp \
+    textcleaningwidget.cpp \
     textfont.cpp
 
 HEADERS += \
     MySmallTools.h \
+    advancedwidget.h \
+    copilotwidget.h \
+    fontexample.h \
     fontfamilywidget.h \
     highlighteditor.h \
+    keywordexample.h \
     myqsyntaxhighlighter.h \
+    normal1widget.h \
+    normal2widget.h \
     option.h \
     palette.h \
+    productinfowidget.h \
+    textcleaningwidget.h \
     textfont.h
 
 FORMS += \
+    advancedwidget.ui \
+    copilotwidget.ui \
+    fontexample.ui \
     fontfamilywidget.ui \
     highlighteditor.ui \
-    option.ui
+    keywordexample.ui \
+    normal1widget.ui \
+    normal2widget.ui \
+    option.ui \
+    productinfowidget.ui \
+    textcleaningwidget.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

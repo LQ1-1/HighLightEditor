@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>normal1widget</class>
+ <widget class="QWidget" name="normal1widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>615</width>
+    <height>501</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QLabel" name="lb_colortheme">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>20</y>
+     <width>71</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>颜色主题(C):</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="comboBox_colortheme">
+   <property name="geometry">
+    <rect>
+     <x>100</x>
+     <y>20</y>
+     <width>141</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>黑色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>浅灰色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>中灰色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>深灰色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>天蓝色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>浅亮蓝色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>冰蓝色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>薄荷蓝</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>淡蓝色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>白色</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QCheckBox" name="chb_canceltoolbar">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>60</y>
+     <width>91</width>
+     <height>19</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>开启工具条</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btn_apply">
+   <property name="geometry">
+    <rect>
+     <x>530</x>
+     <y>460</y>
+     <width>71</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>应用</string>
+   </property>
+   <property name="icon">
+    <iconset resource="res.qrc">
+     <normaloff>:/assets/confirmicon .png</normaloff>:/assets/confirmicon .png</iconset>
+   </property>
+  </widget>
+ </widget>
+ <resources>
+  <include location="res.qrc"/>
+ </resources>
+ <connections/>
+</ui>

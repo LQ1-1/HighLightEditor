@@ -16,16 +16,28 @@ option::option(QWidget *parent)
     ui->treeView->setMaximumWidth(190);
 
     //删掉StackedWidget自带的那两页
-    // while(ui->sw->count()>0)
-    // {
-    //     QWidget* temp=ui->sw->widget(0);
-    //     ui->sw->removeWidget(temp);
-    //     delete temp;
-    // }
+    while(ui->sw->count()>0)
+    {
+        QWidget* temp=ui->sw->widget(0);
+        ui->sw->removeWidget(temp);
+        delete temp;
+    }
 
+    Normal1Window=new normal1widget(this);
     FontFamilyWindow=new FontFamilyWidget(this);
-    ui->sw->addWidget(FontFamilyWindow);
+    Normal2Window=new normal2widget(this);
+    AdvancedWindow=new advancedwidget(this);
+    TextCleaningWindow=new textcleaningwidget(this);
+    CopilotWindow=new Copilotwidget(this);
+    ProductInfoWindow=new productinfowidget(this);
 
+    ui->sw->addWidget(Normal1Window);
+    ui->sw->addWidget(FontFamilyWindow);
+    ui->sw->addWidget(Normal2Window);
+    ui->sw->addWidget(AdvancedWindow);
+    ui->sw->addWidget(TextCleaningWindow);
+    ui->sw->addWidget(CopilotWindow);
+    ui->sw->addWidget(ProductInfoWindow);
 
 //---------------------------tree view test-------------------------------//
 //|
@@ -121,31 +133,31 @@ void option::TreeViewClicked(const QModelIndex &index)
 
     if(clickedtarget==this->NormalItem)
     {
-        // ui->sw->setCurrentIndex(0);
+        ui->sw->setCurrentIndex(0);
     }
     else if(clickedtarget==this->FontFamilyItem)
     {
         // ui->sw->setCurrentIndex(FontFamilyWindow->WidgetIndex);
-        ui->sw->setCurrentIndex(2);
+        ui->sw->setCurrentIndex(1);
     }
     else if(clickedtarget==this->Normal1Item)
     {
-
+        ui->sw->setCurrentIndex(2);
     }
     else if(clickedtarget==this->HigherItem)
     {
-
+        ui->sw->setCurrentIndex(3);
     }
     else if(clickedtarget==this->TextEliminateItem)
     {
-
+        ui->sw->setCurrentIndex(4);
     }
     else if(clickedtarget==this->CopilotItem)
     {
-
+        ui->sw->setCurrentIndex(5);
     }
     else if(clickedtarget==this->ProductInfoItem)
     {
-
+        ui->sw->setCurrentIndex(6);
     }
 }

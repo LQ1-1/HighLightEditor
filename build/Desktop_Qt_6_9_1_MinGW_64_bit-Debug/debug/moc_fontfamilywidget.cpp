@@ -44,9 +44,14 @@ template <> constexpr inline auto FontFamilyWidget::qt_create_metaobjectdata<qt_
         "",
         "arg1",
         "on_btn_apply_clicked",
-        "on_fontComboBox_currentFontChanged",
+        "on_fontComboBox_fontfamily_currentFontChanged",
         "f",
-        "on_comboBox_currentTextChanged"
+        "on_comboBox_fontsize_currentTextChanged",
+        "on_chb_bold_checkStateChanged",
+        "Qt::CheckState",
+        "on_chb_eliminateline_checkStateChanged",
+        "on_chb_lean_checkStateChanged",
+        "on_chb_underline_checkStateChanged"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -56,13 +61,29 @@ template <> constexpr inline auto FontFamilyWidget::qt_create_metaobjectdata<qt_
         }}),
         // Slot 'on_btn_apply_clicked'
         QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_fontComboBox_currentFontChanged'
+        // Slot 'on_fontComboBox_fontfamily_currentFontChanged'
         QtMocHelpers::SlotData<void(const QFont &)>(5, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QFont, 6 },
         }}),
-        // Slot 'on_comboBox_currentTextChanged'
+        // Slot 'on_comboBox_fontsize_currentTextChanged'
         QtMocHelpers::SlotData<void(const QString &)>(7, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QString, 3 },
+        }}),
+        // Slot 'on_chb_bold_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(8, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 9, 3 },
+        }}),
+        // Slot 'on_chb_eliminateline_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(10, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 9, 3 },
+        }}),
+        // Slot 'on_chb_lean_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(11, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 9, 3 },
+        }}),
+        // Slot 'on_chb_underline_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(12, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 9, 3 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -89,8 +110,12 @@ void FontFamilyWidget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
         switch (_id) {
         case 0: _t->on_comboBox_highlightstyle_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         case 1: _t->on_btn_apply_clicked(); break;
-        case 2: _t->on_fontComboBox_currentFontChanged((*reinterpret_cast< std::add_pointer_t<QFont>>(_a[1]))); break;
-        case 3: _t->on_comboBox_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 2: _t->on_fontComboBox_fontfamily_currentFontChanged((*reinterpret_cast< std::add_pointer_t<QFont>>(_a[1]))); break;
+        case 3: _t->on_comboBox_fontsize_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 4: _t->on_chb_bold_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 5: _t->on_chb_eliminateline_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 6: _t->on_chb_lean_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 7: _t->on_chb_underline_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
         default: ;
         }
     }
@@ -115,14 +140,14 @@ int FontFamilyWidget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 8;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 8)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 4;
+        _id -= 8;
     }
     return _id;
 }

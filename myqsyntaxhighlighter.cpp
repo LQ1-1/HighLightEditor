@@ -9,6 +9,9 @@ MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlig
     addLineMoveTextFormat();
     addCircularArcMoveTextFormat2();
     addCircularArcMoveTextFormat3();
+    addGTxtFormat();
+    addFTextFormat();
+    addMTextFormat();
 
     connect(SOUL,&TEXTFONT::HighLightStyleChange,this,&MyQSyntaxHighlighter::TextFormatChange);
 }
@@ -26,6 +29,9 @@ void MyQSyntaxHighlighter::TextFormatChange()
     addLineMoveTextFormat();
     addCircularArcMoveTextFormat2();
     addCircularArcMoveTextFormat3();
+    addGTxtFormat();
+    addFTextFormat();
+    addMTextFormat();
 
     rehighlight();
 }
@@ -295,6 +301,75 @@ void MyQSyntaxHighlighter::addCircularArcMoveTextFormat3()
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addGTxtFormat()
+{
+    QString Keyword="G";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    // f1.setForeground(QColor(250, 0, 0));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["GT"]]);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\bG(4|5|6|7|8|9|\\d{2,})(?=\\D|$)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addFTextFormat()
+{
+    QString Keyword="F";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    // f1.setForeground(QColor(150, 220, 200));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["FT"]]);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\bF\\d+(?=\\D|$)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addMTextFormat()
+{
+    QString Keyword="M";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    // f1.setForeground(QColor(150, 220, 200));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["MT"]]);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\bM\\d+(?=\\D|$)");
 
     HR.push_back(r1);
 }
