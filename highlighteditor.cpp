@@ -136,7 +136,6 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
 HighLightEditor::~HighLightEditor()
 {
-    delete SOUL;SOUL=nullptr;
     delete ui;
 }
 

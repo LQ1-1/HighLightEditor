@@ -44,6 +44,7 @@ public:
         comboBox_filetype->addItem(QString());
         comboBox_filetype->addItem(QString());
         comboBox_filetype->addItem(QString());
+        comboBox_filetype->addItem(QString());
         comboBox_filetype->setObjectName("comboBox_filetype");
         comboBox_filetype->setGeometry(QRect(120, 20, 141, 22));
         chb_autocompletefiletype = new QCheckBox(normal2widget);
@@ -78,8 +79,9 @@ public:
         normal2widget->setWindowTitle(QCoreApplication::translate("normal2widget", "Form", nullptr));
         lb_filetype->setText(QCoreApplication::translate("normal2widget", "\351\273\230\350\256\244\346\226\207\344\273\266\347\261\273\345\236\213(T):", nullptr));
         comboBox_filetype->setItemText(0, QCoreApplication::translate("normal2widget", ".txt", nullptr));
-        comboBox_filetype->setItemText(1, QCoreApplication::translate("normal2widget", ".MPF", nullptr));
-        comboBox_filetype->setItemText(2, QCoreApplication::translate("normal2widget", ".NC", nullptr));
+        comboBox_filetype->setItemText(1, QCoreApplication::translate("normal2widget", ".H", nullptr));
+        comboBox_filetype->setItemText(2, QCoreApplication::translate("normal2widget", ".MPF", nullptr));
+        comboBox_filetype->setItemText(3, QCoreApplication::translate("normal2widget", ".NC", nullptr));
 
         chb_autocompletefiletype->setText(QCoreApplication::translate("normal2widget", "\350\207\252\345\212\250\350\241\245\345\205\205\346\226\207\344\273\266\347\261\273\345\236\213", nullptr));
         btn_apply->setText(QCoreApplication::translate("normal2widget", "\345\272\224\347\224\250", nullptr));
