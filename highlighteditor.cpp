@@ -136,7 +136,14 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
 HighLightEditor::~HighLightEditor()
 {
+    if(Highlighter!=nullptr)
+    {
+        delete Highlighter;
+        Highlighter=nullptr;
+    }
+
     delete ui;
+    // QCoreApplication::quit();
 }
 
 void HighLightEditor::openFile()

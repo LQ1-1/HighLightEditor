@@ -104,6 +104,41 @@ option::option(QWidget *parent)
 
 option::~option()
 {
+    delete mModel;
+
+    //---------------------环境--------------------------------//
+    delete envirItem;
+
+    delete NormalItem;
+    delete FontFamilyItem;
+    //---------------------环境--------------------------------//
+
+
+    //---------------------文本编辑器--------------------------------//
+    delete TextEditItem;
+
+    delete Normal1Item;
+    delete HigherItem;
+    delete TextEliminateItem;
+    //---------------------文本编辑器--------------------------------//
+
+
+    //---------------------Github--------------------------------//
+    delete GithubItem;
+
+    delete CopilotItem;
+    //---------------------Github--------------------------------//
+
+
+    //---------------------产品信息--------------------------------//
+    delete ProductInfoItem;
+    //---------------------产品信息--------------------------------//
+
+
+    //option的子窗口
+    delete FontFamilyWindow;
+
+
     delete ui;
 }
 
