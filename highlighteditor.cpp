@@ -16,15 +16,50 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     this->clipboard=QApplication::clipboard();//剪切板
 
-    Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
+    this->Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
 
-    connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);
+    this->splitter=new QSplitter(Qt::Horizontal,this);//使用水平分割器，让stack widget和tree view能够让用户自行拉动
+    this->splitter->addWidget(ui->sw);
+    this->splitter->addWidget(ui->treeView);
 
-    connect(SOUL,&TEXTFONT::BackgroundColorChange,this,&HighLightEditor::BackgroudColorChange);
+    //删掉StackedWidget自带的那两页
+    while(ui->sw->count()>0)
+    {
+        QWidget* temp=ui->sw->widget(0);
+        ui->sw->removeWidget(temp);
+        delete temp;
+    }
 
-    connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);
+//--------------------------tree view part--------------------------//
+    //建立数据模型对象
+    this->mModel=new QStandardItemModel(ui->treeView);
 
-    //同步滚动
+    //将数据模型设置到树形控件上
+    ui->treeView->setModel(mModel);
+
+    //设置水平表头到平均分
+    ui->treeView->header()->setSectionResizeMode(QHeaderView::Stretch);
+
+    //添加空间标题名称
+    this->mModel->setHorizontalHeaderLabels(QStringList()<<"文件");//水平表头,不设置的话就会默认是1
+
+    this->TXT=new QStandardItem(QString("TXT"));
+    this->H=new QStandardItem(QString("H"));
+    this->NC=new QStandardItem(QString("NC"));
+    this->MPF=new QStandardItem(QString("MPF"));
+    mModel->appendRow(TXT);
+    mModel->appendRow(H);
+    mModel->appendRow(NC);
+    mModel->appendRow(MPF);
+//--------------------------tree view part--------------------------//
+
+    connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);//连接字体字号改变的函数
+
+    connect(SOUL,&TEXTFONT::BackgroundColorChange,this,&HighLightEditor::BackgroudColorChange);//连接背景色调改变的函数
+
+    connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
+
+    //同步滚动 同步text edit内容与行号指示器的滚动(要改，要移动到multitexteditwindow)
     connect(ui->textEdit->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textEditScroll);
     connect(ui->textBrowser->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textBrowserScroll);
 
@@ -50,9 +85,17 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     this->fileToolBar=this->addToolBar("文件");
 
     //----------------------------------文件栏目------------------------------------//
+    //该栏目的操作
 
-    //该栏目的操作（打开文件）
-    QAction * openfile=new QAction(QIcon(":/assets/fileicon.png"),"打开文件",fileMenu);
+    //新建文件
+    QAction * createNewFile=new QAction(QIcon(":/assets/createnewfileicon.png"),"新建文件",fileMenu);
+    createNewFile->setShortcut(QKeySequence::New);
+    connect(createNewFile,&QAction::triggered,this,&HighLightEditor::createnewFile);
+    fileMenu->addAction(createNewFile);
+    fileToolBar->addAction(createNewFile);
+
+    //打开文件|添加文件
+    QAction * openfile=new QAction(QIcon(":/assets/addfileicon.png"),"添加文件",fileMenu);
     openfile->setShortcut(QKeySequence::Open);
     connect(openfile,&QAction::triggered,this,&HighLightEditor::openFile);
     fileMenu->addAction(openfile);
@@ -124,14 +167,28 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     ui->horizontalLayout->setSpacing(0); // 部件间间距
     ui->centralwidget->setLayout(ui->horizontalLayout);
 
+    //设置splitter
+    ui->horizontalLayout->addWidget(this->splitter);
+    int totalwidth=this->width();
+    int ratioSW=8;
+    int ratioTreeview=2;
+    int swWidth=(totalwidth*ratioSW)/(ratioSW+ratioTreeview);qDebug()<<swWidth;
+    int treeviewWidth=(totalwidth*ratioTreeview)/(ratioSW+ratioTreeview);qDebug()<<treeviewWidth;
+    this->splitter->setSizes(QList<int>()<<swWidth<<treeviewWidth);
+    this->splitter->setMaximumSize(0,150);
+    this->splitter->setMaximumSize(1,150);
 
+
+    //设置背景色调
     QPalette qpw=this->palette();
     qpw.setColor(QPalette::Window,BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);//默认给黑色
     this->setPalette(qpw);
-
     this->MenuTextStyleSheet(MenuTextColor[MenuTextColorMAP[SOUL->mMenuBarTextColor]],BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);//设置默认菜单栏字体颜色为白色
 
+    //默认开启工具栏
     this->fileToolBar->setVisible(SOUL->mToolBar);
+
+    this->WidgetIndex=0;//确保widgetindex的初始值为0;
 
     setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 }
@@ -153,141 +210,394 @@ void HighLightEditor::MenuTextStyleSheet(QColor &TextColor,QColor &BackgroundCol
     this->setStyleSheet(menubarstyle);
 }
 
+void HighLightEditor::createnewFile()
+{
+    if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
+    {
+        //让用户自己选择一个路径
+        QString dirpath=QFileDialog::getExistingDirectory(this,"select a file path");
+        // qDebug()<<dirpath;
+        if(dirpath.size()==0)
+        {
+            return ;
+        }
+        //然后在这个路径下面新建一个文件夹，然后再在这个文件下面创建一个文件
+        bool confirm;
+        QString folderName = QInputDialog::getText(this,"请输入文件夹的名称","请输入文件夹的名称",QLineEdit::Normal,"NewFolder",&confirm);
+        if(folderName.size()==0 || confirm==false)
+        {
+            return ;
+        }
+        else
+        {
+            QDir baseDir(dirpath);
+            QString folderPath=baseDir.filePath(folderName);
+
+            if(baseDir.exists(folderName)==false)
+            {
+                if(!baseDir.mkdir(folderName))
+                {
+                    QMessageBox::information(this,"error!!!","无法创建该文件夹，请重新检查");
+                    return ;
+                }
+            }
+            else
+            {
+                QMessageBox::information(this,"warning!","该文件夹已经存在，请重新检查");
+                return ;
+            }
+
+            SOUL->mDefaultFilePath+=dirpath+"/"+folderName;
+            // qDebug()<<SOUL->mDefaultFilePath;
+
+            QString fileName=SOUL->mDefaultFilePath+"/"+folderName+SOUL->mDefaultFileType;
+            QFile newFile(fileName);
+            if(!newFile.open(QIODevice::WriteOnly | QIODevice::Text))
+            {
+                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(fileName).arg(newFile.errorString()));
+                return ;
+            }
+
+            QFileInfo temp(fileName);
+            if(temp.suffix()=="txt")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                TXT->appendRow(newItem);
+            }
+            else if(temp.suffix()=="NC")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                NC->appendRow(newItem);
+            }
+            else if(temp.suffix()=="H")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                H->appendRow(newItem);
+            }
+            else if(temp.suffix()=="MPF")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                MPF->appendRow(newItem);
+            }
+
+            multitexteditwindow * mtew=new multitexteditwindow(this);
+
+            QTextStream loadin(&newFile);
+            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+            QString context=loadin.readAll();//读取文件中的内容
+
+            newFile.close();
+            mtew->setContent(context);
+            ui->sw->addWidget(mtew);
+            ui->sw->setCurrentIndex(0);
+            this->WidgetIndex++;
+        }
+        return ;
+    }
+    else
+    {
+        bool confirm;
+        QString fileName = QInputDialog::getText(this,"请输入文件的名称","请输入文件的名称",QLineEdit::Normal,"NewFolder",&confirm);
+        if(fileName.size()==0 || confirm==false)
+        {
+            return ;
+        }
+        else
+        {
+            bool typecheck=FileTypeCheck(fileName);
+            if(typecheck==false)//缺少类型名
+            {
+                fileName+=SOUL->mDefaultFileType;
+            }
+
+            QFile ex(SOUL->mDefaultFilePath+"/"+fileName);
+            if(ex.exists()==true)
+            {
+                QMessageBox::information(this,"warning!","该文件夹已经存在，请重新检查");
+                return ;
+            }
+
+            if(!ex.open(QIODevice::WriteOnly | QIODevice::Text))
+            {
+                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(SOUL->mDefaultFilePath+fileName).arg(ex.errorString()));
+                return ;
+            }
+
+            QFileInfo temp(SOUL->mDefaultFilePath+fileName);
+            if(temp.suffix()=="txt")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                TXT->appendRow(newItem);
+            }
+            else if(temp.suffix()=="NC")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                NC->appendRow(newItem);
+            }
+            else if(temp.suffix()=="H")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                H->appendRow(newItem);
+            }
+            else if(temp.suffix()=="MPF")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                MPF->appendRow(newItem);
+            }
+
+            multitexteditwindow * mtew=new multitexteditwindow(this);
+
+            QTextStream loadin(&ex);
+            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+            QString context=loadin.readAll();//读取文件中的内容
+
+            ex.close();
+            mtew->setContent(context);
+            ui->sw->addWidget(mtew);
+            ui->sw->setCurrentIndex(0);
+            this->WidgetIndex++;
+        }
+        return ;
+    }
+}
+
+//添加多个multitexteditwindow来显示不同文件的内容，在右侧的tree view显示文件名，当点击的时候需要跳转到相应文件页面
 void HighLightEditor::openFile()
 {
-    QStringList newFiles=QFileDialog::getOpenFileNames(this,"select your files");
-
-    SOUL->mAllFiles+=newFiles;
-    for(int i=0;i<SOUL->mAllFiles.size();i++)
+    if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
     {
-        qDebug()<<SOUL->mAllFiles[i];
+        //让用户自己选择一个路径
+        QString dirpath=QFileDialog::getExistingDirectory(this,"select a file path");
+        // qDebug()<<dirpath;
+        if(dirpath.size()==0)
+        {
+            return ;
+        }
+        //然后在这个路径下面新建一个文件夹，然后再在这个文件下面创建一个文件
+        bool confirm;
+        QString folderName = QInputDialog::getText(this,"请输入文件夹的名称","请输入文件夹的名称",QLineEdit::Normal,"NewFolder",&confirm);
+        if(folderName.size()==0 || confirm==false)
+        {
+            return ;
+        }
+        else
+        {
+            QDir baseDir(dirpath);
+            QString folderPath=baseDir.filePath(folderName);
+
+            if(baseDir.exists(folderName)==false)
+            {
+                if(!baseDir.mkdir(folderName))
+                {
+                    QMessageBox::information(this,"error!!!","无法创建该文件夹，请重新检查");
+                    return ;
+                }
+            }
+            else
+            {
+                QMessageBox::information(this,"warning!","该文件夹已经存在，请重新检查");
+                return ;
+            }
+
+            SOUL->mDefaultFilePath+=dirpath+"/"+folderName;//创建好了项目文件夹
+        }
     }
-    for(int i=0;i<SOUL->mAllFiles.size();i++)
+
+    QStringList newSourceFiles=QFileDialog::getOpenFileNames(this,"select your files");//新增加的文件
+    QStringList newFiles;
+    //SOUL->mAllFiles记录该项目里面的全部的文件
+
+    for(int i=0;i<newSourceFiles.size();i++)
     {
-        QFileInfo temp(SOUL->mAllFiles[i]);
-        SOUL->mAllFilesInfo<<temp;
+        QFileInfo temp(newSourceFiles[i]);
+        if(this->FileExists[temp.fileName()]==true)//已经添加过该文件了
+        {
+            continue;
+        }
+
+        QString sourceFilePath(newSourceFiles[i]);//源文件路径
+
+        QString targetFilePath=SOUL->mDefaultFilePath+"/"+FileNameRefined(newSourceFiles[i]);
+        qDebug()<<targetFilePath;
+
+        bool copysuccess=QFile::copy(sourceFilePath,targetFilePath);
+
+        if(copysuccess)
+        {
+            SOUL->mAllFiles<<targetFilePath;
+            newFiles<<targetFilePath;
+            qDebug()<<temp.fileName()+"添加成功";
+        }
+        else
+        {
+            qDebug()<<temp.fileName()+"添加失败";
+        }
     }
-    for(int i=0;i<SOUL->mAllFilesInfo.size();i++)
+
+
+    for(int i=0;i<newFiles.size();i++)
     {
-        qDebug()<<SOUL->mAllFilesInfo[i].filesystemAbsoluteFilePath()<<" "<<SOUL->mAllFilesInfo[i].fileName()<<" "<<SOUL->mAllFilesInfo[i].suffix();
+        QFileInfo temp(newFiles[i]);
+        if(this->FileExists[temp.fileName()]==false)//说明该文件还没有被加入进来
+        {
+            if(temp.suffix()=="txt")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                TXT->appendRow(newItem);
+            }
+            else if(temp.suffix()=="NC")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                NC->appendRow(newItem);
+            }
+            else if(temp.suffix()=="H")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                H->appendRow(newItem);
+            }
+            else if(temp.suffix()=="MPF")
+            {
+                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
+                MPF->appendRow(newItem);
+            }
+
+            multitexteditwindow * mtew=new multitexteditwindow(this);
+            this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            ui->sw->addWidget(mtew);
+
+            QFile fileopen(newFiles[i]);
+            if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+            {
+                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
+                return ;
+            }
+
+            QTextStream loadin(&fileopen);
+            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+            QString context=loadin.readAll();//读取文件中的内容
+
+            fileopen.close();
+            mtew->setContent(context);
+
+            this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
+            WidgetIndex++;
+        }
     }
 
-
-
-
-
-    //第一版:打开文件
-    //获取文件（绝对路径）
-    // QString fileName=QFileDialog::getOpenFileName(this,"select a document");
-    // qDebug()<<"路径 : "<<fileName;
-    // if(fileName.size()>0)
-    // {
-    //     InfoRefined(fileName);//提取路径信息，文件名，文件类型
-    //     // qDebug()<<this->FilePath<<" "<<this->FileName<<" "<<this->FileType;
-    // }
-
-    // QFile fileopen(fileName);
-    // if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
-    // {
-    //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(fileName).arg(fileopen.errorString()));
-    //     return ;
-    // }
-
-    // QTextStream loadin(&fileopen);
-    // loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
-    // QString context=loadin.readAll();//读取文件中的内容
-
-    // fileopen.close();
-    // ui->textEdit->setText(context);
-
-    // QFont font(SOUL->mFontFamily,SOUL->mFontSize);
-    // ui->textEdit->setFont(font);
-
-    // QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
-    // ui->textBrowser->setFont(bfont);
+    ui->sw->setCurrentIndex(0);
 }
 
 void HighLightEditor::saveFile()
 {
+    for(int i=0;i<SOUL->mAllFiles.size();i++)
+    {
+        //覆盖掉原来的内容
+        qDebug()<<SOUL->mAllFiles[i];
+        QFile fileopen(SOUL->mAllFiles[i]);
+        if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(SOUL->mAllFiles[i]).arg(fileopen.errorString()));
+            return ;
+        }
+        QTextStream writein(&fileopen);
+        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
 
+        QFileInfo temp(SOUL->mAllFiles[i]);
+        QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[temp.fileName()]);
+        multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
 
+        QString text=tempmtew->returnContent();
+        qDebug()<<text;
 
-
-
-    //第一版:保存文件方式
-    // if(this->FilePath.size()==0)
-    // {
-    //     //没有默认路径就当做Save As
-    //     saveFileas();
-    // }
-    // else
-    // {
-    //     //覆盖掉原来的内容
-    //     QFile fileopen(this->FilePath);
-    //     if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
-    //     {
-    //         QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(this->FilePath).arg(fileopen.errorString()));
-    //         return ;
-    //     }
-
-    //     QTextStream writein(&fileopen);
-    //     writein.setEncoding(QStringConverter::Utf8);//设置编码方式
-    //     QString text=ui->textEdit->toPlainText();
-
-    //     writein<<text;
-    //     fileopen.close();
-    // }
+        writein<<text;
+        fileopen.close();
+    }
 }
 
 void HighLightEditor::saveFileas()
 {
+    //让用户自己选择一个路径
+    QString dirpath=QFileDialog::getExistingDirectory(this,"select a file path");
+    // qDebug()<<dirpath;
+    if(dirpath.size()==0)
+    {
+        return ;
+    }
+    //然后在这个路径下面新建一个文件夹，然后再在这个文件下面创建一个文件
+    bool confirm;
+    QString folderName = QInputDialog::getText(this,"请输入文件夹的名称","请输入文件夹的名称",QLineEdit::Normal,"NewFolder",&confirm);
+    if(folderName.size()==0 || confirm==false)
+    {
+        return ;
+    }
+    else
+    {
+        QDir baseDir(dirpath);
+        QString folderPath=baseDir.filePath(folderName);
 
+        if(baseDir.exists(folderName)==false)
+        {
+            if(!baseDir.mkdir(folderName))
+            {
+                QMessageBox::information(this,"error!!!","无法创建该文件夹，请重新检查");
+                return ;
+            }
+        }
+        else
+        {
+            QMessageBox::information(this,"warning!","该文件夹已经存在，请重新检查");
+            return ;
+        }
+    }
 
+    QString newPath=dirpath+"/"+folderName;
+    qDebug()<<newPath;
 
+    QStringList newFile;
+    for(int i=0;i<SOUL->mAllFiles.size();i++)
+    {
+        QFileInfo temp(SOUL->mAllFiles[i]);
 
+        QString sourceFilePath(SOUL->mAllFiles[i]);//源文件路径
 
+        QString targetFilePath=newPath+"/"+FileNameRefined(SOUL->mAllFiles[i]);
+        qDebug()<<targetFilePath;
 
+        bool copysuccess=QFile::copy(sourceFilePath,targetFilePath);
 
+        if(copysuccess)
+        {
+            newFile<<targetFilePath;
+            qDebug()<<temp.fileName()+"复制成功";
+        }
+        else
+        {
+            qDebug()<<temp.fileName()+"复制失败";
+        }
+    }
 
+    //还要将新修改的文本放进去
+    for(int i=0;i<newFile.size();i++)
+    {
+        QFile fileopen(newFile[i]);
+        if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFile[i]).arg(fileopen.errorString()));
+            return ;
+        }
+        QTextStream writein(&fileopen);
+        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
 
+        QFileInfo temp(newFile[i]);
+        QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[temp.fileName()]);
+        multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
 
-    //第一版:保存文件
-    // QString filename=QFileDialog::getSaveFileName(this,"select a path","text");
-    // bool TypeExist=FileTypeCheck(filename);
-    // if(TypeExist==false)
-    // {
-    //     if(this->FileType.size()==0)
-    //     {
-    //         if(SOUL->mAutoCompleteFileType==true)
-    //         {
-    //             // filename+=".txt";
-    //             filename+=SOUL->mDefaultFileType;
-    //         }
-    //         else
-    //         {
-    //             QMessageBox::information(this,"","请指定文件类型");
-    //             return ;
-    //         }
-    //     }
-    //     else
-    //     {
-    //         filename+=+"."+this->FileType;
-    //     }
-    // }
+        QString text=tempmtew->returnContent();
+        qDebug()<<text;
 
-    // QFile fileopen(filename);
-    // if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
-    // {
-    //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(filename).arg(fileopen.errorString()));
-    //     return ;
-    // }
-
-    // QTextStream writein(&fileopen);
-    // writein.setEncoding(QStringConverter::Utf8);//设置编码方式
-    // QString text=ui->textEdit->toPlainText();
-
-    // writein<<text;
-    // fileopen.close();
+        writein<<text;
+        fileopen.close();
+    }
 }
 
 void HighLightEditor::withdraw()
@@ -414,6 +724,47 @@ void HighLightEditor::InfoRefined(QString &fullstr)
     this->FileType=filetype;
 
 }
+
+QString HighLightEditor::FileNameRefined(QString &fullstr)
+{
+    QString Copy=fullstr;
+    MyStringReverse(Copy);
+
+    // qDebug()<<"Copy : "<<Copy;
+
+    QString filetype="";
+    QString filename="";
+
+    bool transfer=false;
+    for(int i=0;i<Copy.size();i++)
+    {
+        if(Copy[i]=='.')
+        {
+            transfer=true;
+            continue;
+        }
+        if(Copy[i]=='/')
+        {
+            break;
+        }
+
+        if(transfer==false)
+        {
+            filetype+=Copy[i];
+            continue;
+        }
+        if(transfer==true)
+        {
+            filename+=Copy[i];
+            continue;
+        }
+    }
+
+    MyStringReverse(filetype);
+    MyStringReverse(filename);
+    return filename+"."+filetype;
+}
+
 
 bool HighLightEditor::FileTypeCheck(QString &fullstr)
 {

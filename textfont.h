@@ -36,12 +36,12 @@ public:
     QString mFontFamily;
     int mFontSize;
 
-    //normal2    
+    //normal2
     QStringList mAllFiles;//获取多个文件的绝对路径
     QList<QFileInfo>mAllFilesInfo;//保存这些文件的信息，
     QString mDefaultFileType;
     bool mAutoCompleteFileType;
-    QString mDefaultFilePath;//每次保存文件的时候都在这个目录下面创建一个新的文件夹
+    QString mDefaultFilePath;//项目路径                每次保存文件的时候都在这个目录下面创建一个新的文件夹
     bool mAutoCompleteLineIndicator;//当按下回车的时候自动添加新的行标
     bool mAutoRotateJudger;//判断能否旋转到
 

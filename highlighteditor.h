@@ -7,11 +7,15 @@
 #include<QFileDialog>
 #include<QFile>
 #include<QMessageBox>
+#include<QStandardItemModel>
+#include<QInputDialog>
+#include<QSplitter>
 #include"textfont.h"
 #include"palette.h"
 #include"myqsyntaxhighlighter.h"
 #include"MySmallTools.h"
 #include"option.h"
+#include"multitexteditwindow.h"
 
 extern TEXTFONT * SOUL;
 extern TEXTFONT NEW_FONT;
@@ -34,7 +38,8 @@ public:
     void textEditScroll();
     void textBrowserScroll();
     //文件
-    void openFile();
+    void createnewFile();
+    void openFile();//既是打开也是新批量增加文件
     void saveFile();
     void saveFileas();
 
@@ -50,16 +55,19 @@ public:
 public:
     QClipboard * clipboard;
 
+    MyQSyntaxHighlighter * Highlighter=nullptr;
+
     QString FilePath="";
     QString FileName="";
     QString FileType="";//没有保存到'.'
     void InfoRefined(QString &fullstr);
+    QString FileNameRefined(QString &fullstr);
     bool FileTypeCheck(QString &fullstr);
 
     explicit HighLightEditor(QWidget *parent = nullptr);
     ~HighLightEditor();
 
-    MyQSyntaxHighlighter * Highlighter=nullptr;
+    QSplitter * splitter=nullptr;
 
     //默认字体是Consolas,字号是12
     // QString mFontFamily="Consolas";
@@ -79,7 +87,19 @@ public:
     //图标栏目
     QToolBar * fileToolBar=nullptr;
 
+    //多个文件，在窗口右侧添加tree view来实现文件的切换
+    std::unordered_map<QString,bool>FileExists;
+    std::unordered_map<QString,int>WidgetIndexMAP;
+    QStandardItemModel * mModel=nullptr;
+    int WidgetIndex=0;
+
+    //2025-08-15给添加进来的文件分类: .txt .NC .H .MPF等等
+    QStandardItem * TXT=nullptr;
+    QStandardItem * NC=nullptr;
+    QStandardItem * H=nullptr;
+    QStandardItem * MPF=nullptr;
 private:
     Ui::HighLightEditor *ui;
 };
 #endif // HIGHLIGHTEDITOR_H
+

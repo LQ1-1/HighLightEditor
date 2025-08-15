@@ -15,5 +15,7 @@
         <file>assets/confirmicon .png</file>
         <file>assets/selecticon.png</file>
         <file>assets/unknownicon.png</file>
+        <file>assets/addfileicon.png</file>
+        <file>assets/createnewfileicon.png</file>
     </qresource>
 </RCC>

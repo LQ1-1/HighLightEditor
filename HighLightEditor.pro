@@ -17,6 +17,7 @@ SOURCES += \
     keywordexample.cpp \
     main.cpp \
     highlighteditor.cpp \
+    multitexteditwindow.cpp \
     myqsyntaxhighlighter.cpp \
     normal1widget.cpp \
     normal2widget.cpp \
@@ -34,6 +35,7 @@ HEADERS += \
     fontfamilywidget.h \
     highlighteditor.h \
     keywordexample.h \
+    multitexteditwindow.h \
     myqsyntaxhighlighter.h \
     normal1widget.h \
     normal2widget.h \
@@ -50,6 +52,7 @@ FORMS += \
     fontfamilywidget.ui \
     highlighteditor.ui \
     keywordexample.ui \
+    multitexteditwindow.ui \
     normal1widget.ui \
     normal2widget.ui \
     option.ui \
