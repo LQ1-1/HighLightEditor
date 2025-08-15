@@ -4,6 +4,9 @@
 #include <QMainWindow>
 #include<QClipboard>
 #include<QPalette>
+#include<QFileDialog>
+#include<QFile>
+#include<QMessageBox>
 #include"textfont.h"
 #include"palette.h"
 #include"myqsyntaxhighlighter.h"
@@ -26,6 +29,7 @@ class HighLightEditor : public QMainWindow
 
 public:
     void TextFontChange();
+    void BackgroudColorChange();
     void lineNumberIndicator();
     void textEditScroll();
     void textBrowserScroll();
@@ -60,6 +64,20 @@ public:
     //默认字体是Consolas,字号是12
     // QString mFontFamily="Consolas";
     // int mFontSize=12;
+
+    void MenuTextStyleSheet(QColor &TextColorw,QColor &BackgroundColor);
+
+    //添加菜单选项
+    QMenu * fileMenu=nullptr;
+
+    QMenu * editMenu=nullptr;
+
+    QMenu * viewMenu=nullptr;
+
+    QMenu * toolMenu=nullptr;
+
+    //图标栏目
+    QToolBar * fileToolBar=nullptr;
 
 private:
     Ui::HighLightEditor *ui;

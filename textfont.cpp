@@ -4,6 +4,7 @@ TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
 {
     //normal1的部分
     this->mBackgroundColor="黑色";
+    this->mMenuBarTextColor="白色";
     this->mToolBar=true;
 
     //字体字号的部分
@@ -20,6 +21,8 @@ TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
     this->mDefaultFileType=".txt";
     this->mAutoCompleteFileType=true;
     this->mDefaultFilePath="";                      //路径为空，会要求选择路径
+    this->mAutoCompleteLineIndicator=true;
+    this->mAutoRotateJudger=true;
 }
 
 TEXTFONT::~TEXTFONT()
@@ -41,6 +44,7 @@ void TEXTFONT::CoverupNormal1(const TEXTFONT &OTHER)
     //影响背景颜色和工具条，这部分内容需要改完马上就生效
     //normal1的部分
     this->mBackgroundColor=OTHER.mBackgroundColor;
+    this->mMenuBarTextColor=OTHER.mMenuBarTextColor;
     this->mToolBar=OTHER.mToolBar;
 }
 

@@ -2,6 +2,11 @@
 #define NORMAL1WIDGET_H
 
 #include <QWidget>
+#include"textfont.h"
+#include"palette.h"
+
+extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 namespace Ui {
 class normal1widget;
@@ -17,6 +22,12 @@ public:
 
 private slots:
     void on_comboBox_colortheme_currentTextChanged(const QString &arg1);
+
+    void on_btn_apply_clicked();
+
+    void on_chb_canceltoolbar_checkStateChanged(const Qt::CheckState &arg1);
+
+    void on_comboBox_menutextcolor_currentTextChanged(const QString &arg1);
 
 private:
     Ui::normal1widget *ui;

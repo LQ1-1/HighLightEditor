@@ -17,6 +17,7 @@ int main(int argc, char *argv[])
 
     InitMap(MAP);
     InitColorMAP(ColorMAP);
+    InitMenuTextColorMAP(MenuTextColorMAP);
 
     QApplication a(argc, argv);
 

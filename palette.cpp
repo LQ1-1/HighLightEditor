@@ -45,9 +45,20 @@ std::vector<QColor>BackgroundColor=
     QColor(255, 255, 255),      //9白色
 };
 
+std::vector<QColor>MenuTextColor=
+{
+    QColor(0,0,0),//0黑色
+    QColor(255,255,255),//1白色
+    QColor(255,0,0),//2红色
+    QColor(0,255,0),//3绿色
+    QColor(0,0,255),//4蓝色
+};
+
 std::unordered_map<std::string,int>MAP;
 
 std::unordered_map<std::string,int>ColorMAP;
+
+std::unordered_map<std::string,int>MenuTextColorMAP;
 
 void InitMap(std::unordered_map<std::string,int>&MAP)
 {
@@ -96,4 +107,15 @@ void InitColorMAP(std::unordered_map<std::string,int>&ColorMAP)
     ColorMAP["淡蓝色"]=8;
 
     ColorMAP["白色"]=9;
+}
+
+void InitMenuTextColorMAP(std::unordered_map<std::string, int> &MenuTextColorMAP)
+{
+    MenuTextColorMAP["黑色"]=0;
+
+    MenuTextColorMAP["白色"]=1;
+    MenuTextColorMAP["红色"]=2;
+    MenuTextColorMAP["绿色"]=3;
+
+    MenuTextColorMAP["蓝色"]=4;
 }

@@ -90,13 +90,16 @@
    <property name="geometry">
     <rect>
      <x>20</x>
-     <y>60</y>
+     <y>110</y>
      <width>91</width>
      <height>19</height>
     </rect>
    </property>
    <property name="text">
     <string>开启工具条</string>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
    </property>
   </widget>
   <widget class="QPushButton" name="btn_apply">
@@ -115,6 +118,54 @@
     <iconset resource="res.qrc">
      <normaloff>:/assets/confirmicon .png</normaloff>:/assets/confirmicon .png</iconset>
    </property>
+  </widget>
+  <widget class="QLabel" name="lb_menutextcolor">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>60</y>
+     <width>81</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>菜单字体颜色:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="comboBox_menutextcolor">
+   <property name="geometry">
+    <rect>
+     <x>100</x>
+     <y>60</y>
+     <width>141</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>黑色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>白色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>红色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>绿色</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>蓝色</string>
+    </property>
+   </item>
   </widget>
  </widget>
  <resources>

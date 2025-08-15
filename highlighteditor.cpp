@@ -4,9 +4,6 @@
 #include<QToolBar>
 #include<QAction>
 #include<QDebug>
-#include<QFileDialog>
-#include<QFile>
-#include<QMessageBox>
 #include<QTextBlock>
 #include<QScrollBar>
 #include"option.h"
@@ -22,6 +19,8 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
 
     connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);
+
+    connect(SOUL,&TEXTFONT::BackgroundColorChange,this,&HighLightEditor::BackgroudColorChange);
 
     connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);
 
@@ -39,16 +38,16 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     ui->textBrowser->setMaximumWidth(50);
 
     //添加菜单选项
-    QMenu * fileMenu= this->menuBar()->addMenu("文件");
+    this->fileMenu= this->menuBar()->addMenu("文件");
 
-    QMenu * editMenu=this->menuBar()->addMenu("编辑");
+    this->editMenu=this->menuBar()->addMenu("编辑");
 
-    QMenu * viewMenu=this->menuBar()->addMenu("视图");
+    this->viewMenu=this->menuBar()->addMenu("视图");
 
-    QMenu * toolMenu=this->menuBar()->addMenu("工具");
+    this->toolMenu=this->menuBar()->addMenu("工具");
 
     //图标栏目
-    QToolBar * fileToolBar=this->addToolBar("文件");
+    this->fileToolBar=this->addToolBar("文件");
 
     //----------------------------------文件栏目------------------------------------//
 
@@ -120,7 +119,6 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //----------------------------------工具栏目------------------------------------//
 
-
     //layout自适应窗口变化
     ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
     ui->horizontalLayout->setSpacing(0); // 部件间间距
@@ -131,6 +129,10 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     qpw.setColor(QPalette::Window,BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);//默认给黑色
     this->setPalette(qpw);
 
+    this->MenuTextStyleSheet(MenuTextColor[MenuTextColorMAP[SOUL->mMenuBarTextColor]],BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);//设置默认菜单栏字体颜色为白色
+
+    this->fileToolBar->setVisible(SOUL->mToolBar);
+
     setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 }
 
@@ -139,102 +141,153 @@ HighLightEditor::~HighLightEditor()
     delete ui;
 }
 
+void HighLightEditor::MenuTextStyleSheet(QColor &TextColor,QColor &BackgroundColor)
+{
+    QString menubarstyle=QString
+        (
+        "QMenuBar::item {color: rgb(%1, %2, %3); }"
+        "QMenu::item { color: rgb(%1, %2, %3); }"
+        "QMenu { background-color: rgb(%4, %5, %6); }"
+        "QMenu::item:selected { background-color: rgb(80,80,80); }"
+        ).arg(TextColor.red()).arg(TextColor.green()).arg(TextColor.blue()).arg(BackgroundColor.red()).arg(BackgroundColor.green()).arg(BackgroundColor.blue());
+    this->setStyleSheet(menubarstyle);
+}
+
 void HighLightEditor::openFile()
 {
+    QStringList newFiles=QFileDialog::getOpenFileNames(this,"select your files");
+
+    SOUL->mAllFiles+=newFiles;
+    for(int i=0;i<SOUL->mAllFiles.size();i++)
+    {
+        qDebug()<<SOUL->mAllFiles[i];
+    }
+    for(int i=0;i<SOUL->mAllFiles.size();i++)
+    {
+        QFileInfo temp(SOUL->mAllFiles[i]);
+        SOUL->mAllFilesInfo<<temp;
+    }
+    for(int i=0;i<SOUL->mAllFilesInfo.size();i++)
+    {
+        qDebug()<<SOUL->mAllFilesInfo[i].filesystemAbsoluteFilePath()<<" "<<SOUL->mAllFilesInfo[i].fileName()<<" "<<SOUL->mAllFilesInfo[i].suffix();
+    }
+
+
+
+
+
+    //第一版:打开文件
     //获取文件（绝对路径）
-    QString fileName=QFileDialog::getOpenFileName(this,"select a document");
-    qDebug()<<"路径 : "<<fileName;
-    if(fileName.size()>0)
-    {
-        InfoRefined(fileName);
-        // qDebug()<<this->FilePath<<" "<<this->FileName<<" "<<this->FileType;
-    }
+    // QString fileName=QFileDialog::getOpenFileName(this,"select a document");
+    // qDebug()<<"路径 : "<<fileName;
+    // if(fileName.size()>0)
+    // {
+    //     InfoRefined(fileName);//提取路径信息，文件名，文件类型
+    //     // qDebug()<<this->FilePath<<" "<<this->FileName<<" "<<this->FileType;
+    // }
 
-    QFile fileopen(fileName);
-    if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
-    {
-        QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(fileName).arg(fileopen.errorString()));
-        return ;
-    }
+    // QFile fileopen(fileName);
+    // if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+    // {
+    //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(fileName).arg(fileopen.errorString()));
+    //     return ;
+    // }
 
-    QTextStream loadin(&fileopen);
-    loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
-    QString context=loadin.readAll();//读取文件中的内容
+    // QTextStream loadin(&fileopen);
+    // loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+    // QString context=loadin.readAll();//读取文件中的内容
 
-    fileopen.close();
-    ui->textEdit->setText(context);
+    // fileopen.close();
+    // ui->textEdit->setText(context);
 
-    QFont font(SOUL->mFontFamily,SOUL->mFontSize);
-    ui->textEdit->setFont(font);
+    // QFont font(SOUL->mFontFamily,SOUL->mFontSize);
+    // ui->textEdit->setFont(font);
 
-    QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
-    ui->textBrowser->setFont(bfont);
+    // QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
+    // ui->textBrowser->setFont(bfont);
 }
 
 void HighLightEditor::saveFile()
 {
-    if(this->FilePath.size()==0)
-    {
-        //没有默认路径就当做Save As
-        saveFileas();
-    }
-    else
-    {
-        //覆盖掉原来的内容
-        QFile fileopen(this->FilePath);
-        if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
-        {
-            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(this->FilePath).arg(fileopen.errorString()));
-            return ;
-        }
 
-        QTextStream writein(&fileopen);
-        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
-        QString text=ui->textEdit->toPlainText();
 
-        writein<<text;
-        fileopen.close();
-    }
+
+
+
+    //第一版:保存文件方式
+    // if(this->FilePath.size()==0)
+    // {
+    //     //没有默认路径就当做Save As
+    //     saveFileas();
+    // }
+    // else
+    // {
+    //     //覆盖掉原来的内容
+    //     QFile fileopen(this->FilePath);
+    //     if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+    //     {
+    //         QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(this->FilePath).arg(fileopen.errorString()));
+    //         return ;
+    //     }
+
+    //     QTextStream writein(&fileopen);
+    //     writein.setEncoding(QStringConverter::Utf8);//设置编码方式
+    //     QString text=ui->textEdit->toPlainText();
+
+    //     writein<<text;
+    //     fileopen.close();
+    // }
 }
 
 void HighLightEditor::saveFileas()
 {
-    QString filename=QFileDialog::getSaveFileName(this,"select a path","text");
-    bool TypeExist=FileTypeCheck(filename);
-    if(TypeExist==false)
-    {
-        if(this->FileType.size()==0)
-        {
-            if(SOUL->mAutoCompleteFileType==true)
-            {
-                // filename+=".txt";
-                filename+=SOUL->mDefaultFileType;
-            }
-            else
-            {
-                QMessageBox::information(this,"","请指定文件类型");
-                return ;
-            }
-        }
-        else
-        {
-            filename+=+"."+this->FileType;
-        }
-    }
 
-    QFile fileopen(filename);
-    if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
-    {
-        QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(filename).arg(fileopen.errorString()));
-        return ;
-    }
 
-    QTextStream writein(&fileopen);
-    writein.setEncoding(QStringConverter::Utf8);//设置编码方式
-    QString text=ui->textEdit->toPlainText();
 
-    writein<<text;
-    fileopen.close();
+
+
+
+
+
+
+
+    //第一版:保存文件
+    // QString filename=QFileDialog::getSaveFileName(this,"select a path","text");
+    // bool TypeExist=FileTypeCheck(filename);
+    // if(TypeExist==false)
+    // {
+    //     if(this->FileType.size()==0)
+    //     {
+    //         if(SOUL->mAutoCompleteFileType==true)
+    //         {
+    //             // filename+=".txt";
+    //             filename+=SOUL->mDefaultFileType;
+    //         }
+    //         else
+    //         {
+    //             QMessageBox::information(this,"","请指定文件类型");
+    //             return ;
+    //         }
+    //     }
+    //     else
+    //     {
+    //         filename+=+"."+this->FileType;
+    //     }
+    // }
+
+    // QFile fileopen(filename);
+    // if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+    // {
+    //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(filename).arg(fileopen.errorString()));
+    //     return ;
+    // }
+
+    // QTextStream writein(&fileopen);
+    // writein.setEncoding(QStringConverter::Utf8);//设置编码方式
+    // QString text=ui->textEdit->toPlainText();
+
+    // writein<<text;
+    // fileopen.close();
 }
 
 void HighLightEditor::withdraw()
@@ -305,6 +358,17 @@ void HighLightEditor::TextFontChange()
     newFont.setStrikeOut(SOUL->mEliminateline);
 
     ui->textEdit->setFont(newFont);
+}
+
+void HighLightEditor::BackgroudColorChange()
+{
+    this->MenuTextStyleSheet(MenuTextColor[MenuTextColorMAP[SOUL->mMenuBarTextColor]],BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);
+
+    QPalette qpw=this->palette();
+    qpw.setColor(QPalette::Window,BackgroundColor[ColorMAP[SOUL->mBackgroundColor]]);
+    this->setPalette(qpw);
+
+    this->fileToolBar->setVisible(SOUL->mToolBar);
 }
 
 void HighLightEditor::InfoRefined(QString &fullstr)
@@ -406,5 +470,5 @@ void HighLightEditor::textEditScroll()
 
 void HighLightEditor::textBrowserScroll()
 {
-ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
+    ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
 }

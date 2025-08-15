@@ -8,12 +8,15 @@
 
 extern std::vector<std::vector<QColor>>Palette;
 extern std::vector<QColor>BackgroundColor;
+extern std::vector<QColor>MenuTextColor;
 
 //需要用QColor的时候就是Palette[StyleIndex][MAP[X|XP]]
 extern std::unordered_map<std::string,int>MAP;
 extern std::unordered_map<std::string,int>ColorMAP;
+extern std::unordered_map<std::string,int>MenuTextColorMAP;
 
 void InitMap(std::unordered_map<std::string,int>&MAP);
 void InitColorMAP(std::unordered_map<std::string,int>&ColorMAP);
+void InitMenuTextColorMAP(std::unordered_map<std::string,int>&MenuTextColorMAP);
 
 #endif // PALETTE_H
