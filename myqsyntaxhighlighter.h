@@ -50,8 +50,13 @@ public:
 
     void addFTextFormat();
 
+    void addRTectFormat();
+
     void addMTextFormat();
 
+    void G0LineFormat(const QString &text);
+
+    void NFragmentTextFormat();
 };
 
 #endif // MYQSYNTAXHIGHLIGHTER_H

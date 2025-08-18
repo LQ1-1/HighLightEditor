@@ -13,10 +13,13 @@
 #include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QHeaderView>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
+#include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QTextBrowser>
 #include <QtWidgets/QTextEdit>
+#include <QtWidgets/QTreeView>
 #include <QtWidgets/QWidget>
 
 QT_BEGIN_NAMESPACE
@@ -27,15 +30,19 @@ public:
     QWidget *centralwidget;
     QWidget *horizontalLayoutWidget;
     QHBoxLayout *horizontalLayout;
-    QTextBrowser *textBrowser;
+    QStackedWidget *sw;
+    QWidget *page;
+    QWidget *page_2;
+    QTreeView *treeView;
     QTextEdit *textEdit;
+    QTextBrowser *textBrowser;
     QMenuBar *menubar;
 
     void setupUi(QMainWindow *HighLightEditor)
     {
         if (HighLightEditor->objectName().isEmpty())
             HighLightEditor->setObjectName("HighLightEditor");
-        HighLightEditor->resize(993, 684);
+        HighLightEditor->resize(1318, 867);
         QIcon icon;
         icon.addFile(QString::fromUtf8(":/assets/windowicon.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         HighLightEditor->setWindowIcon(icon);
@@ -47,20 +54,34 @@ public:
         horizontalLayout = new QHBoxLayout(horizontalLayoutWidget);
         horizontalLayout->setObjectName("horizontalLayout");
         horizontalLayout->setContentsMargins(0, 0, 0, 0);
-        textBrowser = new QTextBrowser(horizontalLayoutWidget);
-        textBrowser->setObjectName("textBrowser");
+        sw = new QStackedWidget(horizontalLayoutWidget);
+        sw->setObjectName("sw");
+        page = new QWidget();
+        page->setObjectName("page");
+        sw->addWidget(page);
+        page_2 = new QWidget();
+        page_2->setObjectName("page_2");
+        sw->addWidget(page_2);
 
-        horizontalLayout->addWidget(textBrowser);
+        horizontalLayout->addWidget(sw);
 
-        textEdit = new QTextEdit(horizontalLayoutWidget);
+        treeView = new QTreeView(horizontalLayoutWidget);
+        treeView->setObjectName("treeView");
+
+        horizontalLayout->addWidget(treeView);
+
+        textEdit = new QTextEdit(centralwidget);
         textEdit->setObjectName("textEdit");
-
-        horizontalLayout->addWidget(textEdit);
-
+        textEdit->setEnabled(false);
+        textEdit->setGeometry(QRect(1270, 800, 41, 41));
+        textBrowser = new QTextBrowser(centralwidget);
+        textBrowser->setObjectName("textBrowser");
+        textBrowser->setEnabled(false);
+        textBrowser->setGeometry(QRect(1280, 760, 31, 31));
         HighLightEditor->setCentralWidget(centralwidget);
         menubar = new QMenuBar(HighLightEditor);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 993, 21));
+        menubar->setGeometry(QRect(0, 0, 1318, 21));
         HighLightEditor->setMenuBar(menubar);
 
         retranslateUi(HighLightEditor);

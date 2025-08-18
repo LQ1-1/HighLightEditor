@@ -17,5 +17,6 @@
         <file>assets/unknownicon.png</file>
         <file>assets/addfileicon.png</file>
         <file>assets/createnewfileicon.png</file>
+        <file>assets/replaceicon.png</file>
     </qresource>
 </RCC>

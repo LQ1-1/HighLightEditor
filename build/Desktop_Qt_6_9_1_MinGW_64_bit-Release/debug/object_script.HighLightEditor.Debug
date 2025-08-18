@@ -1,11 +1,13 @@
 debug/MySmallTools.o
 debug/advancedwidget.o
 debug/copilotwidget.o
+debug/customtextedit.o
 debug/fontexample.o
 debug/fontfamilywidget.o
 debug/keywordexample.o
 debug/main.o
 debug/highlighteditor.o
+debug/multitexteditwindow.o
 debug/myqsyntaxhighlighter.o
 debug/normal1widget.o
 debug/normal2widget.o
@@ -17,10 +19,12 @@ debug/textfont.o
 debug/qrc_res.o
 debug/moc_advancedwidget.o
 debug/moc_copilotwidget.o
+debug/moc_customtextedit.o
 debug/moc_fontexample.o
 debug/moc_fontfamilywidget.o
 debug/moc_highlighteditor.o
 debug/moc_keywordexample.o
+debug/moc_multitexteditwindow.o
 debug/moc_normal1widget.o
 debug/moc_normal2widget.o
 debug/moc_option.o

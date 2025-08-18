@@ -15,6 +15,9 @@ extern std::unordered_map<std::string,int>MAP;
 extern std::unordered_map<std::string,int>ColorMAP;
 extern std::unordered_map<std::string,int>MenuTextColorMAP;
 
+extern QColor cG0Line;
+extern QColor cNnumText;
+
 void InitMap(std::unordered_map<std::string,int>&MAP);
 void InitColorMAP(std::unordered_map<std::string,int>&ColorMAP);
 void InitMenuTextColorMAP(std::unordered_map<std::string,int>&MenuTextColorMAP);

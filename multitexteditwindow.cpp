@@ -18,11 +18,8 @@ multitexteditwindow::multitexteditwindow(QWidget *parent)
     connect(ui->textEdit,&QTextEdit::textChanged,this,&multitexteditwindow::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
 
 
-
-
-
-
     ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->textBrowser->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     QSizePolicy policy = ui->textBrowser->sizePolicy();
     policy.setHorizontalPolicy(QSizePolicy::Maximum);
     ui->textBrowser->setSizePolicy(policy);

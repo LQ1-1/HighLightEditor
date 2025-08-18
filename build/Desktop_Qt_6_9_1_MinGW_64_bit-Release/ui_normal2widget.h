@@ -30,7 +30,9 @@ public:
     QPushButton *btn_apply;
     QLineEdit *lineEdit;
     QLabel *label;
-    QPushButton *pushButton;
+    QPushButton *btn_pathchoose;
+    QCheckBox *checkBox;
+    QCheckBox *checkBox_2;
 
     void setupUi(QWidget *normal2widget)
     {
@@ -43,11 +45,14 @@ public:
         comboBox_filetype = new QComboBox(normal2widget);
         comboBox_filetype->addItem(QString());
         comboBox_filetype->addItem(QString());
+        comboBox_filetype->addItem(QString());
+        comboBox_filetype->addItem(QString());
         comboBox_filetype->setObjectName("comboBox_filetype");
         comboBox_filetype->setGeometry(QRect(120, 20, 141, 22));
         chb_autocompletefiletype = new QCheckBox(normal2widget);
         chb_autocompletefiletype->setObjectName("chb_autocompletefiletype");
         chb_autocompletefiletype->setGeometry(QRect(20, 50, 121, 31));
+        chb_autocompletefiletype->setChecked(true);
         btn_apply = new QPushButton(normal2widget);
         btn_apply->setObjectName("btn_apply");
         btn_apply->setGeometry(QRect(530, 470, 75, 23));
@@ -56,16 +61,25 @@ public:
         btn_apply->setIcon(icon);
         lineEdit = new QLineEdit(normal2widget);
         lineEdit->setObjectName("lineEdit");
-        lineEdit->setGeometry(QRect(120, 90, 141, 21));
+        lineEdit->setGeometry(QRect(120, 90, 271, 31));
         label = new QLabel(normal2widget);
         label->setObjectName("label");
-        label->setGeometry(QRect(20, 90, 91, 21));
-        pushButton = new QPushButton(normal2widget);
-        pushButton->setObjectName("pushButton");
-        pushButton->setGeometry(QRect(270, 90, 61, 23));
+        label->setGeometry(QRect(20, 90, 91, 31));
+        btn_pathchoose = new QPushButton(normal2widget);
+        btn_pathchoose->setObjectName("btn_pathchoose");
+        btn_pathchoose->setGeometry(QRect(400, 90, 51, 31));
         QIcon icon1;
         icon1.addFile(QString::fromUtf8(":/assets/selecticon.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton->setIcon(icon1);
+        btn_pathchoose->setIcon(icon1);
+        checkBox = new QCheckBox(normal2widget);
+        checkBox->setObjectName("checkBox");
+        checkBox->setEnabled(true);
+        checkBox->setGeometry(QRect(20, 160, 121, 31));
+        checkBox->setChecked(true);
+        checkBox_2 = new QCheckBox(normal2widget);
+        checkBox_2->setObjectName("checkBox_2");
+        checkBox_2->setGeometry(QRect(20, 190, 121, 31));
+        checkBox_2->setChecked(true);
 
         retranslateUi(normal2widget);
 
@@ -77,12 +91,16 @@ public:
         normal2widget->setWindowTitle(QCoreApplication::translate("normal2widget", "Form", nullptr));
         lb_filetype->setText(QCoreApplication::translate("normal2widget", "\351\273\230\350\256\244\346\226\207\344\273\266\347\261\273\345\236\213(T):", nullptr));
         comboBox_filetype->setItemText(0, QCoreApplication::translate("normal2widget", ".txt", nullptr));
-        comboBox_filetype->setItemText(1, QCoreApplication::translate("normal2widget", ".NC", nullptr));
+        comboBox_filetype->setItemText(1, QCoreApplication::translate("normal2widget", ".H", nullptr));
+        comboBox_filetype->setItemText(2, QCoreApplication::translate("normal2widget", ".MPF", nullptr));
+        comboBox_filetype->setItemText(3, QCoreApplication::translate("normal2widget", ".NC", nullptr));
 
         chb_autocompletefiletype->setText(QCoreApplication::translate("normal2widget", "\350\207\252\345\212\250\350\241\245\345\205\205\346\226\207\344\273\266\347\261\273\345\236\213", nullptr));
         btn_apply->setText(QCoreApplication::translate("normal2widget", "\345\272\224\347\224\250", nullptr));
         label->setText(QCoreApplication::translate("normal2widget", "\351\273\230\350\256\244\344\277\235\345\255\230\350\267\257\345\276\204(P):", nullptr));
-        pushButton->setText(QCoreApplication::translate("normal2widget", "\351\200\211\346\213\251", nullptr));
+        btn_pathchoose->setText(QCoreApplication::translate("normal2widget", "\351\200\211\346\213\251", nullptr));
+        checkBox->setText(QCoreApplication::translate("normal2widget", "\345\274\200\345\220\257\350\207\252\345\212\250\346\267\273\345\212\240\350\241\214\346\240\207", nullptr));
+        checkBox_2->setText(QCoreApplication::translate("normal2widget", "\345\274\200\345\220\257\346\227\213\350\275\254\350\257\255\346\263\225\346\243\200\346\237\245", nullptr));
     } // retranslateUi
 
 };

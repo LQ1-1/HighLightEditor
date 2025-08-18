@@ -5,7 +5,7 @@ TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
     //normal1的部分
     this->mBackgroundColor="黑色";
     this->mMenuBarTextColor="白色";
-    this->mToolBar=true;
+    this->mToolBar=false;
 
     //字体字号的部分
     this->mKeywordhighlightStyle="STYLE1";

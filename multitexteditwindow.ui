@@ -27,11 +27,18 @@
      <widget class="QTextBrowser" name="textBrowser"/>
     </item>
     <item>
-     <widget class="QTextEdit" name="textEdit"/>
+     <widget class="customTextEdit" name="textEdit"/>
     </item>
    </layout>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>customTextEdit</class>
+   <extends>QTextEdit</extends>
+   <header>customtextedit.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

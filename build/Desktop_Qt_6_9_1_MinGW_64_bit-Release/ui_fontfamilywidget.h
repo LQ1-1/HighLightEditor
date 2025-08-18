@@ -55,7 +55,7 @@ public:
         lb_font->setGeometry(QRect(10, 10, 51, 16));
         fontComboBox_fontfamily = new QFontComboBox(FontFamilyWidget);
         fontComboBox_fontfamily->setObjectName("fontComboBox_fontfamily");
-        fontComboBox_fontfamily->setGeometry(QRect(10, 30, 171, 22));
+        fontComboBox_fontfamily->setGeometry(QRect(10, 30, 181, 22));
         lb_fonsize = new QLabel(FontFamilyWidget);
         lb_fonsize->setObjectName("lb_fonsize");
         lb_fonsize->setGeometry(QRect(210, 10, 51, 16));

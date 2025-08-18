@@ -12,6 +12,7 @@ SOURCES += \
     MySmallTools.cpp \
     advancedwidget.cpp \
     copilotwidget.cpp \
+    customtextedit.cpp \
     fontexample.cpp \
     fontfamilywidget.cpp \
     keywordexample.cpp \
@@ -31,6 +32,7 @@ HEADERS += \
     MySmallTools.h \
     advancedwidget.h \
     copilotwidget.h \
+    customtextedit.h \
     fontexample.h \
     fontfamilywidget.h \
     highlighteditor.h \

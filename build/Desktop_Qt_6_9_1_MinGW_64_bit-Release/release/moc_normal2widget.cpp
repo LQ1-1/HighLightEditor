@@ -38,10 +38,39 @@ template <> constexpr inline auto normal2widget::qt_create_metaobjectdata<qt_met
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "normal2widget"
+        "normal2widget",
+        "on_btn_pathchoose_clicked",
+        "",
+        "on_btn_apply_clicked",
+        "on_comboBox_filetype_currentTextChanged",
+        "arg1",
+        "on_chb_autocompletefiletype_checkStateChanged",
+        "Qt::CheckState",
+        "on_checkBox_checkStateChanged",
+        "on_checkBox_2_checkStateChanged"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Slot 'on_btn_pathchoose_clicked'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_apply_clicked'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_comboBox_filetype_currentTextChanged'
+        QtMocHelpers::SlotData<void(const QString &)>(4, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 5 },
+        }}),
+        // Slot 'on_chb_autocompletefiletype_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(6, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 7, 5 },
+        }}),
+        // Slot 'on_checkBox_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(8, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 7, 5 },
+        }}),
+        // Slot 'on_checkBox_2_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(9, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 7, 5 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -63,10 +92,17 @@ Q_CONSTINIT const QMetaObject normal2widget::staticMetaObject = { {
 void normal2widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<normal2widget *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->on_btn_pathchoose_clicked(); break;
+        case 1: _t->on_btn_apply_clicked(); break;
+        case 2: _t->on_comboBox_filetype_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 3: _t->on_chb_autocompletefiletype_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 4: _t->on_checkBox_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 5: _t->on_checkBox_2_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        default: ;
+        }
+    }
 }
 
 const QMetaObject *normal2widget::metaObject() const
@@ -85,6 +121,18 @@ void *normal2widget::qt_metacast(const char *_clname)
 int normal2widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 6)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 6;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 6)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 6;
+    }
     return _id;
 }
 QT_WARNING_POP

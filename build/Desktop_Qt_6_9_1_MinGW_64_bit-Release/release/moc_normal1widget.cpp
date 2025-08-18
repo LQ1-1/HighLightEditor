@@ -7,6 +7,7 @@
 *****************************************************************************/
 
 #include "../../../normal1widget.h"
+#include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -41,12 +42,26 @@ template <> constexpr inline auto normal1widget::qt_create_metaobjectdata<qt_met
         "normal1widget",
         "on_comboBox_colortheme_currentTextChanged",
         "",
-        "arg1"
+        "arg1",
+        "on_btn_apply_clicked",
+        "on_chb_canceltoolbar_checkStateChanged",
+        "Qt::CheckState",
+        "on_comboBox_menutextcolor_currentTextChanged"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Slot 'on_comboBox_colortheme_currentTextChanged'
         QtMocHelpers::SlotData<void(const QString &)>(1, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 3 },
+        }}),
+        // Slot 'on_btn_apply_clicked'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_chb_canceltoolbar_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(5, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 6, 3 },
+        }}),
+        // Slot 'on_comboBox_menutextcolor_currentTextChanged'
+        QtMocHelpers::SlotData<void(const QString &)>(7, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QString, 3 },
         }}),
     };
@@ -73,6 +88,9 @@ void normal1widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _i
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->on_comboBox_colortheme_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 1: _t->on_btn_apply_clicked(); break;
+        case 2: _t->on_chb_canceltoolbar_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 3: _t->on_comboBox_menutextcolor_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         default: ;
         }
     }
@@ -97,14 +115,14 @@ int normal1widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 1;
+        _id -= 4;
     }
     return _id;
 }

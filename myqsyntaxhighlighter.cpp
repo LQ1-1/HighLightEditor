@@ -12,6 +12,8 @@ MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlig
     addGTxtFormat();
     addFTextFormat();
     addMTextFormat();
+    addRTectFormat();
+    NFragmentTextFormat();
 
     connect(SOUL,&TEXTFONT::HighLightStyleChange,this,&MyQSyntaxHighlighter::TextFormatChange);
 }
@@ -32,6 +34,8 @@ void MyQSyntaxHighlighter::TextFormatChange()
     addGTxtFormat();
     addFTextFormat();
     addMTextFormat();
+    addRTectFormat();
+    NFragmentTextFormat();
 
     rehighlight();
 }
@@ -106,7 +110,7 @@ void MyQSyntaxHighlighter::mSetPatternFormat(QTextCharFormat &f1,HighlightRule &
     f1.setForeground(color1);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression(Keyword+"(?=\\d+)");
+    r1.pattern=QRegularExpression(Keyword+"(?=[-+]?\\d+)");
 
     HR.push_back(r1);
 
@@ -346,7 +350,32 @@ void MyQSyntaxHighlighter::addFTextFormat()
     f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["FT"]]);
 
     r1.format=f1;
-    r1.pattern=QRegularExpression("\\bF\\d+(?=\\D|$)");
+    r1.pattern=QRegularExpression("\\bF\\d+\\.?\\d*|\\bF=R\\d+\\.?\\d*(?=\\D|$)");
+    // r1.pattern=QRegularExpression("\\bF\\d+(?=\\D|$)");
+
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addRTectFormat()
+{
+    QString Keyword="R";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    // f1.setForeground(QColor(150, 220, 200));
+    f1.setForeground(Palette[SOUL->mHighlightstyle][MAP["FT"]]);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\bR\\d*=\\d+\\.?\\d*(?=[-+]?\\D|$)");
+    // r1.pattern=QRegularExpression("\\bF\\d+(?=\\D|$)");
 
     HR.push_back(r1);
 }
@@ -374,6 +403,52 @@ void MyQSyntaxHighlighter::addMTextFormat()
     HR.push_back(r1);
 }
 
+void MyQSyntaxHighlighter::G0LineFormat(const QString &text)
+{
+    QString Keyword="G0";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    f1.setForeground(cG0Line);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
+    if(r1.pattern.match(text).hasMatch())
+    {
+        this->setFormat(0,text.length(),f1);
+    }
+}
+
+void MyQSyntaxHighlighter::NFragmentTextFormat()
+{
+    QString Keyword="N";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+
+
+    f1.setFont(newFont);
+    f1.setFontStrikeOut(SOUL->mEliminateline);
+    // f1.setForeground(QColor(150, 220, 200));
+    f1.setForeground(cNnumText);
+
+    r1.format=f1;
+    r1.pattern=QRegularExpression("\\bN\\d+(?=\\D|$)");
+
+    HR.push_back(r1);
+}
+
 void MyQSyntaxHighlighter::highlightBlock(const QString &text)
 {
     for(auto &e:HR)
@@ -389,4 +464,7 @@ void MyQSyntaxHighlighter::highlightBlock(const QString &text)
             offset=start+length;
         }
     }
+
+    //G0所在行要全部标红
+    this->G0LineFormat(text);
 }

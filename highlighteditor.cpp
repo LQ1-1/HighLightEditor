@@ -73,7 +73,9 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     ui->textBrowser->setMaximumWidth(50);
 
     //添加菜单选项
-    this->fileMenu= this->menuBar()->addMenu("文件");
+    this->fileMenu=this->menuBar()->addMenu("文件");
+
+    this->projectMenu= this->menuBar()->addMenu("项目");
 
     this->editMenu=this->menuBar()->addMenu("编辑");
 
@@ -83,41 +85,78 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //图标栏目
     this->fileToolBar=this->addToolBar("文件");
-
     //----------------------------------文件栏目------------------------------------//
-    //该栏目的操作
+    QAction * createNewfile=new QAction(QIcon(":/assets/createnewfileicon.png"),"新建文件",fileMenu);
+    createNewfile->setShortcut(QKeySequence::New);
+    connect(createNewfile,&QAction::triggered,this,&HighLightEditor::createFile);
+    fileMenu->addAction(createNewfile);
+    fileToolBar->addAction(createNewfile);
 
-    //新建文件
-    QAction * createNewFile=new QAction(QIcon(":/assets/createnewfileicon.png"),"新建文件",fileMenu);
-    createNewFile->setShortcut(QKeySequence::New);
-    connect(createNewFile,&QAction::triggered,this,&HighLightEditor::createnewFile);
-    fileMenu->addAction(createNewFile);
-    fileToolBar->addAction(createNewFile);
-
-    //打开文件|添加文件
-    QAction * openfile=new QAction(QIcon(":/assets/addfileicon.png"),"添加文件",fileMenu);
+    QAction * openfile=new QAction(QIcon(":/assets/addfileicon.png"),"打开文件",fileMenu);
     openfile->setShortcut(QKeySequence::Open);
     connect(openfile,&QAction::triggered,this,&HighLightEditor::openFile);
     fileMenu->addAction(openfile);
     fileToolBar->addAction(openfile);
 
     //保存文件
-    QAction * savefile=new QAction(QIcon(":/assets/saveicon.png"),"保存文件" ,fileMenu);
+    QAction * savefile=new QAction(QIcon(":/assets/saveicon.png"),"保存文件" ,projectMenu);
     savefile->setShortcut(QKeySequence::Save);
     connect(savefile,&QAction::triggered,this,&HighLightEditor::saveFile);
     fileMenu->addAction(savefile);
     fileToolBar->addAction(savefile);
 
     //另存文件
-    QAction *savefileas=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件",fileMenu);
+    QAction *savefileas=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件",projectMenu);
     savefileas->setShortcut(QKeySequence::SaveAs);
     connect(savefileas,&QAction::triggered,this,&HighLightEditor::saveFileas);
     fileMenu->addAction(savefileas);
     fileToolBar->addAction(savefileas);
 
-    //----------------------------------文件栏目------------------------------------//
+
+    //----------------------------------文键栏目------------------------------------//
+
+
+
+    //----------------------------------项目栏目------------------------------------//2025-08-18-project形式?
+    //点击这一栏目的按键就是用现有的createnewFile()，openFile()，saveFile()，saveFileas()来处理
+    //该栏目的操作
+
+    //新建文件_p
+    QAction * createNewProject=new QAction(QIcon(":/assets/createnewfileicon.png"),"新建项目",projectMenu);//会新键一个文件夹出来
+    connect(createNewProject,&QAction::triggered,this,&HighLightEditor::createnewProject);
+    projectMenu->addAction(createNewProject);
+
+    //打开文件|添加文件_p
+    QAction * openfile_p=new QAction(QIcon(":/assets/addfileicon.png"),"打开文件",projectMenu);
+    connect(openfile_p,&QAction::triggered,this,&HighLightEditor::openProject);
+    projectMenu->addAction(openfile_p);
+
+    //保存文件_p
+    QAction * savefile_p=new QAction(QIcon(":/assets/saveicon.png"),"保存文件" ,projectMenu);
+    connect(savefile_p,&QAction::triggered,this,&HighLightEditor::saveProject);
+    projectMenu->addAction(savefile_p);
+
+    //另存文件_p
+    QAction *savefileas_p=new QAction(QIcon(":/assets/othersaveicon.png"),"另存文件",projectMenu);
+    connect(savefileas_p,&QAction::triggered,this,&HighLightEditor::saveProjectas);
+    projectMenu->addAction(savefileas_p);
+
+    //----------------------------------项目栏目------------------------------------//
 
     //----------------------------------编辑栏目------------------------------------//
+
+    //查找Find
+    QAction * search=new QAction(QIcon(":/assets/searchicon.png"),"查找",editMenu);
+    search->setShortcut(QKeySequence::Find);
+    connect(search,&QAction::triggered,this,&HighLightEditor::search);
+    editMenu->addAction(search);
+
+    //替换Replace
+    QAction * replace=new QAction(QIcon(":/assets/replaceicon.png"),"替换",editMenu);
+    replace->setShortcut(QKeySequence::Replace);
+    connect(replace,&QAction::triggered,this,&HighLightEditor::replace);
+    editMenu->addAction(replace);
+
     //撤销
     QAction * withdraw=new QAction(QIcon(":/assets/withdrawicon.png"),"撤销",editMenu);
     withdraw->setShortcut(QKeySequence::Undo);
@@ -172,8 +211,8 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     int totalwidth=this->width();
     int ratioSW=8;
     int ratioTreeview=2;
-    int swWidth=(totalwidth*ratioSW)/(ratioSW+ratioTreeview);qDebug()<<swWidth;
-    int treeviewWidth=(totalwidth*ratioTreeview)/(ratioSW+ratioTreeview);qDebug()<<treeviewWidth;
+    int swWidth=(totalwidth*ratioSW)/(ratioSW+ratioTreeview);
+    int treeviewWidth=(totalwidth*ratioTreeview)/(ratioSW+ratioTreeview);
     this->splitter->setSizes(QList<int>()<<swWidth<<treeviewWidth);
     this->splitter->setMaximumSize(0,150);
     this->splitter->setMaximumSize(1,150);
@@ -210,7 +249,7 @@ void HighLightEditor::MenuTextStyleSheet(QColor &TextColor,QColor &BackgroundCol
     this->setStyleSheet(menubarstyle);
 }
 
-void HighLightEditor::createnewFile()
+void HighLightEditor::createnewProject()
 {
     if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
     {
@@ -259,31 +298,34 @@ void HighLightEditor::createnewFile()
             }
 
             QFileInfo temp(fileName);
+            QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
             if(temp.suffix()=="txt")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 TXT->appendRow(newItem);
             }
             else if(temp.suffix()=="NC")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 NC->appendRow(newItem);
             }
             else if(temp.suffix()=="H")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 H->appendRow(newItem);
             }
             else if(temp.suffix()=="MPF")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 MPF->appendRow(newItem);
             }
+            this->MTEWsItem.append(newItem);
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
+            this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->WidgetIndexList.append(this->WidgetIndex);
 
             QTextStream loadin(&newFile);
-            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+
+            this->MysetEncoding(loadin,temp.suffix());
+            //loadin.setEncoding(QStringConverter::System);//设置编码方式
+
             QString context=loadin.readAll();//读取文件中的内容
 
             newFile.close();
@@ -324,37 +366,40 @@ void HighLightEditor::createnewFile()
             }
 
             QFileInfo temp(SOUL->mDefaultFilePath+fileName);
+            QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
             if(temp.suffix()=="txt")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 TXT->appendRow(newItem);
             }
             else if(temp.suffix()=="NC")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 NC->appendRow(newItem);
             }
             else if(temp.suffix()=="H")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 H->appendRow(newItem);
             }
             else if(temp.suffix()=="MPF")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 MPF->appendRow(newItem);
             }
+            this->MTEWsItem.append(newItem);
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
+            this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->WidgetIndexList.append(this->WidgetIndex);
 
             QTextStream loadin(&ex);
-            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+
+            this->MysetEncoding(loadin,temp.suffix());
+            // loadin.setEncoding(QStringConverter::System);//设置编码方式
+
             QString context=loadin.readAll();//读取文件中的内容
 
             ex.close();
             mtew->setContent(context);
             ui->sw->addWidget(mtew);
-            ui->sw->setCurrentIndex(0);
+            ui->sw->setCurrentIndex(WidgetIndex);
             this->WidgetIndex++;
         }
         return ;
@@ -362,7 +407,7 @@ void HighLightEditor::createnewFile()
 }
 
 //添加多个multitexteditwindow来显示不同文件的内容，在右侧的tree view显示文件名，当点击的时候需要跳转到相应文件页面
-void HighLightEditor::openFile()
+void HighLightEditor::openProject()
 {
     if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
     {
@@ -440,29 +485,29 @@ void HighLightEditor::openFile()
         QFileInfo temp(newFiles[i]);
         if(this->FileExists[temp.fileName()]==false)//说明该文件还没有被加入进来
         {
+
+            QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
             if(temp.suffix()=="txt")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 TXT->appendRow(newItem);
             }
             else if(temp.suffix()=="NC")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 NC->appendRow(newItem);
             }
             else if(temp.suffix()=="H")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 H->appendRow(newItem);
             }
             else if(temp.suffix()=="MPF")
             {
-                QStandardItem * newItem=new QStandardItem(QString(temp.fileName()));
                 MPF->appendRow(newItem);
             }
+            this->MTEWsItem.append(newItem);
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
             this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->WidgetIndexList.append(this->WidgetIndex);
             ui->sw->addWidget(mtew);
 
             QFile fileopen(newFiles[i]);
@@ -473,7 +518,10 @@ void HighLightEditor::openFile()
             }
 
             QTextStream loadin(&fileopen);
-            loadin.setEncoding(QStringConverter::Utf8);//设置编码方式
+
+            this->MysetEncoding(loadin,temp.suffix());
+            // loadin.setEncoding(QStringConverter::System);//设置编码方式
+
             QString context=loadin.readAll();//读取文件中的内容
 
             fileopen.close();
@@ -487,7 +535,7 @@ void HighLightEditor::openFile()
     ui->sw->setCurrentIndex(0);
 }
 
-void HighLightEditor::saveFile()
+void HighLightEditor::saveProject()
 {
     for(int i=0;i<SOUL->mAllFiles.size();i++)
     {
@@ -499,10 +547,13 @@ void HighLightEditor::saveFile()
             QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(SOUL->mAllFiles[i]).arg(fileopen.errorString()));
             return ;
         }
-        QTextStream writein(&fileopen);
-        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
 
         QFileInfo temp(SOUL->mAllFiles[i]);
+        QTextStream writein(&fileopen);
+
+        this->MysetEncoding(writein,temp.suffix());
+        // writein.setEncoding(QStringConverter::System);//设置编码方式
+
         QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[temp.fileName()]);
         multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
 
@@ -514,7 +565,7 @@ void HighLightEditor::saveFile()
     }
 }
 
-void HighLightEditor::saveFileas()
+void HighLightEditor::saveProjectas()
 {
     //让用户自己选择一个路径
     QString dirpath=QFileDialog::getExistingDirectory(this,"select a file path");
@@ -585,15 +636,19 @@ void HighLightEditor::saveFileas()
             QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFile[i]).arg(fileopen.errorString()));
             return ;
         }
-        QTextStream writein(&fileopen);
-        writein.setEncoding(QStringConverter::Utf8);//设置编码方式
 
         QFileInfo temp(newFile[i]);
+        QTextStream writein(&fileopen);
+
+        this->MysetEncoding(writein,temp.suffix());
+        // writein.setEncoding(QStringConverter::System);//设置编码方式
+
+
         QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[temp.fileName()]);
         multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
 
         QString text=tempmtew->returnContent();
-        qDebug()<<text;
+        // qDebug()<<text;
 
         writein<<text;
         fileopen.close();
@@ -642,6 +697,16 @@ void HighLightEditor::paste()
     {
         temptextedit->insertPlainText(text);
     }
+}
+
+void HighLightEditor::search()
+{
+
+}
+
+void HighLightEditor::replace()
+{
+
 }
 
 void HighLightEditor::optionact()
@@ -765,6 +830,42 @@ QString HighLightEditor::FileNameRefined(QString &fullstr)
     return filename+"."+filetype;
 }
 
+QString HighLightEditor::returnFileType(QString &fullstr)
+{
+    QString Copy=fullstr;
+    MyStringReverse(Copy);
+    QString filetype="";
+    QString filename="";
+
+    bool transfer=false;
+    for(int i=0;i<Copy.size();i++)
+    {
+        if(Copy[i]=='.')
+        {
+            transfer=true;
+            continue;
+        }
+        if(Copy[i]=='/')
+        {
+            break;
+        }
+
+        if(transfer==false)
+        {
+            filetype+=Copy[i];
+            continue;
+        }
+        if(transfer==true)
+        {
+            filename+=Copy[i];
+            continue;
+        }
+    }
+
+    MyStringReverse(filetype);
+    MyStringReverse(filename);
+    return filetype;
+}
 
 bool HighLightEditor::FileTypeCheck(QString &fullstr)
 {
@@ -792,6 +893,30 @@ bool HighLightEditor::FileTypeCheck(QString &fullstr)
     else
     {
         return true;
+    }
+}
+
+void HighLightEditor::MysetEncoding(QTextStream &loadin,const QString &suffix)
+{
+    if(suffix=="MPF")
+    {
+        loadin.setEncoding(QStringConverter::System);
+        return ;
+    }
+    else if(suffix=="NC")
+    {
+        loadin.setEncoding(QStringConverter::Utf8);
+        return ;
+    }
+    else if(suffix=="H")
+    {
+        loadin.setEncoding(QStringConverter::System);
+        return ;
+    }
+    else
+    {
+        loadin.setEncoding(QStringConverter::Utf8);
+        return ;
     }
 }
 
@@ -823,3 +948,272 @@ void HighLightEditor::textBrowserScroll()
 {
     ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
 }
+
+void HighLightEditor::createFile()
+{
+    bool confirm;
+    QString fName = QInputDialog::getText(this,"请输入文件名称","请输入文件名称",QLineEdit::Normal,"NewFolder",&confirm);
+    if(fName.size()==0 || confirm==false)
+    {
+        return ;
+    }
+    else
+    {
+        bool fType=FileTypeCheck(fName);
+        if(fType == false)
+        {
+            fName+=SOUL->mDefaultFileType;
+            if(this->FileExists[fName]==true)
+            {
+                QMessageBox::information(this,"warning","文件名重复");//检查同一次编辑的时候是否出现相同的文件名
+                return ;
+            }
+        }
+
+        QDir currentDir=QDir::current();
+        QString checkexist=currentDir.filePath(fName);
+        if(QFile::exists(checkexist))
+        {
+            QMessageBox::information(this,"warning","文件名重复");//检查保存位置(当前的工作目录)是否有出现相同的文件名
+            return ;
+        }
+
+        this->allFileNames.append(fName);
+
+        QString fType_s=this->returnFileType(fName);
+
+        QStandardItem * newItem=new QStandardItem(fName);
+        if(fType_s == "txt")
+        {
+            TXT->appendRow(newItem);
+        }
+        else if(fType_s == "NC")
+        {
+            NC->appendRow(newItem);
+        }
+        else if(fType_s == "H")
+        {
+            H->appendRow(newItem);
+        }
+        else if(fType_s == "MPF")
+        {
+            MPF->appendRow(newItem);
+        }
+        this->MTEWsItem.append(newItem);
+
+        multitexteditwindow * mtew=new multitexteditwindow(this);
+        this->WidgetIndexMAP[fName]=WidgetIndex;
+        this->WidgetIndexList.append(this->WidgetIndex);
+
+
+        ui->sw->addWidget(mtew);
+        ui->sw->setCurrentIndex(WidgetIndex);
+
+        this->WidgetIndex++;
+    }
+}
+
+void HighLightEditor::openFile()
+{
+    QStringList newSourceFiles=QFileDialog::getOpenFileNames(this,"select your files");//新增加的文件
+    QStringList newFiles;
+
+    //SOUL->mAllFiles记录该项目里面的全部的文件
+
+    for(int i=0;i<newSourceFiles.size();i++)
+    {
+        QFileInfo temp(newSourceFiles[i]);
+        if(this->FileExists[temp.fileName()]==true)//已经添加过该文件了
+        {
+            continue;
+        }
+
+        this->allFileNames.append(temp.fileName());
+        this->filename_filepath[temp.fileName()]=newSourceFiles[i];
+
+        QStandardItem * newItem=new QStandardItem(temp.fileName());
+
+        if(temp.suffix()=="txt")
+        {
+            TXT->appendRow(newItem);
+        }
+        else if(temp.suffix()=="NC")
+        {
+            NC->appendRow(newItem);
+        }
+        else if(temp.suffix()=="H")
+        {
+            H->appendRow(newItem);
+        }
+        else if(temp.suffix()=="MPF")
+        {
+            MPF->appendRow(newItem);
+        }
+        this->MTEWsItem.append(newItem);
+
+        multitexteditwindow * mtew=new multitexteditwindow(this);
+        this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+        this->WidgetIndexList.append(this->WidgetIndex);
+        ui->sw->addWidget(mtew);
+
+        QFile fileopen(newSourceFiles[i]);
+        if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+        {
+            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
+            continue;
+        }
+        QTextStream loadin(&fileopen);
+
+        this->MysetEncoding(loadin,temp.suffix());
+        //loadin.setEncoding(QStringConverter::System);//设置编码方式
+
+        QString context=loadin.readAll();//读取文件中的内容
+
+        fileopen.close();
+        mtew->setContent(context);
+
+        this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
+        WidgetIndex++;
+    }
+}
+
+void HighLightEditor::saveFile()
+{
+    for(int i=0;i<this->allFileNames.size();i++)
+    {
+        if(filename_filepath[allFileNames[i]].size()==0)
+        {
+            //在当前工作目录下保存
+            QFile fileopen(allFileNames[i]);
+            if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+            {
+                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(allFileNames[i]).arg(fileopen.errorString()));
+                continue;
+            }
+
+            QTextStream writein(&fileopen);
+
+            this->MysetEncoding(writein,this->returnFileType(allFileNames[i]));
+            // writein.setEncoding(QStringConverter::System);//设置编码方式
+
+            // QFileInfo temp(newFile[i]);
+            QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
+            multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
+
+            QString text=tempmtew->returnContent();
+            // qDebug()<<text;
+
+            writein<<text;
+            fileopen.close();
+
+        }
+        else
+        {
+            //在原来的路径下保存
+            QFile fileopen(filename_filepath[allFileNames[i]]);
+
+            if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+            {
+                qDebug()<<filename_filepath[allFileNames[i]];
+                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(allFileNames[i]).arg(fileopen.errorString()));
+                continue;
+            }
+
+            QFileInfo temp(filename_filepath[allFileNames[i]]);
+            QTextStream writein(&fileopen);
+
+            this->MysetEncoding(writein,temp.suffix());
+            // writein.setEncoding(QStringConverter::System);//设置编码方式
+
+            // QFileInfo temp(newFile[i]);
+            QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
+            multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
+
+            QString text=tempmtew->returnContent();
+            // qDebug()<<text;
+
+            writein<<text;
+            fileopen.close();
+
+        }
+    }
+}
+
+void HighLightEditor::saveFileas()
+{
+    QString newLoc=QFileDialog::getExistingDirectory(this,"select a file path");
+    if(newLoc.size()==0)
+    {
+        return ;
+    }
+    bool confirm;
+    QString folderName = QInputDialog::getText(this,"请输入文件夹的名称","请输入文件夹的名称",QLineEdit::Normal,"NewFolder",&confirm);
+    if(folderName.size()==0 || confirm==false)
+    {
+        return ;
+    }
+    else
+    {
+        QDir baseDir(newLoc);
+        QString folderPath=baseDir.filePath(folderName);
+
+        if(baseDir.exists(folderName)==false)
+        {
+            if(!baseDir.mkdir(folderName))
+            {
+                QMessageBox::information(this,"error!!!","无法创建该文件夹，请重新检查");
+                return ;
+            }
+        }
+        else
+        {
+            QMessageBox::information(this,"warning!","该文件夹已经存在，请重新检查");
+            return ;
+        }
+    }
+
+    QString newPath=newLoc+"/"+folderName+"/";
+    // qDebug()<<newPath;
+    for(int i=0;i<this->allFileNames.size();i++)
+    {
+        QString tempfilename=newPath+allFileNames[i];
+        QFile fileopen(tempfilename);
+        if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(tempfilename).arg(fileopen.errorString()));
+            continue;
+        }
+
+        QFileInfo temp(tempfilename);
+        QTextStream writein(&fileopen);
+
+        this->MysetEncoding(writein,temp.suffix());
+        // writein.setEncoding(QStringConverter::System);//设置编码方式
+
+        // QFileInfo temp(newFile[i]);
+        QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
+        multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
+
+        QString text=tempmtew->returnContent();
+        // qDebug()<<text;
+
+        writein<<text;
+        fileopen.close();
+
+    }
+
+}
+
+void HighLightEditor::on_treeView_clicked(const QModelIndex &index)
+{
+    QStandardItem *clickedtarget=this->mModel->itemFromIndex(index);
+    for(int i=0;i<this->MTEWsItem.size();i++)
+    {
+        if(this->MTEWsItem[i]==clickedtarget)
+        {
+            ui->sw->setCurrentIndex(i);
+            break;
+        }
+    }
+}
+

@@ -1,11 +1,13 @@
 release/MySmallTools.o
 release/advancedwidget.o
 release/copilotwidget.o
+release/customtextedit.o
 release/fontexample.o
 release/fontfamilywidget.o
 release/keywordexample.o
 release/main.o
 release/highlighteditor.o
+release/multitexteditwindow.o
 release/myqsyntaxhighlighter.o
 release/normal1widget.o
 release/normal2widget.o
@@ -17,10 +19,12 @@ release/textfont.o
 release/qrc_res.o
 release/moc_advancedwidget.o
 release/moc_copilotwidget.o
+release/moc_customtextedit.o
 release/moc_fontexample.o
 release/moc_fontfamilywidget.o
 release/moc_highlighteditor.o
 release/moc_keywordexample.o
+release/moc_multitexteditwindow.o
 release/moc_normal1widget.o
 release/moc_normal2widget.o
 release/moc_option.o

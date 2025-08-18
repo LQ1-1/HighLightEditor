@@ -60,6 +60,9 @@ std::unordered_map<std::string,int>ColorMAP;
 
 std::unordered_map<std::string,int>MenuTextColorMAP;
 
+QColor cG0Line(205,90,70);
+QColor cNnumText(173, 216, 230);
+
 void InitMap(std::unordered_map<std::string,int>&MAP)
 {
     MAP["X"]=0;
