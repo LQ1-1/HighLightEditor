@@ -83,6 +83,27 @@ void FontFamilyWidget::on_btn_apply_clicked()
     SOUL->CoverupFontFamily(NEW_FONT);
     emit SOUL->HighLightStyleChange();//新的标亮方式
     emit SOUL->FontChange();
+
+    //应该是在这里写入ini文件里面
+    QString appPath=QCoreApplication::applicationDirPath();
+    QString iniName="settings.ini";
+    QString FulliniFileName=appPath+"/"+iniName;
+
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("highlightstyle"),NEW_FONT.mHighlightstyle);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("fontfamily"),NEW_FONT.mFontFamily);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("fontsize"),NEW_FONT.mFontSize);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("bold"),NEW_FONT.mBold);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("strikeoutline"),NEW_FONT.mEliminateline);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("italic"),NEW_FONT.mLean);
+    SettingsIn(FulliniFileName,QString("fontfamilywidget"),QString("underline"),NEW_FONT.mUnderline);
+
+    // QString iniPath = FulliniFileName;
+    // if (QFile::exists(iniPath)) {
+    //     qDebug() << "文件已存在！";
+    // } else {
+    //     qDebug() << "文件不存在！";
+    // }
+
 }
 
 void FontFamilyWidget::on_fontComboBox_fontfamily_currentFontChanged(const QFont &f)
@@ -127,3 +148,4 @@ void FontFamilyWidget::on_chb_underline_checkStateChanged(const Qt::CheckState &
     FontExampleWindow->update();
     KeywordExampleWindow->update();
 }
+

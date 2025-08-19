@@ -94,8 +94,67 @@ void multitexteditwindow::setContent(QString &content)
     ui->textBrowser->setFont(bfont);
 }
 
+void multitexteditwindow::ContendAppender(QString &content)
+{
+    ui->textEdit->append(content);
+}
+
 QString multitexteditwindow::returnContent()
 {
     QString text=ui->textEdit->toPlainText();
     return text;
+}
+
+void multitexteditwindow::withdraw()
+{
+    ui->textEdit->undo();
+}
+
+void multitexteditwindow::redo()
+{
+    ui->textEdit->redo();
+}
+
+void multitexteditwindow::cut()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString selectedtext=temptextedit->textCursor().selectedText();
+    if(selectedtext.size()>0)
+    {
+        clipboard->setText(selectedtext);
+        temptextedit->textCursor().removeSelectedText();
+    }
+}
+
+void multitexteditwindow::copy()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString selectedtext=temptextedit->textCursor().selectedText();
+    if(selectedtext.size()>0)
+    {
+        clipboard->setText(selectedtext);
+    }
+}
+
+void multitexteditwindow::paste()
+{
+    QTextEdit * temptextedit=ui->textEdit;
+
+    QString text=clipboard->text();
+    if(text.size()>0)
+    {
+        temptextedit->insertPlainText(text);
+    }
+}
+
+void multitexteditwindow::search()
+{
+
+}
+
+void multitexteditwindow::replace()
+{
+
 }

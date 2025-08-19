@@ -16,7 +16,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     this->clipboard=QApplication::clipboard();//剪切板
 
-    this->Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
+    // this->Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
 
     this->splitter=new QSplitter(Qt::Horizontal,this);//使用水平分割器，让stack widget和tree view能够让用户自行拉动
     this->splitter->addWidget(ui->sw);
@@ -53,24 +53,24 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     mModel->appendRow(MPF);
 //--------------------------tree view part--------------------------//
 
-    connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);//连接字体字号改变的函数
+    // connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);//连接字体字号改变的函数
 
     connect(SOUL,&TEXTFONT::BackgroundColorChange,this,&HighLightEditor::BackgroudColorChange);//连接背景色调改变的函数
 
-    connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
+    // connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
 
     //同步滚动 同步text edit内容与行号指示器的滚动(要改，要移动到multitexteditwindow)
-    connect(ui->textEdit->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textEditScroll);
-    connect(ui->textBrowser->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textBrowserScroll);
+    // connect(ui->textEdit->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textEditScroll);
+    // connect(ui->textBrowser->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textBrowserScroll);
 
     //this->setCentralWidget(ui->widget);
     //this->setCentralWidget(ui->textEdit);
-    ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    QSizePolicy policy = ui->textBrowser->sizePolicy();
-    policy.setHorizontalPolicy(QSizePolicy::Maximum);
-    ui->textBrowser->setSizePolicy(policy);
-    ui->textBrowser->setMinimumWidth(10);//设置行标指示器的宽度
-    ui->textBrowser->setMaximumWidth(50);
+    // ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    // QSizePolicy policy = ui->textBrowser->sizePolicy();
+    // policy.setHorizontalPolicy(QSizePolicy::Maximum);
+    // ui->textBrowser->setSizePolicy(policy);
+    // ui->textBrowser->setMinimumWidth(10);//设置行标指示器的宽度
+    // ui->textBrowser->setMaximumWidth(50);
 
     //添加菜单选项
     this->fileMenu=this->menuBar()->addMenu("文件");
@@ -200,6 +200,9 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     fileToolBar->addAction(optionact);
 
     //----------------------------------工具栏目------------------------------------//
+
+    //工具栏设置图标大小
+    fileToolBar->setStyleSheet("QToolBar { icon-size: 48px 48px; }");
 
     //layout自适应窗口变化
     ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
@@ -333,6 +336,9 @@ void HighLightEditor::createnewProject()
             ui->sw->addWidget(mtew);
             ui->sw->setCurrentIndex(0);
             this->WidgetIndex++;
+
+            emit SOUL->HighLightStyleChange();//新的标亮方式
+            emit SOUL->FontChange();
         }
         return ;
     }
@@ -401,6 +407,9 @@ void HighLightEditor::createnewProject()
             ui->sw->addWidget(mtew);
             ui->sw->setCurrentIndex(WidgetIndex);
             this->WidgetIndex++;
+
+            emit SOUL->HighLightStyleChange();//新的标亮方式
+            emit SOUL->FontChange();
         }
         return ;
     }
@@ -529,6 +538,9 @@ void HighLightEditor::openProject()
 
             this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
             WidgetIndex++;
+
+            emit SOUL->HighLightStyleChange();//新的标亮方式
+            emit SOUL->FontChange();
         }
     }
 
@@ -657,57 +669,113 @@ void HighLightEditor::saveProjectas()
 
 void HighLightEditor::withdraw()
 {
-    ui->textEdit->undo();
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->withdraw();
 }
 
 void HighLightEditor::redo()
 {
-    ui->textEdit->redo();
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->redo();
 }
 
 void HighLightEditor::cut()
 {
-    QTextEdit * temptextedit=ui->textEdit;
-
-    QString selectedtext=temptextedit->textCursor().selectedText();
-    if(selectedtext.size()>0)
-    {
-        clipboard->setText(selectedtext);
-        temptextedit->textCursor().removeSelectedText();
-    }
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->cut();
 }
 
 void HighLightEditor::copy()
 {
-    QTextEdit * temptextedit=ui->textEdit;
-
-    QString selectedtext=temptextedit->textCursor().selectedText();
-    if(selectedtext.size()>0)
-    {
-        clipboard->setText(selectedtext);
-    }
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->copy();
 }
 
 void HighLightEditor::paste()
 {
-    QTextEdit * temptextedit=ui->textEdit;
-
-    QString text=clipboard->text();
-    if(text.size()>0)
-    {
-        temptextedit->insertPlainText(text);
-    }
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->paste();
 }
 
 void HighLightEditor::search()
 {
-
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->search();
 }
 
 void HighLightEditor::replace()
 {
-
+    int currentIndex=ui->sw->currentIndex();
+    QWidget * currentwidget=ui->sw->widget(currentIndex);
+    multitexteditwindow * currentmultitexteditwindow=qobject_cast<multitexteditwindow*>(currentwidget);
+    currentmultitexteditwindow->replace();
 }
+
+// void HighLightEditor::withdraw()
+// {
+//     ui->textEdit->undo();
+// }
+
+// void HighLightEditor::redo()
+// {
+//     ui->textEdit->redo();
+// }
+
+// void HighLightEditor::cut()
+// {
+//     QTextEdit * temptextedit=ui->textEdit;
+
+//     QString selectedtext=temptextedit->textCursor().selectedText();
+//     if(selectedtext.size()>0)
+//     {
+//         clipboard->setText(selectedtext);
+//         temptextedit->textCursor().removeSelectedText();
+//     }
+// }
+
+// void HighLightEditor::copy()
+// {
+//     QTextEdit * temptextedit=ui->textEdit;
+
+//     QString selectedtext=temptextedit->textCursor().selectedText();
+//     if(selectedtext.size()>0)
+//     {
+//         clipboard->setText(selectedtext);
+//     }
+// }
+
+// void HighLightEditor::paste()
+// {
+//     QTextEdit * temptextedit=ui->textEdit;
+
+//     QString text=clipboard->text();
+//     if(text.size()>0)
+//     {
+//         temptextedit->insertPlainText(text);
+//     }
+// }
+
+// void HighLightEditor::search()
+// {
+
+// }
+
+// void HighLightEditor::replace()
+// {
+
+// }
 
 void HighLightEditor::optionact()
 {
@@ -716,24 +784,24 @@ void HighLightEditor::optionact()
     optionwindow_s->show();
 }
 
-void HighLightEditor::TextFontChange()
-{
-    // qDebug()<<"here286";
-    //textedit里面要变
-    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
-    newFont.setBold(SOUL->mBold);
+// void HighLightEditor::TextFontChange()
+// {
+//     // qDebug()<<"here286";
+//     //textedit里面要变
+//     QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+//     newFont.setBold(SOUL->mBold);
 
-    newFont.setItalic(SOUL->mLean);
+//     newFont.setItalic(SOUL->mLean);
 
-    //行标指示器里的也要变
-    ui->textBrowser->setFont(newFont);
+//     //行标指示器里的也要变
+//     ui->textBrowser->setFont(newFont);
 
-    newFont.setUnderline(SOUL->mUnderline);
+//     newFont.setUnderline(SOUL->mUnderline);
 
-    newFont.setStrikeOut(SOUL->mEliminateline);
+//     newFont.setStrikeOut(SOUL->mEliminateline);
 
-    ui->textEdit->setFont(newFont);
-}
+//     ui->textEdit->setFont(newFont);
+// }
 
 void HighLightEditor::BackgroudColorChange()
 {
@@ -920,34 +988,34 @@ void HighLightEditor::MysetEncoding(QTextStream &loadin,const QString &suffix)
     }
 }
 
-void HighLightEditor::lineNumberIndicator()
-{
-    QFont font(SOUL->mFontFamily,SOUL->mFontSize);
-    ui->textEdit->setFont(font);
+// void HighLightEditor::lineNumberIndicator()
+// {
+//     QFont font(SOUL->mFontFamily,SOUL->mFontSize);
+//     ui->textEdit->setFont(font);
 
-    QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
-    ui->textBrowser->setFont(bfont);
+//     QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
+//     ui->textBrowser->setFont(bfont);
 
-    int lineCount=ui->textEdit->document()->lineCount();
-    //qDebug()<<lineCount;
-    QString text="";
-    for(int i=0;i<lineCount;i++)
-    {
-        text+=QString::number(i+1)+"\n";
-    }
-    ui->textBrowser->setMaximumWidth(25+QString::number(lineCount).length()*8);
-    ui->textBrowser->setText(text);
-}
+//     int lineCount=ui->textEdit->document()->lineCount();
+//     //qDebug()<<lineCount;
+//     QString text="";
+//     for(int i=0;i<lineCount;i++)
+//     {
+//         text+=QString::number(i+1)+"\n";
+//     }
+//     ui->textBrowser->setMaximumWidth(25+QString::number(lineCount).length()*8);
+//     ui->textBrowser->setText(text);
+// }
 
-void HighLightEditor::textEditScroll()
-{
-    ui->textBrowser->verticalScrollBar()->setValue(ui->textEdit->verticalScrollBar()->value());
-}
+// void HighLightEditor::textEditScroll()
+// {
+//     ui->textBrowser->verticalScrollBar()->setValue(ui->textEdit->verticalScrollBar()->value());
+// }
 
-void HighLightEditor::textBrowserScroll()
-{
-    ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
-}
+// void HighLightEditor::textBrowserScroll()
+// {
+//     ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
+// }
 
 void HighLightEditor::createFile()
 {
@@ -970,12 +1038,26 @@ void HighLightEditor::createFile()
             }
         }
 
-        QDir currentDir=QDir::current();
-        QString checkexist=currentDir.filePath(fName);
-        if(QFile::exists(checkexist))
+        if(SOUL->mDefaultFilePath.size()==0)
         {
-            QMessageBox::information(this,"warning","文件名重复");//检查保存位置(当前的工作目录)是否有出现相同的文件名
-            return ;
+            //没有默认路径的情况下
+            QDir currentDir=QDir::current();
+            QString checkexist=currentDir.filePath(fName);
+            if(QFile::exists(checkexist))
+            {
+                QMessageBox::information(this,"warning","文件名重复");//检查保存位置(当前的工作目录)是否有出现相同的文件名
+                return ;
+            }
+        }
+        else
+        {
+            QDir currentDir;
+            bool alreadyexist=currentDir.exists(SOUL->mDefaultFilePath+"/"+fName);
+            if(alreadyexist)
+            {
+                QMessageBox::information(this,"warning","文件名重复");//检查保存位置(当前的工作目录)是否有出现相同的文件名
+                return ;
+            }
         }
 
         this->allFileNames.append(fName);
@@ -1010,6 +1092,9 @@ void HighLightEditor::createFile()
         ui->sw->setCurrentIndex(WidgetIndex);
 
         this->WidgetIndex++;
+
+        emit SOUL->HighLightStyleChange();//新的标亮方式
+        emit SOUL->FontChange();
     }
 }
 
@@ -1074,38 +1159,72 @@ void HighLightEditor::openFile()
 
         this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
         WidgetIndex++;
+
+        emit SOUL->HighLightStyleChange();//新的标亮方式
+        emit SOUL->FontChange();
     }
 }
 
+//打开的文件就是原路保存,新建的文件就是在默认路径下面进行保存或者在当前路径下面保存
 void HighLightEditor::saveFile()
 {
     for(int i=0;i<this->allFileNames.size();i++)
     {
         if(filename_filepath[allFileNames[i]].size()==0)
         {
-            //在当前工作目录下保存
-            QFile fileopen(allFileNames[i]);
-            if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+            if(SOUL->mDefaultFilePath.size()==0)
             {
-                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(allFileNames[i]).arg(fileopen.errorString()));
-                continue;
+                //在当前工作目录下保存
+                QFile fileopen(allFileNames[i]);
+                if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+                {
+                    QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(allFileNames[i]).arg(fileopen.errorString()));
+                    continue;
+                }
+
+                QTextStream writein(&fileopen);
+
+                this->MysetEncoding(writein,this->returnFileType(allFileNames[i]));
+                // writein.setEncoding(QStringConverter::System);//设置编码方式
+
+                // QFileInfo temp(newFile[i]);
+                QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
+                multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
+
+                QString text=tempmtew->returnContent();
+                // qDebug()<<text;
+
+                writein<<text;
+                fileopen.close();
             }
+            else
+            {
+                //在默认路径下面保存
+                QString filep=SOUL->mDefaultFilePath+"/"+allFileNames[i];
 
-            QTextStream writein(&fileopen);
+                QFile fileopen(filep);
+                if(!fileopen.open(QIODevice::WriteOnly | QIODevice::Text))
+                {
+                    QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(filep).arg(fileopen.errorString()));
+                    continue;
+                }
 
-            this->MysetEncoding(writein,this->returnFileType(allFileNames[i]));
-            // writein.setEncoding(QStringConverter::System);//设置编码方式
+                QTextStream writein(&fileopen);
 
-            // QFileInfo temp(newFile[i]);
-            QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
-            multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
+                this->MysetEncoding(writein,this->returnFileType(filep));
+                // writein.setEncoding(QStringConverter::System);//设置编码方式
 
-            QString text=tempmtew->returnContent();
-            // qDebug()<<text;
+                // QFileInfo temp(newFile[i]);
+                QWidget *tempwidget=ui->sw->widget(WidgetIndexMAP[allFileNames[i]]);
+                multitexteditwindow *tempmtew=qobject_cast<multitexteditwindow*>(tempwidget);
 
-            writein<<text;
-            fileopen.close();
+                QString text=tempmtew->returnContent();
+                // qDebug()<<text;
 
+                writein<<text;
+                fileopen.close();
+
+            }
         }
         else
         {
@@ -1134,7 +1253,6 @@ void HighLightEditor::saveFile()
 
             writein<<text;
             fileopen.close();
-
         }
     }
 }

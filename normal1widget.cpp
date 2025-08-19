@@ -36,4 +36,12 @@ void normal1widget::on_btn_apply_clicked()
 {
     SOUL->CoverupNormal1(NEW_FONT);
     emit SOUL->BackgroundColorChange();
+
+    QString appPath=QCoreApplication::applicationDirPath();
+    QString iniName="settings.ini";
+    QString FulliniFileName=appPath+"/"+iniName;
+
+    SettingsIn(FulliniFileName,QString("normal1"),QString("backgroundcolor"),NEW_FONT.mBackgroundColor);
+    SettingsIn(FulliniFileName,QString("normal1"),QString("menutextcolor"),NEW_FONT.mMenuBarTextColor);
+    SettingsIn(FulliniFileName,QString("normal1"),QString("canceltoolbox"),NEW_FONT.mToolBar);
 }

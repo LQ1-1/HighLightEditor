@@ -1,19 +1,21 @@
 #include "textfont.h"
 
+std::unordered_map<int,QString>Index_HighLightStyle={{0,"STYLE1"},{1,"STYLE2"},{2,"STYLE3"},{3,"STYLE4"},{4,"STYLE5"},{5,"STYLE6"}};
+
 TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
 {
     //normal1的部分
     this->mBackgroundColor="黑色";
     this->mMenuBarTextColor="白色";
-    this->mToolBar=false;
+    this->mToolBar=true;
 
     //字体字号的部分
     this->mKeywordhighlightStyle="STYLE1";
+    this->mHighlightstyle=0;
     this->mBold=false;
     this->mLean=false;
     this->mUnderline=false;
     this->mEliminateline=false;
-    this->mHighlightstyle=0;
     this->mFontFamily="Consolas";
     this->mFontSize=12;
 
@@ -69,4 +71,45 @@ void TEXTFONT::CoverupNormal2(const TEXTFONT &OTHER)
     this->mDefaultFileType=OTHER.mDefaultFileType;
     this->mAutoCompleteFileType=OTHER.mAutoCompleteFileType;
     this->mDefaultFilePath=OTHER.mDefaultFilePath;                      //路径为空，会要求选择路径
+
+    this->mAutoCompleteLineIndicator=OTHER.mAutoCompleteLineIndicator;
+    this->mAutoRotateJudger=OTHER.mAutoRotateJudger;
+}
+
+void TEXTFONT::settingsRead()
+{
+    //-----------------------------读取ini文件里面的设置-----------------------------//
+    QString appPath=QCoreApplication::applicationDirPath();
+    QString iniName="settings.ini";
+    QString FulliniFileName=appPath+"/"+iniName;
+    // qDebug()<<FulliniFileName;
+
+    //normal1的部分
+    this->mBackgroundColor=SettingsOut(FulliniFileName,QString("normal1"),QString("backgroundcolor")).toString().toStdString();
+    this->mMenuBarTextColor=SettingsOut(FulliniFileName,QString("normal1"),QString("menutextcolor")).toString().toStdString();
+    this->mToolBar=SettingsOut(FulliniFileName,QString("normal1"),QString("canceltoolbox")).toBool();
+
+    //字体字号的部分
+    this->mHighlightstyle=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("highlightstyle")).toInt();
+    this->mKeywordhighlightStyle=Index_HighLightStyle[this->mHighlightstyle];
+    this->mBold=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("bold")).toBool();
+    this->mLean=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("italic")).toBool();
+    this->mUnderline=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("underline")).toBool();
+    this->mEliminateline=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("strikeoutline")).toBool();
+    this->mFontFamily=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("fontfamily")).toString();
+    this->mFontSize=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("fontsize")).toInt();
+
+    //normal2的部分
+    this->mDefaultFileType=SettingsOut(FulliniFileName,QString("normal2"),QString("defaultfiletype")).toString();
+    this->mAutoCompleteFileType=SettingsOut(FulliniFileName,QString("normal2"),QString("autocompletefiletype")).toBool();
+    this->mDefaultFilePath=SettingsOut(FulliniFileName,QString("normal2"),QString("defaultfilepath")).toString();                      //路径为空，会要求选择路径
+    this->mAutoCompleteLineIndicator=SettingsOut(FulliniFileName,QString("normal2"),QString("autocompletelineindicator")).toBool();
+    this->mAutoRotateJudger=SettingsOut(FulliniFileName,QString("normal2"),QString("autorotatejudger")).toBool();
+
+    // QString iniPath = FulliniFileName; // 你的路径
+    // if (QFile::exists(iniPath)) {
+    //     qDebug() << "文件已存在！";
+    // } else {
+    //     qDebug() << "文件不存在！";
+    // }
 }

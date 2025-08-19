@@ -40,6 +40,17 @@ public:
 
     void setContent(QString &content);
     QString returnContent();
+
+    //编辑
+    void withdraw();
+    void redo();
+    void cut();
+    void copy();
+    void paste();
+
+    void search();
+    void replace();
+
 private:
     Ui::multitexteditwindow *ui;
 };

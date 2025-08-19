@@ -8,6 +8,7 @@ debug/keywordexample.o
 debug/main.o
 debug/highlighteditor.o
 debug/multitexteditwindow.o
+debug/myfiletools.o
 debug/myqsyntaxhighlighter.o
 debug/normal1widget.o
 debug/normal2widget.o

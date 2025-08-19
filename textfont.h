@@ -6,11 +6,13 @@
 #include<QTextEdit>
 #include<QTextBrowser>
 #include<QTextCursor>
-#include <QObject>
+#include<QObject>
 #include<QMainWindow>
 #include<QStringList>
 #include<QList>
 #include<QFileInfo>
+#include<unordered_map>
+#include"MySmallTools.h"
 
 class TEXTFONT:public QObject
 {
@@ -50,6 +52,8 @@ public:
     void CoverupNormal1(const TEXTFONT &OTHER);
     void CoverupFontFamily(const TEXTFONT &OTHER);
     void CoverupNormal2(const TEXTFONT &OTHER);
+
+    void settingsRead();
 signals:
     void HighLightStyleChange();
 
@@ -61,5 +65,6 @@ signals:
 extern TEXTFONT * SOUL;
 extern TEXTFONT NEW_FONT;
 
+extern std::unordered_map<int,QString>Index_HighLightStyle;
 
 #endif // TEXTFONT_H

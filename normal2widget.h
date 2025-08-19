@@ -5,6 +5,11 @@
 #include<QFileDialog>
 #include<QFile>
 #include<QMessageBox>
+#include"MySmallTools.h"
+#include"textfont.h"
+
+extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 namespace Ui {
 class normal2widget;
@@ -28,9 +33,11 @@ private slots:
 
     void on_chb_autocompletefiletype_checkStateChanged(const Qt::CheckState &arg1);
 
-    void on_checkBox_checkStateChanged(const Qt::CheckState &arg1);
+    void on_chb_autoaddlinemark_checkStateChanged(const Qt::CheckState &arg1);
 
-    void on_checkBox_2_checkStateChanged(const Qt::CheckState &arg1);
+    void on_chb_rotatechecker_checkStateChanged(const Qt::CheckState &arg1);
+
+    void le_defaultTextChange();
 
 private:
     Ui::normal2widget *ui;

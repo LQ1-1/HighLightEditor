@@ -60,3 +60,50 @@ void MyStringReverse(QString &str)
         str[str.size()-i-1]=temp;
     }
 }
+
+void SettingsIn(const QString &FulliniFileName,const QString &Group,const QString &Key ,const QString &Value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,Value);
+    settings->endGroup();
+    delete settings;
+}
+
+void SettingsIn(const QString &FulliniFileName, const QString &Group,const QString &Key ,const int &Value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,Value);
+    settings->endGroup();
+    delete settings;
+}
+
+void SettingsIn(const QString &FulliniFileName, const QString &Group, const QString &Key, const bool &Value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,Value);
+    settings->endGroup();
+    delete settings;
+}
+
+void SettingsIn(const QString &FulliniFileName, const QString &Group, const QString &Key, const std::string &Value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    QString str=QString::fromStdString(Value);
+    settings->setValue(Key,str);
+    settings->endGroup();
+    delete settings;
+}
+
+QVariant SettingsOut(const QString &FulliniFileName, const QString &Group, const QString &Key)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    QVariant res=settings->value(Key,"");
+    settings->endGroup();
+    delete settings;
+    return res;
+}

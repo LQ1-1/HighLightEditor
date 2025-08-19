@@ -2,6 +2,7 @@
 #define NORMAL1WIDGET_H
 
 #include <QWidget>
+#include"MySmallTools.h"
 #include"textfont.h"
 #include"palette.h"
 
@@ -12,6 +13,7 @@ namespace Ui {
 class normal1widget;
 }
 
+//ini组 normal1
 class normal1widget : public QWidget
 {
     Q_OBJECT

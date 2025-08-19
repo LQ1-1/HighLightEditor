@@ -8,6 +8,11 @@
 #include<QTextBlock>
 #include<QTextCursor>
 #include<QScrollBar>
+#include"MySmallTools.h"
+#include"textfont.h"
+
+extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 class customTextEdit: public QTextEdit
 {

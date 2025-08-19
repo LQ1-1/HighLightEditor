@@ -8,6 +8,7 @@ release/keywordexample.o
 release/main.o
 release/highlighteditor.o
 release/multitexteditwindow.o
+release/myfiletools.o
 release/myqsyntaxhighlighter.o
 release/normal1widget.o
 release/normal2widget.o

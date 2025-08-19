@@ -17,8 +17,6 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QStackedWidget>
-#include <QtWidgets/QTextBrowser>
-#include <QtWidgets/QTextEdit>
 #include <QtWidgets/QTreeView>
 #include <QtWidgets/QWidget>
 
@@ -34,8 +32,6 @@ public:
     QWidget *page;
     QWidget *page_2;
     QTreeView *treeView;
-    QTextEdit *textEdit;
-    QTextBrowser *textBrowser;
     QMenuBar *menubar;
 
     void setupUi(QMainWindow *HighLightEditor)
@@ -70,14 +66,6 @@ public:
 
         horizontalLayout->addWidget(treeView);
 
-        textEdit = new QTextEdit(centralwidget);
-        textEdit->setObjectName("textEdit");
-        textEdit->setEnabled(false);
-        textEdit->setGeometry(QRect(1270, 800, 41, 41));
-        textBrowser = new QTextBrowser(centralwidget);
-        textBrowser->setObjectName("textBrowser");
-        textBrowser->setEnabled(false);
-        textBrowser->setGeometry(QRect(1280, 760, 31, 31));
         HighLightEditor->setCentralWidget(centralwidget);
         menubar = new QMenuBar(HighLightEditor);
         menubar->setObjectName("menubar");

@@ -16,6 +16,7 @@ namespace Ui {
 class FontFamilyWidget;
 }
 
+//ini组 fontfamilywidget
 class FontFamilyWidget : public QWidget
 {
     Q_OBJECT

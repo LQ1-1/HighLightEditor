@@ -1,4 +1,5 @@
 QT       += core gui
+QT += concurrent
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -19,6 +20,7 @@ SOURCES += \
     main.cpp \
     highlighteditor.cpp \
     multitexteditwindow.cpp \
+    myfiletools.cpp \
     myqsyntaxhighlighter.cpp \
     normal1widget.cpp \
     normal2widget.cpp \
@@ -38,6 +40,7 @@ HEADERS += \
     highlighteditor.h \
     keywordexample.h \
     multitexteditwindow.h \
+    myfiletools.h \
     myqsyntaxhighlighter.h \
     normal1widget.h \
     normal2widget.h \

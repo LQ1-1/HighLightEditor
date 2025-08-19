@@ -69,7 +69,7 @@
     <string>自动补充文件类型</string>
    </property>
    <property name="checked">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
   </widget>
   <widget class="QPushButton" name="btn_apply">
@@ -89,7 +89,7 @@
      <normaloff>:/assets/confirmicon .png</normaloff>:/assets/confirmicon .png</iconset>
    </property>
   </widget>
-  <widget class="QLineEdit" name="lineEdit">
+  <widget class="QLineEdit" name="le_defaultfilepath">
    <property name="geometry">
     <rect>
      <x>120</x>
@@ -129,7 +129,7 @@
      <normaloff>:/assets/selecticon.png</normaloff>:/assets/selecticon.png</iconset>
    </property>
   </widget>
-  <widget class="QCheckBox" name="checkBox">
+  <widget class="QCheckBox" name="chb_autoaddlinemark">
    <property name="enabled">
     <bool>true</bool>
    </property>
@@ -145,10 +145,10 @@
     <string>开启自动添加行标</string>
    </property>
    <property name="checked">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
   </widget>
-  <widget class="QCheckBox" name="checkBox_2">
+  <widget class="QCheckBox" name="chb_rotatechecker">
    <property name="geometry">
     <rect>
      <x>20</x>
@@ -161,7 +161,7 @@
     <string>开启旋转语法检查</string>
    </property>
    <property name="checked">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
   </widget>
  </widget>
