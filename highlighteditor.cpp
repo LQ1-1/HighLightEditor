@@ -519,22 +519,37 @@ void HighLightEditor::openProject()
             this->WidgetIndexList.append(this->WidgetIndex);
             ui->sw->addWidget(mtew);
 
-            QFile fileopen(newFiles[i]);
-            if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
-            {
-                QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
-                return ;
-            }
+            //-----------------------------------常规文件-----------------------------------//
 
-            QTextStream loadin(&fileopen);
+            // QFile fileopen(newFiles[i]);
+            // if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+            // {
+            //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
+            //     return ;
+            // }
 
-            this->MysetEncoding(loadin,temp.suffix());
-            // loadin.setEncoding(QStringConverter::System);//设置编码方式
+            // QTextStream loadin(&fileopen);
 
-            QString context=loadin.readAll();//读取文件中的内容
+            // this->MysetEncoding(loadin,temp.suffix());
+            // // loadin.setEncoding(QStringConverter::System);//设置编码方式
 
-            fileopen.close();
-            mtew->setContent(context);
+            // QString context=loadin.readAll();//读取文件中的内容
+
+            // fileopen.close();
+            // mtew->setContent(context);
+
+            //-----------------------------------常规文件-----------------------------------//
+
+
+
+            //-------------------------------测试MyFileTools-------------------------------//
+            //针对大文件的打开方式
+
+            QString str="";
+            mtew->setContent(str);
+            MyFileTools LargeFileTool(newSourceFiles[i]);
+            LargeFileLoader(mtew , LargeFileTool);
+            //-------------------------------测试MyFileTools-------------------------------//
 
             this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
             WidgetIndex++;
@@ -1141,21 +1156,35 @@ void HighLightEditor::openFile()
         this->WidgetIndexList.append(this->WidgetIndex);
         ui->sw->addWidget(mtew);
 
-        QFile fileopen(newSourceFiles[i]);
-        if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
-        {
-            QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
-            continue;
-        }
-        QTextStream loadin(&fileopen);
+        //-----------------------------------常规文件-----------------------------------//
 
-        this->MysetEncoding(loadin,temp.suffix());
-        //loadin.setEncoding(QStringConverter::System);//设置编码方式
+        // QFile fileopen(newSourceFiles[i]);
+        // if(!fileopen.open(QIODevice::ReadOnly | QIODevice::Text))
+        // {
+        //     QMessageBox::information(this,"error",QString("无法打开文件:%1\n%2").arg(newFiles[i]).arg(fileopen.errorString()));
+        //     continue;
+        // }
+        // QTextStream loadin(&fileopen);
 
-        QString context=loadin.readAll();//读取文件中的内容
+        // this->MysetEncoding(loadin,temp.suffix());
+        // //loadin.setEncoding(QStringConverter::System);//设置编码方式
 
-        fileopen.close();
-        mtew->setContent(context);
+        // QString context=loadin.readAll();//读取文件中的内容
+
+        // fileopen.close();
+        // mtew->setContent(context);
+
+        //-----------------------------------常规文件-----------------------------------//
+
+        //-------------------------------测试MyFileTools-------------------------------//
+
+        //针对大文件的打开方式
+
+        QString str="";
+        mtew->setContent(str);
+        MyFileTools LargeFileTool(newSourceFiles[i]);
+        LargeFileLoader(mtew , LargeFileTool);
+        //-------------------------------测试MyFileTools-------------------------------//
 
         this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
         WidgetIndex++;

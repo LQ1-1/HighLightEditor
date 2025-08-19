@@ -14,6 +14,7 @@
 #include"palette.h"
 #include"myqsyntaxhighlighter.h"
 #include"MySmallTools.h"
+#include"myfiletools.h"
 #include"option.h"
 #include"multitexteditwindow.h"
 

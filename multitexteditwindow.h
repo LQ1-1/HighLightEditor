@@ -39,6 +39,8 @@ public:
     void lineNumberIndicator();
 
     void setContent(QString &content);
+    void ContentAppender(const QString &content);
+    // void ContentAppenderBuffer();
     QString returnContent();
 
     //编辑
@@ -50,6 +52,9 @@ public:
 
     void search();
     void replace();
+
+signals:
+    void Appendding(const QString &content);
 
 private:
     Ui::multitexteditwindow *ui;

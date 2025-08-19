@@ -32,6 +32,8 @@ public:
 
 };
 
-void LargeFileLoading(multitexteditwindow *&mtew, MyFileTools &tool);
+// void LargeFileLoading(multitexteditwindow *&mtew, MyFileTools &tool);
+
+void LargeFileLoader(multitexteditwindow *&mtew, MyFileTools &tool);
 
 #endif // MYFILETOOLS_H

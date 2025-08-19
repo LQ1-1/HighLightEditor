@@ -17,6 +17,7 @@ multitexteditwindow::multitexteditwindow(QWidget *parent)
 
     connect(ui->textEdit,&QTextEdit::textChanged,this,&multitexteditwindow::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
 
+    connect(this,&multitexteditwindow::Appendding,this,&multitexteditwindow::ContentAppender,Qt::QueuedConnection);
 
     ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     ui->textBrowser->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -94,10 +95,15 @@ void multitexteditwindow::setContent(QString &content)
     ui->textBrowser->setFont(bfont);
 }
 
-void multitexteditwindow::ContendAppender(QString &content)
+void multitexteditwindow::ContentAppender(const QString &content)
 {
     ui->textEdit->append(content);
 }
+
+// void multitexteditwindow::ContentAppenderBuffer()
+// {
+
+// }
 
 QString multitexteditwindow::returnContent()
 {
