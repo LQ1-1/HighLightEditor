@@ -1,6 +1,9 @@
 release/MySmallTools.o
 release/advancedwidget.o
+release/colorwindow.o
 release/copilotwidget.o
+release/customerkeyword.o
+release/customerkeyworditem.o
 release/customtextedit.o
 release/fontexample.o
 release/fontfamilywidget.o
@@ -19,7 +22,10 @@ release/textcleaningwidget.o
 release/textfont.o
 release/qrc_res.o
 release/moc_advancedwidget.o
+release/moc_colorwindow.o
 release/moc_copilotwidget.o
+release/moc_customerkeyword.o
+release/moc_customerkeyworditem.o
 release/moc_customtextedit.o
 release/moc_fontexample.o
 release/moc_fontfamilywidget.o

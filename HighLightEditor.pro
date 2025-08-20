@@ -12,7 +12,10 @@ CONFIG += c++17
 SOURCES += \
     MySmallTools.cpp \
     advancedwidget.cpp \
+    colorwindow.cpp \
     copilotwidget.cpp \
+    customerkeyword.cpp \
+    customerkeyworditem.cpp \
     customtextedit.cpp \
     fontexample.cpp \
     fontfamilywidget.cpp \
@@ -33,7 +36,10 @@ SOURCES += \
 HEADERS += \
     MySmallTools.h \
     advancedwidget.h \
+    colorwindow.h \
     copilotwidget.h \
+    customerkeyword.h \
+    customerkeyworditem.h \
     customtextedit.h \
     fontexample.h \
     fontfamilywidget.h \
@@ -52,7 +58,10 @@ HEADERS += \
 
 FORMS += \
     advancedwidget.ui \
+    colorwindow.ui \
     copilotwidget.ui \
+    customerkeyword.ui \
+    customerkeyworditem.ui \
     fontexample.ui \
     fontfamilywidget.ui \
     highlighteditor.ui \

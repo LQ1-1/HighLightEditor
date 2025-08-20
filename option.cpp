@@ -26,18 +26,20 @@ option::option(QWidget *parent)
     Normal1Window=new normal1widget(this);
     FontFamilyWindow=new FontFamilyWidget(this);
     Normal2Window=new normal2widget(this);
+    CustomerWindow=new customerkeyword(this);
     AdvancedWindow=new advancedwidget(this);
     TextCleaningWindow=new textcleaningwidget(this);
     CopilotWindow=new Copilotwidget(this);
     ProductInfoWindow=new productinfowidget(this);
 
-    ui->sw->addWidget(Normal1Window);
-    ui->sw->addWidget(FontFamilyWindow);
-    ui->sw->addWidget(Normal2Window);
-    ui->sw->addWidget(AdvancedWindow);
-    ui->sw->addWidget(TextCleaningWindow);
-    ui->sw->addWidget(CopilotWindow);
-    ui->sw->addWidget(ProductInfoWindow);
+    ui->sw->addWidget(Normal1Window);//0
+    ui->sw->addWidget(FontFamilyWindow);//1
+    ui->sw->addWidget(Normal2Window);//2
+    ui->sw->addWidget(AdvancedWindow);//3
+    ui->sw->addWidget(TextCleaningWindow);//4
+    ui->sw->addWidget(CopilotWindow);//5
+    ui->sw->addWidget(ProductInfoWindow);//6
+    ui->sw->addWidget(CustomerWindow);//7
 
 //---------------------------tree view test-------------------------------//
 //|
@@ -74,6 +76,8 @@ option::option(QWidget *parent)
 
     this->Normal1Item=new QStandardItem(QString("常规"));
     TextEditItem->appendRow(Normal1Item);
+    this->CustomerKeyword=new QStandardItem(QString("自定义关键字"));
+    TextEditItem->appendRow(CustomerKeyword);
     this->HigherItem=new QStandardItem(QString("高级"));
     TextEditItem->appendRow(HigherItem);
     this->TextEliminateItem=new QStandardItem(QString("文本清理"));
@@ -159,5 +163,9 @@ void option::TreeViewClicked(const QModelIndex &index)
     else if(clickedtarget==this->ProductInfoItem)
     {
         ui->sw->setCurrentIndex(6);
+    }
+    else if(clickedtarget==this->CustomerKeyword)
+    {
+        ui->sw->setCurrentIndex(7);
     }
 }

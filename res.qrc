@@ -18,5 +18,9 @@
         <file>assets/addfileicon.png</file>
         <file>assets/createnewfileicon.png</file>
         <file>assets/replaceicon.png</file>
+        <file>assets/addicon.png</file>
+        <file>assets/coloricon.png</file>
+        <file>assets/removeicon.png</file>
+        <file>assets/personalityicon.png</file>
     </qresource>
 </RCC>

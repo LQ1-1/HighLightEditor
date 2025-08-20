@@ -12,6 +12,7 @@
 #include"textcleaningwidget.h"
 #include"copilotwidget.h"
 #include"productinfowidget.h"
+#include"customerkeyword.h"
 
 namespace Ui {
 class option;
@@ -41,6 +42,7 @@ public:
     QStandardItem * TextEditItem=nullptr;
 
     QStandardItem * Normal1Item=nullptr;
+    QStandardItem * CustomerKeyword=nullptr;
     QStandardItem * HigherItem=nullptr;
     QStandardItem * TextEliminateItem=nullptr;
     //---------------------文本编辑器--------------------------------//
@@ -62,6 +64,7 @@ public:
     normal1widget * Normal1Window=nullptr;
     FontFamilyWidget * FontFamilyWindow=nullptr;
     normal2widget * Normal2Window=nullptr;
+    customerkeyword * CustomerWindow=nullptr;
     advancedwidget * AdvancedWindow=nullptr;
     textcleaningwidget * TextCleaningWindow=nullptr;
     Copilotwidget * CopilotWindow=nullptr;

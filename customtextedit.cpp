@@ -3,6 +3,9 @@
 customTextEdit::customTextEdit(QWidget * parent):QTextEdit(parent)
 {
     this->setLineWrapMode(QTextEdit::NoWrap);
+
+    this->reg1.setPattern("\\bN(\\d+)\\b");
+    this->reg2.setPattern("(\\b[XYZABC])(\\d+)(\\b)");
 }
 
 void customTextEdit::keyPressEvent(QKeyEvent *event)
@@ -15,17 +18,37 @@ void customTextEdit::keyPressEvent(QKeyEvent *event)
     int maximum=temperyscrollobject->maximum();
     int target=maximum*rate;
 
-    // qDebug()<<"************";
-    // qDebug()<<"HERE : "<<HERE;
-    // qDebug()<<"TOTAL : "<<TOTAL;
-    // qDebug()<<"RATE : "<<rate;
-    // qDebug()<<"MAXIMUM : "<<maximum;
-    // qDebug()<<"TARGET : "<<target;
+    // qDebug()<<"************";qDebug()<<"HERE : "<<HERE;qDebug()<<"TOTAL : "<<TOTAL;qDebug()<<"RATE : "<<rate;qDebug()<<"MAXIMUM : "<<maximum;qDebug()<<"TARGET : "<<target;qDebug()<<SOUL->mAutoCompleteLineIndicator;
 
-    // qDebug()<<SOUL->mAutoCompleteLineIndicator;
-    if(SOUL->mAutoCompleteLineIndicator==true)
+    if(event->key() == Qt::Key_Return || event->key()==Qt::Key_Enter)
     {
-        if(event->key() == Qt::Key_Return || event->key()==Qt::Key_Enter)
+        if(SOUL->mAutoRotateJudger==true)
+        {
+            QTextCursor copycursor=textCursor();
+            QTextCursor cursor=copycursor;
+        }
+
+        bool ent=false;
+
+        if(SOUL->mAutoAddPrecision==true)
+        {
+            QTextCursor copycursor=textCursor();
+            QTextCursor cursor(copycursor);
+            cursor.movePosition(QTextCursor::StartOfLine);
+            cursor.movePosition(QTextCursor::EndOfLine,QTextCursor::KeepAnchor);
+            QString Line1=cursor.selectedText();//选中该行
+
+            match3 = reg2.match(Line1);
+            if(match3.hasMatch())
+            {
+                // qDebug()<<"here";
+                QString replaceLine=Line1.replace(reg2,"\\1\\2.0\\3");
+                cursor.insertText(replaceLine);
+                this->setTextCursor(cursor);
+            }
+        }
+
+        if(SOUL->mAutoCompleteLineIndicator==true)
         {
             QTextCursor copycursor=textCursor();
             QTextCursor cursor(copycursor);
@@ -46,9 +69,8 @@ void customTextEdit::keyPressEvent(QKeyEvent *event)
                 Line2=" ";
             }
 
-            QRegularExpression reg("\\bN(\\d+)\\b");
-            QRegularExpressionMatch match = reg.match(Line1);
-            QRegularExpressionMatch match2 = reg.match(Line2);
+            match = reg1.match(Line1);
+            match2 = reg1.match(Line2);
             if(match.hasMatch())
             {
                 if(match2.hasMatch())
@@ -56,12 +78,7 @@ void customTextEdit::keyPressEvent(QKeyEvent *event)
                     int currentNum=match.captured(1).toInt();
                     int nextNum=match2.captured(1).toInt();
 
-                    if(nextNum-currentNum==1)
-                    {
-                        QTextEdit::keyPressEvent(event);
-                        return ;
-                    }
-                    else if(nextNum-currentNum>1)
+                    if(nextNum-currentNum>1)
                     {
                         QTextEdit::keyPressEvent(event);
                         insertPlainText(QString("N%1").arg(currentNum+1));
@@ -69,17 +86,16 @@ void customTextEdit::keyPressEvent(QKeyEvent *event)
                         // temperyscrollobject->update(); // 刷新滚动条
                         // temperyscrollobject->setValue(target);
 
-                        // qDebug()<<temperyscrollobject->maximum();
-                        // qDebug()<<temperyscrollobject->value();
+                        // qDebug()<<temperyscrollobject->maximum();qDebug()<<temperyscrollobject->value();
 
-                        // ensureCursorVisible();
+                        // ensureCursorVisible();//强制视觉同步
 
                         QTextCursor updateCursorLocation=this->textCursor();
-                        updateCursorLocation.movePosition(QTextCursor::End);
-                        updateCursorLocation.insertText("\n");
+                        // updateCursorLocation.movePosition(QTextCursor::End);
+                        // updateCursorLocation.insertText("\n");
                         this->setTextCursor(updateCursorLocation);
 
-                        return ;
+                        ent=true;
                     }
                 }
                 else
@@ -92,35 +108,28 @@ void customTextEdit::keyPressEvent(QKeyEvent *event)
                     // temperyscrollobject->update(); // 刷新滚动条
                     // temperyscrollobject->setValue(target);
 
-                    // qDebug()<<temperyscrollobject->maximum();
-                    // qDebug()<<temperyscrollobject->value();
+                    // qDebug()<<temperyscrollobject->maximum();qDebug()<<temperyscrollobject->value();
 
                     //ensureCursorVisible();//需要强制视觉同步，不然就会出现一按回车就会返回页面最顶端
 
                     QTextCursor updateCursorLocation=this->textCursor();
-                    updateCursorLocation.movePosition(QTextCursor::End);
-                    updateCursorLocation.insertText("\n");
+                    // updateCursorLocation.movePosition(QTextCursor::End);
+                    // updateCursorLocation.insertText("\n");
                     this->setTextCursor(updateCursorLocation);
 
-                    return ;
+                    ent=true;
                 }
             }
-            else
-            {
-                QTextEdit::keyPressEvent(event);
-                return ;
-            }
         }
-        else
+
+        if(ent==false)
         {
-            QTextEdit::keyPressEvent(event);
-            return ;
+           QTextEdit::keyPressEvent(event);
         }
     }
     else
     {
         QTextEdit::keyPressEvent(event);
-        return ;
     }
 }
 

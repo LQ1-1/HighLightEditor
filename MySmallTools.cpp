@@ -107,3 +107,59 @@ QVariant SettingsOut(const QString &FulliniFileName, const QString &Group, const
     delete settings;
     return res;
 }
+
+bool RotateCheck(double x1,double y1,double z1,double x2,double y2,double z2,double r)
+{
+    double two=2.0;
+    double distance=(x1-x2)*(x1-x2)+(y1-y2)*(y1-y2);
+    distance=sqrt(distance);
+
+    if(distance>two*r)
+    {
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
+bool RotateCheck(int x1,int y1,int z1,int x2,int y2,int z2,int r)
+{
+    double X1=(double)x1;
+    double Y1=(double)y1;
+    double Z1=(double)z1;
+    double X2=(double)x2;
+    double Y2=(double)y2;
+    double Z2=(double)z2;
+    double R=(double)r;
+    bool res=RotateCheck(X1,Y1,Z1,X2,Y2,Z2,R);
+    return res;
+}
+
+void CustomKeywordSettingsIn(const QString &FulliniFileName, const QString &Group, const QString &Key, const QString &value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,value);
+    settings->endGroup();
+    delete settings;
+}
+
+void CustomKeywordSettingsIn(const QString &FulliniFileName, const QString &Group, const QString &Key, const int &value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,value);
+    settings->endGroup();
+    delete settings;
+}
+
+void CustomKeywordSettingsIn(const QString &FulliniFileName, const QString &Group, const QString &Key, const bool &value)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->beginGroup(Group);
+    settings->setValue(Key,value);
+    settings->endGroup();
+    delete settings;
+}

@@ -39,6 +39,8 @@ private slots:
 
     void le_defaultTextChange();
 
+    void on_chb_autoaddprecision_checkStateChanged(const Qt::CheckState &arg1);
+
 private:
     Ui::normal2widget *ui;
 };

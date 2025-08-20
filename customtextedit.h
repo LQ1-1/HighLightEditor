@@ -25,6 +25,13 @@ public:
     int getMouseLineNumber();
 
     int getTotalLineNumber();
+
+    QRegularExpression reg1;
+    QRegularExpressionMatch match;
+    QRegularExpressionMatch match2;
+
+    QRegularExpression reg2;
+    QRegularExpressionMatch match3;
 };
 
 #endif // CUSTOMTEXTEDIT_H

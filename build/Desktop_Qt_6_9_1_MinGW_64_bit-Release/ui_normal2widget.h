@@ -33,6 +33,7 @@ public:
     QPushButton *btn_pathchoose;
     QCheckBox *chb_autoaddlinemark;
     QCheckBox *chb_rotatechecker;
+    QCheckBox *chb_autoaddprecision;
 
     void setupUi(QWidget *normal2widget)
     {
@@ -80,6 +81,10 @@ public:
         chb_rotatechecker->setObjectName("chb_rotatechecker");
         chb_rotatechecker->setGeometry(QRect(20, 190, 121, 31));
         chb_rotatechecker->setChecked(false);
+        chb_autoaddprecision = new QCheckBox(normal2widget);
+        chb_autoaddprecision->setObjectName("chb_autoaddprecision");
+        chb_autoaddprecision->setGeometry(QRect(20, 220, 131, 31));
+        chb_autoaddprecision->setChecked(false);
 
         retranslateUi(normal2widget);
 
@@ -101,6 +106,7 @@ public:
         btn_pathchoose->setText(QCoreApplication::translate("normal2widget", "\351\200\211\346\213\251", nullptr));
         chb_autoaddlinemark->setText(QCoreApplication::translate("normal2widget", "\345\274\200\345\220\257\350\207\252\345\212\250\346\267\273\345\212\240\350\241\214\346\240\207", nullptr));
         chb_rotatechecker->setText(QCoreApplication::translate("normal2widget", "\345\274\200\345\220\257\346\227\213\350\275\254\350\257\255\346\263\225\346\243\200\346\237\245", nullptr));
+        chb_autoaddprecision->setText(QCoreApplication::translate("normal2widget", "\345\274\200\345\220\257\346\225\264\346\225\260\350\207\252\345\270\246\345\260\217\346\225\260\347\202\271", nullptr));
     } // retranslateUi
 
 };

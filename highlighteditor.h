@@ -33,11 +33,7 @@ class HighLightEditor : public QMainWindow
 
 
 public:
-    // void TextFontChange();
     void BackgroudColorChange();
-    // void lineNumberIndicator();
-    // void textEditScroll();
-    // void textBrowserScroll();
 
     //文件
     void createFile();

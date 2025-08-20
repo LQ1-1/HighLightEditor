@@ -16,8 +16,6 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     this->clipboard=QApplication::clipboard();//剪切板
 
-    // this->Highlighter=new MyQSyntaxHighlighter(ui->textEdit->document());//使用高亮
-
     this->splitter=new QSplitter(Qt::Horizontal,this);//使用水平分割器，让stack widget和tree view能够让用户自行拉动
     this->splitter->addWidget(ui->sw);
     this->splitter->addWidget(ui->treeView);
@@ -53,24 +51,8 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     mModel->appendRow(MPF);
 //--------------------------tree view part--------------------------//
 
-    // connect(SOUL,&TEXTFONT::FontChange,this,&HighLightEditor::TextFontChange);//连接字体字号改变的函数
-
     connect(SOUL,&TEXTFONT::BackgroundColorChange,this,&HighLightEditor::BackgroudColorChange);//连接背景色调改变的函数
 
-    // connect(ui->textEdit,&QTextEdit::textChanged,this,&HighLightEditor::lineNumberIndicator);//当文本改变的时候修改行号指示器（要改要移动到multitexteditwindow）
-
-    //同步滚动 同步text edit内容与行号指示器的滚动(要改，要移动到multitexteditwindow)
-    // connect(ui->textEdit->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textEditScroll);
-    // connect(ui->textBrowser->verticalScrollBar(),&QScrollBar::valueChanged,this,&HighLightEditor::textBrowserScroll);
-
-    //this->setCentralWidget(ui->widget);
-    //this->setCentralWidget(ui->textEdit);
-    // ui->textBrowser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    // QSizePolicy policy = ui->textBrowser->sizePolicy();
-    // policy.setHorizontalPolicy(QSizePolicy::Maximum);
-    // ui->textBrowser->setSizePolicy(policy);
-    // ui->textBrowser->setMinimumWidth(10);//设置行标指示器的宽度
-    // ui->textBrowser->setMaximumWidth(50);
 
     //添加菜单选项
     this->fileMenu=this->menuBar()->addMenu("文件");
@@ -738,85 +720,12 @@ void HighLightEditor::replace()
     currentmultitexteditwindow->replace();
 }
 
-// void HighLightEditor::withdraw()
-// {
-//     ui->textEdit->undo();
-// }
-
-// void HighLightEditor::redo()
-// {
-//     ui->textEdit->redo();
-// }
-
-// void HighLightEditor::cut()
-// {
-//     QTextEdit * temptextedit=ui->textEdit;
-
-//     QString selectedtext=temptextedit->textCursor().selectedText();
-//     if(selectedtext.size()>0)
-//     {
-//         clipboard->setText(selectedtext);
-//         temptextedit->textCursor().removeSelectedText();
-//     }
-// }
-
-// void HighLightEditor::copy()
-// {
-//     QTextEdit * temptextedit=ui->textEdit;
-
-//     QString selectedtext=temptextedit->textCursor().selectedText();
-//     if(selectedtext.size()>0)
-//     {
-//         clipboard->setText(selectedtext);
-//     }
-// }
-
-// void HighLightEditor::paste()
-// {
-//     QTextEdit * temptextedit=ui->textEdit;
-
-//     QString text=clipboard->text();
-//     if(text.size()>0)
-//     {
-//         temptextedit->insertPlainText(text);
-//     }
-// }
-
-// void HighLightEditor::search()
-// {
-
-// }
-
-// void HighLightEditor::replace()
-// {
-
-// }
-
 void HighLightEditor::optionact()
 {
     option * optionwindow_s=new option(this);
     optionwindow_s->setWindowModality(Qt::ApplicationModal);
     optionwindow_s->show();
 }
-
-// void HighLightEditor::TextFontChange()
-// {
-//     // qDebug()<<"here286";
-//     //textedit里面要变
-//     QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
-//     newFont.setBold(SOUL->mBold);
-
-//     newFont.setItalic(SOUL->mLean);
-
-//     //行标指示器里的也要变
-//     ui->textBrowser->setFont(newFont);
-
-//     newFont.setUnderline(SOUL->mUnderline);
-
-//     newFont.setStrikeOut(SOUL->mEliminateline);
-
-//     ui->textEdit->setFont(newFont);
-// }
 
 void HighLightEditor::BackgroudColorChange()
 {
@@ -1003,39 +912,10 @@ void HighLightEditor::MysetEncoding(QTextStream &loadin,const QString &suffix)
     }
 }
 
-// void HighLightEditor::lineNumberIndicator()
-// {
-//     QFont font(SOUL->mFontFamily,SOUL->mFontSize);
-//     ui->textEdit->setFont(font);
-
-//     QFont bfont(SOUL->mFontFamily,SOUL->mFontSize);
-//     ui->textBrowser->setFont(bfont);
-
-//     int lineCount=ui->textEdit->document()->lineCount();
-//     //qDebug()<<lineCount;
-//     QString text="";
-//     for(int i=0;i<lineCount;i++)
-//     {
-//         text+=QString::number(i+1)+"\n";
-//     }
-//     ui->textBrowser->setMaximumWidth(25+QString::number(lineCount).length()*8);
-//     ui->textBrowser->setText(text);
-// }
-
-// void HighLightEditor::textEditScroll()
-// {
-//     ui->textBrowser->verticalScrollBar()->setValue(ui->textEdit->verticalScrollBar()->value());
-// }
-
-// void HighLightEditor::textBrowserScroll()
-// {
-//     ui->textEdit->verticalScrollBar()->setValue(ui->textBrowser->verticalScrollBar()->value());
-// }
-
 void HighLightEditor::createFile()
 {
     bool confirm;
-    QString fName = QInputDialog::getText(this,"请输入文件名称","请输入文件名称",QLineEdit::Normal,"NewFolder",&confirm);
+    QString fName = QInputDialog::getText(this,"请输入文件名称","请输入文件名称",QLineEdit::Normal,"NewFile",&confirm);
     if(fName.size()==0 || confirm==false)
     {
         return ;

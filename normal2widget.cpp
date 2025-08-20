@@ -14,6 +14,7 @@ normal2widget::normal2widget(QWidget *parent)
     ui->chb_autocompletefiletype->setChecked(SOUL->mAutoCompleteFileType);
     ui->chb_autoaddlinemark->setChecked(SOUL->mAutoCompleteLineIndicator);
     ui->chb_rotatechecker->setChecked(SOUL->mAutoRotateJudger);
+    ui->chb_autoaddprecision->setChecked(SOUL->mAutoCompleteFileType);
 }
 
 normal2widget::~normal2widget()
@@ -24,6 +25,7 @@ normal2widget::~normal2widget()
 void normal2widget::on_btn_pathchoose_clicked()//选择路径
 {
     QString newLoc=QFileDialog::getExistingDirectory(this,"select a file path");
+    ui->le_defaultfilepath->setText(newLoc);
     NEW_FONT.mDefaultFilePath=newLoc;
 }
 
@@ -47,6 +49,11 @@ void normal2widget::on_chb_rotatechecker_checkStateChanged(const Qt::CheckState 
     NEW_FONT.mAutoRotateJudger=ui->chb_rotatechecker->isChecked();
 }
 
+void normal2widget::on_chb_autoaddprecision_checkStateChanged(const Qt::CheckState &arg1)
+{
+    NEW_FONT.mAutoAddPrecision=ui->chb_autoaddprecision->isChecked();
+}
+
 void normal2widget::le_defaultTextChange()
 {
     NEW_FONT.mDefaultFilePath=ui->le_defaultfilepath->text();
@@ -60,6 +67,7 @@ void normal2widget::on_btn_apply_clicked()//应用
     NEW_FONT.mAutoCompleteLineIndicator=ui->chb_autoaddlinemark->isChecked();
     NEW_FONT.mAutoRotateJudger=ui->chb_rotatechecker->isChecked();
     NEW_FONT.mDefaultFilePath=ui->le_defaultfilepath->text();
+    NEW_FONT.mAutoAddPrecision=ui->chb_autoaddprecision->isChecked();
 
     SOUL->CoverupNormal2(NEW_FONT);
 
@@ -72,4 +80,5 @@ void normal2widget::on_btn_apply_clicked()//应用
     SettingsIn(FulliniFileName,QString("normal2"),QString("autocompletefiletype"),NEW_FONT.mAutoCompleteFileType);
     SettingsIn(FulliniFileName,QString("normal2"),QString("autocompletelineindicator"),NEW_FONT.mAutoCompleteLineIndicator);
     SettingsIn(FulliniFileName,QString("normal2"),QString("autorotatejudger"),NEW_FONT.mAutoRotateJudger);
+    SettingsIn(FulliniFileName,QString("normal2"),QString("autoaddprecision"),NEW_FONT.mAutoAddPrecision);
 }

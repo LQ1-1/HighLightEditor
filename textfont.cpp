@@ -25,6 +25,7 @@ TEXTFONT::TEXTFONT(QObject *parent) : QObject(parent)
     this->mDefaultFilePath="";                      //路径为空，会要求选择路径
     this->mAutoCompleteLineIndicator=true;
     this->mAutoRotateJudger=true;
+    this->mAutoAddPrecision=true;
 }
 
 TEXTFONT::~TEXTFONT()
@@ -74,6 +75,7 @@ void TEXTFONT::CoverupNormal2(const TEXTFONT &OTHER)
 
     this->mAutoCompleteLineIndicator=OTHER.mAutoCompleteLineIndicator;
     this->mAutoRotateJudger=OTHER.mAutoRotateJudger;
+    this->mAutoAddPrecision=OTHER.mAutoAddPrecision;
 }
 
 void TEXTFONT::settingsRead()
@@ -105,6 +107,7 @@ void TEXTFONT::settingsRead()
     this->mDefaultFilePath=SettingsOut(FulliniFileName,QString("normal2"),QString("defaultfilepath")).toString();                      //路径为空，会要求选择路径
     this->mAutoCompleteLineIndicator=SettingsOut(FulliniFileName,QString("normal2"),QString("autocompletelineindicator")).toBool();
     this->mAutoRotateJudger=SettingsOut(FulliniFileName,QString("normal2"),QString("autorotatejudger")).toBool();
+    this->mAutoAddPrecision=SettingsOut(FulliniFileName,QString("normal2"),QString("autoaddprecision")).toBool();
 
     // QString iniPath = FulliniFileName; // 你的路径
     // if (QFile::exists(iniPath)) {

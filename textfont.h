@@ -46,6 +46,7 @@ public:
     QString mDefaultFilePath;//项目路径                每次保存文件的时候都在这个目录下面创建一个新的文件夹
     bool mAutoCompleteLineIndicator;//当按下回车的时候自动添加新的行标
     bool mAutoRotateJudger;//判断能否旋转到
+    bool mAutoAddPrecision;//自动给整数添加.0
 
     void setTextEditText(QTextEdit &textedit,QTextBrowser &textbrowser);
 
