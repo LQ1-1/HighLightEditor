@@ -16,8 +16,26 @@ customerkeyword::customerkeyword(QWidget *parent)
     // container->setSpacing(0);
     ui->scrollArea->setWidgetResizable(true);
 
-    ui->scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+    ui->verticalLayout->setContentsMargins(0,0,0,0);
+    ui->verticalLayout->setSpacing(0);
+    setLayout(ui->verticalLayout);
+
+    //读取用户自定义的关键字
+    QString appPath=QCoreApplication::applicationDirPath();
+    QString iniName="customkeywordsettings.ini";
+    QString FulliniFileName=appPath+"/"+iniName;
+    QList<CustomKeywordObject>existsitems=CustomKeywordSettingsRead(FulliniFileName);
+    for(int i=0;i<existsitems.size();i++)
+    {
+        // qDebug()<<existsitems[i].Keyword<<" "<<existsitems[i].Partner;
+        customerkeyworditem * newKeyword=new customerkeyworditem(existsitems[i],this);
+        container->addWidget(newKeyword);
+    }
+
+    setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
 }
 
 customerkeyword::~customerkeyword()
@@ -68,5 +86,10 @@ void customerkeyword::on_btn_add_clicked()
 {
     customerkeyworditem * newKeyword=new customerkeyworditem(this);
     container->addWidget(newKeyword);
+}
+
+void customerkeyword::on_btn_reloadhighlightrule_clicked()
+{
+    emit SOUL->HighLightStyleChange();
 }
 

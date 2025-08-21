@@ -91,7 +91,7 @@ void TEXTFONT::settingsRead()
     this->mMenuBarTextColor=SettingsOut(FulliniFileName,QString("normal1"),QString("menutextcolor")).toString().toStdString();
     this->mToolBar=SettingsOut(FulliniFileName,QString("normal1"),QString("canceltoolbox")).toBool();
 
-    //字体字号的部分
+    //fontfamliy的部分
     this->mHighlightstyle=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("highlightstyle")).toInt();
     this->mKeywordhighlightStyle=Index_HighLightStyle[this->mHighlightstyle];
     this->mBold=SettingsOut(FulliniFileName,QString("fontfamilywidget"),QString("bold")).toBool();

@@ -22,5 +22,7 @@
         <file>assets/coloricon.png</file>
         <file>assets/removeicon.png</file>
         <file>assets/personalityicon.png</file>
+        <file>assets/color2icon.png</file>
+        <file>assets/reloadhighlightruleicon.png</file>
     </qresource>
 </RCC>

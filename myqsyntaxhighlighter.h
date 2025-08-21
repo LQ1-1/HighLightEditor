@@ -54,6 +54,8 @@ public:
 
     void addMTextFormat();
 
+    void addCustomerKeywordTextFormat();
+
     void G0LineFormat(const QString &text);
 
     void NFragmentTextFormat();

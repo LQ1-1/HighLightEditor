@@ -225,12 +225,14 @@ debug/qrc_res.cpp: ../../res.qrc \
 		../../assets/coloricon.png \
 		../../assets/fileicon.png \
 		../../assets/personalityicon.png \
+		../../assets/reloadhighlightruleicon.png \
 		../../assets/addicon.png \
 		../../assets/saveicon.png \
 		../../assets/cuticon.png \
 		../../assets/pasteicon.png \
 		../../assets/addfileicon.png \
 		../../assets/othersaveicon.png \
+		../../assets/color2icon.png \
 		../../assets/withdrawicon.png \
 		../../assets/copyicon.png \
 		../../assets/searchicon.png \
@@ -651,6 +653,15 @@ debug/moc_colorwindow.cpp: ../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qlocale.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qguiapplication_platform.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtabwidget.h \
+		../../MySmallTools.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QString \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QChar \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QCryptographicHash \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcryptographichash.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QSettings \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
 		debug/moc_predefs.h \
 		../../../../Qt0701/6.9.1/mingw_64/bin/moc.exe
 	D:\Qt0701\6.9.1\mingw_64\bin\moc.exe $(DEFINES) --include D:/QT_CODE/HighLightEditor/build/Desktop_Qt_6_9_1_MinGW_64_bit-Release/debug/moc_predefs.h -ID:/Qt0701/6.9.1/mingw_64/mkspecs/win32-g++ -ID:/QT_CODE/HighLightEditor -ID:/Qt0701/6.9.1/mingw_64/include -ID:/Qt0701/6.9.1/mingw_64/include/QtWidgets -ID:/Qt0701/6.9.1/mingw_64/include/QtGui -ID:/Qt0701/6.9.1/mingw_64/include/QtConcurrent -ID:/Qt0701/6.9.1/mingw_64/include/QtCore -I. -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -ID:/Qt0701/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\colorwindow.h -o debug\moc_colorwindow.cpp
@@ -1061,6 +1072,19 @@ debug/moc_customerkeyword.cpp: ../../customerkeyword.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlayoutitem.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qgridlayout.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMessageBox \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
 		../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMainWindow \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmainwindow.h \
@@ -1074,6 +1098,23 @@ debug/moc_customerkeyword.cpp: ../../customerkeyword.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
+		../../textfont.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QTextCursor \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QFileInfo \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qtimezone.h \
+		../../palette.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QColor \
 		debug/moc_predefs.h \
 		../../../../Qt0701/6.9.1/mingw_64/bin/moc.exe
 	D:\Qt0701\6.9.1\mingw_64\bin\moc.exe $(DEFINES) --include D:/QT_CODE/HighLightEditor/build/Desktop_Qt_6_9_1_MinGW_64_bit-Release/debug/moc_predefs.h -ID:/Qt0701/6.9.1/mingw_64/mkspecs/win32-g++ -ID:/QT_CODE/HighLightEditor -ID:/Qt0701/6.9.1/mingw_64/include -ID:/Qt0701/6.9.1/mingw_64/include/QtWidgets -ID:/Qt0701/6.9.1/mingw_64/include/QtGui -ID:/Qt0701/6.9.1/mingw_64/include/QtConcurrent -ID:/Qt0701/6.9.1/mingw_64/include/QtCore -I. -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -ID:/Qt0701/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\customerkeyword.h -o debug\moc_customerkeyword.cpp
@@ -1276,6 +1317,19 @@ debug/moc_customerkeyworditem.cpp: ../../customerkeyworditem.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qinputmethod.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qlocale.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMessageBox \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
 		../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMainWindow \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmainwindow.h \
@@ -1289,6 +1343,23 @@ debug/moc_customerkeyworditem.cpp: ../../customerkeyworditem.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
+		../../textfont.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QTextCursor \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QFileInfo \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qtimezone.h \
+		../../palette.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QColor \
 		debug/moc_predefs.h \
 		../../../../Qt0701/6.9.1/mingw_64/bin/moc.exe
 	D:\Qt0701\6.9.1\mingw_64\bin\moc.exe $(DEFINES) --include D:/QT_CODE/HighLightEditor/build/Desktop_Qt_6_9_1_MinGW_64_bit-Release/debug/moc_predefs.h -ID:/Qt0701/6.9.1/mingw_64/mkspecs/win32-g++ -ID:/QT_CODE/HighLightEditor -ID:/Qt0701/6.9.1/mingw_64/include -ID:/Qt0701/6.9.1/mingw_64/include/QtWidgets -ID:/Qt0701/6.9.1/mingw_64/include/QtGui -ID:/Qt0701/6.9.1/mingw_64/include/QtConcurrent -ID:/Qt0701/6.9.1/mingw_64/include/QtCore -I. -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -ID:/Qt0701/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -ID:/Qt0701/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\customerkeyworditem.h -o debug\moc_customerkeyworditem.cpp
@@ -2985,6 +3056,9 @@ debug/moc_multitexteditwindow.cpp: ../../multitexteditwindow.h \
 		../../productinfowidget.h \
 		../../customerkeyword.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../colorwindow.h \
 		debug/moc_predefs.h \
 		../../../../Qt0701/6.9.1/mingw_64/bin/moc.exe
@@ -3735,6 +3809,9 @@ debug/moc_option.cpp: ../../option.h \
 		../../productinfowidget.h \
 		../../customerkeyword.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../colorwindow.h \
 		debug/moc_predefs.h \
 		../../../../Qt0701/6.9.1/mingw_64/bin/moc.exe
@@ -5286,14 +5363,56 @@ debug/colorwindow.o: ../../colorwindow.cpp ../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qlocale.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qguiapplication_platform.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtabwidget.h \
-		ui_colorwindow.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
+		../../MySmallTools.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QString \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QChar \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QCryptographicHash \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcryptographichash.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QSettings \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
+		ui_colorwindow.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLabel \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlabel.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpicture.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLineEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QPushButton \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qpushbutton.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractbutton.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QWidget
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QWidget \
+		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMessageBox \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+		../../textfont.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QTextCursor \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QFileInfo \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qtimezone.h \
+		../../palette.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QColor
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\colorwindow.o ..\..\colorwindow.cpp
 
 debug/copilotwidget.o: ../../copilotwidget.cpp ../../copilotwidget.h \
@@ -5729,6 +5848,19 @@ debug/customerkeyword.o: ../../customerkeyword.cpp ../../customerkeyword.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlayoutitem.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qgridlayout.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMessageBox \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
 		../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMainWindow \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmainwindow.h \
@@ -5742,20 +5874,33 @@ debug/customerkeyword.o: ../../customerkeyword.cpp ../../customerkeyword.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
+		../../textfont.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QTextCursor \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QFileInfo \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qtimezone.h \
+		../../palette.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QColor \
 		ui_customerkeyword.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QIcon \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLabel \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlabel.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpicture.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QHBoxLayout \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QPushButton \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qpushbutton.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractbutton.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QScrollArea \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qscrollarea.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QSpacerItem
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\customerkeyword.o ..\..\customerkeyword.cpp
 
 debug/customerkeyworditem.o: ../../customerkeyworditem.cpp ../../customerkeyworditem.h \
@@ -5956,6 +6101,19 @@ debug/customerkeyworditem.o: ../../customerkeyworditem.cpp ../../customerkeyword
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qinputmethod.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qlocale.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMessageBox \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
 		../../colorwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QMainWindow \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qmainwindow.h \
@@ -5969,10 +6127,27 @@ debug/customerkeyworditem.o: ../../customerkeyworditem.cpp ../../customerkeyword
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qsettings.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QApplication \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qapplication.h \
+		../../textfont.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextEdit \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QTextCursor \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QFileInfo \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/qtimezone.h \
+		../../palette.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QColor \
 		ui_customerkeyworditem.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/QIcon \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QFrame \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qframe.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QHBoxLayout \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qboxlayout.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlayout.h \
@@ -5981,18 +6156,12 @@ debug/customerkeyworditem.o: ../../customerkeyworditem.cpp ../../customerkeyword
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLabel \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlabel.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpicture.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextdocument.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLineEdit \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextcursor.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextformat.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qpen.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtGui/qtextoption.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QPushButton \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qpushbutton.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractbutton.h \
-		../../customerkeyword.h \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QVBoxLayout
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QVBoxLayout \
+		../../customerkeyword.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\customerkeyworditem.o ..\..\customerkeyworditem.cpp
 
 debug/customtextedit.o: ../../customtextedit.cpp ../../customtextedit.h \
@@ -8166,6 +8335,9 @@ debug/multitexteditwindow.o: ../../multitexteditwindow.cpp ../../multitexteditwi
 		../../productinfowidget.h \
 		../../customerkeyword.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../colorwindow.h \
 		ui_multitexteditwindow.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
@@ -8597,6 +8769,9 @@ debug/myfiletools.o: ../../myfiletools.cpp ../../myfiletools.h \
 		../../productinfowidget.h \
 		../../customerkeyword.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../colorwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\myfiletools.o ..\..\myfiletools.cpp
 
@@ -9635,6 +9810,9 @@ debug/option.o: ../../option.cpp ../../option.h \
 		../../productinfowidget.h \
 		../../customerkeyword.h \
 		../../customerkeyworditem.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QInputDialog \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../colorwindow.h \
 		ui_option.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtCore/QVariant \
@@ -9655,7 +9833,6 @@ debug/option.o: ../../option.cpp ../../option.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qtabbar.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qrubberband.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QLineEdit \
-		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qlineedit.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/QPushButton \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qpushbutton.h \
 		../../../../../../Qt0701/6.9.1/mingw_64/include/QtWidgets/qabstractbutton.h \

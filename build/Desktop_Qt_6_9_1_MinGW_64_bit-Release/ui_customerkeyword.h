@@ -12,9 +12,11 @@
 #include <QtCore/QVariant>
 #include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
-#include <QtWidgets/QLabel>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QScrollArea>
+#include <QtWidgets/QSpacerItem>
+#include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
 QT_BEGIN_NAMESPACE
@@ -22,51 +24,72 @@ QT_BEGIN_NAMESPACE
 class Ui_customerkeyword
 {
 public:
-    QLabel *lb_keyword;
-    QLabel *lb_keyword_2;
-    QLabel *lb_keyword_3;
-    QLabel *lb_keyword_4;
+    QWidget *verticalLayoutWidget;
+    QVBoxLayout *verticalLayout;
+    QHBoxLayout *horizontalLayout;
+    QPushButton *btn_add;
+    QSpacerItem *horizontalSpacer;
     QScrollArea *scrollArea;
     QWidget *scrollAreaWidgetContents;
-    QPushButton *btn_add;
+    QHBoxLayout *horizontalLayout_2;
+    QSpacerItem *horizontalSpacer_2;
+    QPushButton *btn_reloadhighlightrule;
 
     void setupUi(QWidget *customerkeyword)
     {
         if (customerkeyword->objectName().isEmpty())
             customerkeyword->setObjectName("customerkeyword");
-        customerkeyword->resize(615, 494);
-        lb_keyword = new QLabel(customerkeyword);
-        lb_keyword->setObjectName("lb_keyword");
-        lb_keyword->setGeometry(QRect(70, 10, 61, 41));
-        QFont font;
-        font.setPointSize(14);
-        lb_keyword->setFont(font);
-        lb_keyword_2 = new QLabel(customerkeyword);
-        lb_keyword_2->setObjectName("lb_keyword_2");
-        lb_keyword_2->setGeometry(QRect(260, 10, 61, 41));
-        lb_keyword_2->setFont(font);
-        lb_keyword_3 = new QLabel(customerkeyword);
-        lb_keyword_3->setObjectName("lb_keyword_3");
-        lb_keyword_3->setGeometry(QRect(440, 10, 51, 41));
-        lb_keyword_3->setFont(font);
-        lb_keyword_4 = new QLabel(customerkeyword);
-        lb_keyword_4->setObjectName("lb_keyword_4");
-        lb_keyword_4->setGeometry(QRect(510, 10, 61, 41));
-        lb_keyword_4->setFont(font);
-        scrollArea = new QScrollArea(customerkeyword);
-        scrollArea->setObjectName("scrollArea");
-        scrollArea->setGeometry(QRect(10, 100, 601, 381));
-        scrollArea->setWidgetResizable(true);
-        scrollAreaWidgetContents = new QWidget();
-        scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 599, 379));
-        scrollArea->setWidget(scrollAreaWidgetContents);
-        btn_add = new QPushButton(customerkeyword);
+        customerkeyword->resize(615, 499);
+        verticalLayoutWidget = new QWidget(customerkeyword);
+        verticalLayoutWidget->setObjectName("verticalLayoutWidget");
+        verticalLayoutWidget->setGeometry(QRect(10, 0, 601, 491));
+        verticalLayout = new QVBoxLayout(verticalLayoutWidget);
+        verticalLayout->setObjectName("verticalLayout");
+        verticalLayout->setContentsMargins(0, 0, 0, 0);
+        horizontalLayout = new QHBoxLayout();
+        horizontalLayout->setObjectName("horizontalLayout");
+        btn_add = new QPushButton(verticalLayoutWidget);
         btn_add->setObjectName("btn_add");
-        btn_add->setGeometry(QRect(10, 70, 61, 23));
         QIcon icon;
         icon.addFile(QString::fromUtf8(":/assets/addicon.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         btn_add->setIcon(icon);
+
+        horizontalLayout->addWidget(btn_add);
+
+        horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout->addItem(horizontalSpacer);
+
+
+        verticalLayout->addLayout(horizontalLayout);
+
+        scrollArea = new QScrollArea(verticalLayoutWidget);
+        scrollArea->setObjectName("scrollArea");
+        scrollArea->setWidgetResizable(true);
+        scrollAreaWidgetContents = new QWidget();
+        scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
+        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 597, 423));
+        scrollArea->setWidget(scrollAreaWidgetContents);
+
+        verticalLayout->addWidget(scrollArea);
+
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        horizontalSpacer_2 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_2->addItem(horizontalSpacer_2);
+
+        btn_reloadhighlightrule = new QPushButton(verticalLayoutWidget);
+        btn_reloadhighlightrule->setObjectName("btn_reloadhighlightrule");
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/assets/reloadhighlightruleicon.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        btn_reloadhighlightrule->setIcon(icon1);
+
+        horizontalLayout_2->addWidget(btn_reloadhighlightrule);
+
+
+        verticalLayout->addLayout(horizontalLayout_2);
+
 
         retranslateUi(customerkeyword);
 
@@ -76,11 +99,8 @@ public:
     void retranslateUi(QWidget *customerkeyword)
     {
         customerkeyword->setWindowTitle(QCoreApplication::translate("customerkeyword", "Form", nullptr));
-        lb_keyword->setText(QCoreApplication::translate("customerkeyword", "\345\205\263\351\224\256\345\255\227", nullptr));
-        lb_keyword_2->setText(QCoreApplication::translate("customerkeyword", "\347\273\204\345\220\210", nullptr));
-        lb_keyword_3->setText(QCoreApplication::translate("customerkeyword", "\351\242\234\350\211\2621", nullptr));
-        lb_keyword_4->setText(QCoreApplication::translate("customerkeyword", "\351\242\234\350\211\2622", nullptr));
         btn_add->setText(QCoreApplication::translate("customerkeyword", "\346\267\273\345\212\240", nullptr));
+        btn_reloadhighlightrule->setText(QCoreApplication::translate("customerkeyword", "\351\207\215\346\226\260\345\212\240\350\275\275\351\253\230\344\272\256\350\247\204\345\210\231", nullptr));
     } // retranslateUi
 
 };

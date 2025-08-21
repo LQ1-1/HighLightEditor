@@ -2,8 +2,9 @@
 
 MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlighter(parent)
 {
-    addStringTextFormat();
     addNumberTextFormat();
+    addCustomerKeywordTextFormat();
+    addStringTextFormat();
     addKeywordTextFormat();
     addQuickMoveTextFormat();
     addLineMoveTextFormat();
@@ -24,8 +25,10 @@ void MyQSyntaxHighlighter::TextFormatChange()
     {
         HR.pop_back();
     }
-    addStringTextFormat();
+
     addNumberTextFormat();
+    addCustomerKeywordTextFormat();
+    addStringTextFormat();
     addKeywordTextFormat();
     addQuickMoveTextFormat();
     addLineMoveTextFormat();
@@ -402,6 +405,94 @@ void MyQSyntaxHighlighter::addMTextFormat()
 
     HR.push_back(r1);
 }
+
+//用户自定义的关键字
+void MyQSyntaxHighlighter::addCustomerKeywordTextFormat()
+{
+    QString appPath=QCoreApplication::applicationDirPath();
+    QString iniName="customkeywordsettings.ini";
+    QString FulliniFileName=appPath+"/"+iniName;
+
+    QList<CustomKeywordObject>existsitem=CustomKeywordSettingsRead(FulliniFileName);
+    for(int i=0;i<existsitem.size();i++)
+    {
+        QColor color1(existsitem[i].R1,existsitem[i].G1,existsitem[i].B1);
+        QColor color2(existsitem[i].R2,existsitem[i].G2,existsitem[i].B2);
+        QString KEY=existsitem[i].Keyword;
+        QString PAR=existsitem[i].Partner;
+        QString REG=existsitem[i].RegExp;
+
+        QTextCharFormat f1;
+        HighlightRule r1;
+
+        QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+        newFont.setBold(SOUL->mBold);
+        newFont.setItalic(SOUL->mLean);
+        newFont.setUnderline(SOUL->mUnderline);
+        newFont.setStrikeOut(SOUL->mEliminateline);
+
+        f1.setFont(newFont);
+        f1.setForeground(color1);
+        r1.format=f1;
+
+        if(REG.size()!=0)//有自定义的正则表达式就用自定义的正则表达式
+        {
+            r1.pattern=QRegularExpression(REG);
+            HR.push_back(r1);
+            continue;
+        }
+        else
+        {
+            if(PAR.size()!=0)//有partner
+            {
+                QTextCharFormat f2;
+                HighlightRule r2;
+
+                QFont newFont2(SOUL->mFontFamily,SOUL->mFontSize);
+                newFont2.setBold(SOUL->mBold);
+                newFont2.setItalic(SOUL->mLean);
+                newFont2.setStrikeOut(SOUL->mEliminateline);
+
+                f2.setFont(newFont2);
+                f2.setForeground(color2);
+                r2.format=f2;
+
+                // r1.pattern=QRegularExpression("\\b"+KEY+"\\s(?="+PAR+"\\b");
+                // r2.pattern=QRegularExpression("(?<=\\b"+KEY+"\\s)"+PAR+"\\b");
+
+                //r1.pattern=QRegularExpression("\\b("+QRegularExpression::escape(KEY)+")(?="+QRegularExpression::escape(PAR)+")\\b");//QT的正则表达式版本与javascript版本不一样,单词边界要求两边都有空格
+                //r2.pattern=QRegularExpression("(?<=\\b"+QRegularExpression::escape(KEY)+")("+QRegularExpression::escape(PAR)+")\\b");
+
+                if(TurnIntoLowerCase(PAR)=="number")//该关键字后面要加数字
+                {
+                    r1.pattern=QRegularExpression("\\b("+KEY+")(?=[+-]?\\d+(\\.\\d+)?)");
+                    r2.pattern=QRegularExpression("(?<=\\b"+KEY+")[+-]?\\d+(\\.\\d+)?");
+                }
+                else
+                {
+                    r1.pattern=QRegularExpression("\\b("+QRegularExpression::escape(KEY)+"\\s)(?="+QRegularExpression::escape(PAR)+")\\b");//QT的正则表达式版本与javascript版本不一样,单词边界要求两边都有空格
+                    r2.pattern=QRegularExpression("(?<=\\b"+QRegularExpression::escape(KEY)+"\\s)("+QRegularExpression::escape(PAR)+")\\b");
+                }
+
+                qDebug()<<"here r2"<<" "<<PAR<<""<<color2;
+                HR.push_back(r2);
+                HR.push_back(r1);
+                continue;
+            }
+            else//无partner
+            {
+                qDebug()<<"here r1_1"<<" "<<KEY<<" "<<color1;
+                // r1.pattern=QRegularExpression("\\b"+KEY+"\\s");
+                r1.pattern=QRegularExpression("\\b"+KEY+"\\b");
+                HR.push_back(r1);
+                continue;
+            }
+        }
+
+        // qDebug()<<"here r1_2"<<" "<<KEY<<" "<<color1;
+        // HR.push_back(r1);
+    }
+} 
 
 void MyQSyntaxHighlighter::G0LineFormat(const QString &text)
 {

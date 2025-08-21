@@ -163,3 +163,98 @@ void CustomKeywordSettingsIn(const QString &FulliniFileName, const QString &Grou
     settings->endGroup();
     delete settings;
 }
+
+QList<CustomKeywordObject> CustomKeywordSettingsRead(const QString &FulliniFileName)
+{
+    QList<CustomKeywordObject>res;
+
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    QStringList allgroups=settings->childGroups();
+    for(int i=0;i<allgroups.size();i++)
+    {
+        CustomKeywordObject item;
+
+        settings->beginGroup(allgroups[i]);
+
+        // qDebug()<<allgroups[i];
+
+        QStringList allkeys=settings->childKeys();
+
+        // qDebug()<<allkeys.size();
+        for(int j=0;j<allkeys.size();j++)
+        {
+            // qDebug()<<allkeys[j];
+            if(allkeys[j]=="Keyword")
+            {
+                item.Keyword=settings->value(allkeys[j]).toString();
+                continue;
+            }
+            else if(allkeys[j]=="Partner")
+            {
+                item.Partner=settings->value(allkeys[j]).toString();
+                continue;
+            }
+            else if(allkeys[j]=="R1")
+            {
+                item.R1=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="G1")
+            {
+                item.G1=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="B1")
+            {
+                item.B1=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="R2")
+            {
+                item.R2=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="G2")
+            {
+                item.G2=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="B2")
+            {
+                item.B2=settings->value(allkeys[j]).toInt();
+                continue;
+            }
+            else if(allkeys[j]=="RegExp")
+            {
+                item.RegExp=settings->value(allkeys[j]).toString();
+                continue;
+            }
+        }
+        // qDebug()<<item.Keyword<<" "<<item.Partner;
+        res.append(item);
+        settings->endGroup();
+    }
+
+    delete settings;
+    return res;
+}
+
+void SettingsRemoveGroup(const QString &FulliniFileName, const QString &Group)
+{
+    QSettings *settings=new QSettings(FulliniFileName,QSettings::IniFormat);
+    settings->remove(Group);
+}
+
+QString TurnIntoLowerCase(const QString &str)
+{
+    std::string copy=str.toStdString();
+    for(int i=0;i<copy.size();i++)
+    {
+        if(copy[i]>='A'&&copy[i]<='Z')
+        {
+            copy[i]+=32;
+        }
+    }
+    QString res=QString::fromStdString(copy);
+    return res;
+}

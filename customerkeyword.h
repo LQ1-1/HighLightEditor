@@ -4,6 +4,12 @@
 #include <QWidget>
 #include<QVBoxLayout>
 #include"customerkeyworditem.h"
+#include"MySmallTools.h"
+#include"textfont.h"
+#include"palette.h"
+
+extern TEXTFONT * SOUL;
+extern TEXTFONT NEW_FONT;
 
 namespace Ui {
 class customerkeyword;
@@ -24,6 +30,8 @@ public:
 
 private slots:
     void on_btn_add_clicked();
+
+    void on_btn_reloadhighlightrule_clicked();
 
 private:
     Ui::customerkeyword *ui;
