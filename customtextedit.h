@@ -34,39 +34,46 @@ public:
     QRegularExpression reg2;
     QRegularExpressionMatch match3;
 
-    QRegularExpression reg3;
+    QRegularExpression reg3;//匹配G2或者G3
     QRegularExpressionMatch match4;
 
     //X的Reg和Y的Reg和Z的Reg分开写分开捕获
+    //G2G3所在的行的参数信息
+    QRegularExpression regGX;
+    QRegularExpressionMatch matchGX;
 
-    QRegularExpression regx;
-    QRegularExpressionMatch matchx;
+    QRegularExpression regGY;
+    QRegularExpressionMatch matchGY;
 
-    QRegularExpression regy;
-    QRegularExpressionMatch matchy;
+    QRegularExpression regGZ;
+    QRegularExpressionMatch matchGZ;
 
-    QRegularExpression regz;
-    QRegularExpressionMatch matchz;
+    QRegularExpression regGR;
+    QRegularExpressionMatch matchGR;
 
-    QRegularExpression regr;
-    QRegularExpressionMatch matchr;
+    QRegularExpression regGI;
+    QRegularExpressionMatch matchGI;
 
-    QRegularExpression regI;//相对X轴的偏移量
-    QRegularExpressionMatch matchI;
+    QRegularExpression regGJ;
+    QRegularExpressionMatch matchGJ;
 
-    QRegularExpression regJ;//相对Y轴的偏移量
-    QRegularExpressionMatch matchJ;
+    QRegularExpression regGK;
+    QRegularExpressionMatch matchGK;
 
-    QRegularExpression regK;//相对Z轴的偏移量
-    QRegularExpressionMatch matchK;
+    //获取旋转前的刀具所在的位置信息
+    QRegularExpression regX;
+    QRegularExpressionMatch matchX;
 
-    double nX=0;
-    double nY=0;
-    double nZ=0;
+    QRegularExpression regY;
+    QRegularExpressionMatch matchY;
+
+    QRegularExpression regZ;
+    QRegularExpressionMatch matchZ;
+
 
     //测试
-    QRegularExpression testregJa;
-    QRegularExpressionMatch testmatchJa;
+    // QRegularExpression testregJa;
+    // QRegularExpressionMatch testmatchJa;
 };
 
 #endif // CUSTOMTEXTEDIT_H

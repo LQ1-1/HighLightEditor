@@ -301,6 +301,47 @@ double MygetRadium(double x1, double y1, double z1, double x2, double y2, double
 {
     double res=(x1-x2)*(x1-x2)+(y1-y2)*(y1-y2)+(z1-z2)*(z1-z2);
     double result=sqrt(res);
-    qDebug()<<"result : "<<result;
     return result;
+}
+
+bool CrossMultiplication(double x1, double y1, double z1, double x2, double y2, double z2, double cx, double cy, double cz)
+{
+    vec v1;
+    v1.vx=x1-cx;
+    v1.vy=y1-cy;
+    v1.vz=z1-cz;
+
+    vec v2;
+    v2.vx=x2-cx;
+    v2.vy=y2-cy;
+    v2.vz=z2-cz;
+
+    vec resv;
+    resv.vx=v1.vy*v2.vz-v1.vz*v2.vy;
+    resv.vy=v1.vz*v2.vx-v1.vx*v2.vz;
+    resv.vz=v1.vx*v2.vy-v1.vy*v2.vx;
+
+    if(resv.vx==0 && resv.vy==0 && resv.vz==0)
+    {
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
+bool RotateCheck(double x1, double y1, double z1, double x2, double y2, double z2, double cx, double cy, double cz)
+{
+    double distance1=MygetRadium(x1,y1,z1,cx,cy,cz);
+    double distance2=MygetRadium(x2,y2,z2,cx,cy,cz);
+
+    if(distance1==distance2)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }

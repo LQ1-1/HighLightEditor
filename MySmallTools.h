@@ -30,6 +30,10 @@ bool RotateCheck(double x1,double y1,double z1,double x2,double y2,double z2,dou
 
 bool RotateCheck(int x1,int y1,int z1,int x2,int y2,int z2,int r);
 
+bool RotateCheck(double x1, double y1, double z1, double x2, double y2, double z2, double cx, double cy, double cz);
+
+bool CrossMultiplication(double x1, double y1, double z1, double x2, double y2, double z2, double cx, double cy, double cz);
+
 QVariant SettingsOut(const QString &FulliniFileName,const QString &Group,const QString &Key);
 
 //[以关键词为组名]组里面有1.关键字(Keyword) 2.Partner 3.颜色R,G,B各种键名一样              如果要加数字Partner里面就是Number,其他类型的话.....有待更新
@@ -53,6 +57,13 @@ struct CustomKeywordObject
     int B2;
 
     QString RegExp;
+};
+
+struct vec
+{
+    double vx;
+    double vy;
+    double vz;
 };
 
 QList<CustomKeywordObject> CustomKeywordSettingsRead(const QString &FulliniFileName);
