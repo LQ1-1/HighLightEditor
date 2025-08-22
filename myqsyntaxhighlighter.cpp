@@ -15,6 +15,8 @@ MyQSyntaxHighlighter::MyQSyntaxHighlighter(QTextDocument *parent):QSyntaxHighlig
     addMTextFormat();
     addRTectFormat();
     NFragmentTextFormat();
+    addRemarkSiemensTextFormat();
+    addRemarkOtherTextFormat();
 
     connect(SOUL,&TEXTFONT::HighLightStyleChange,this,&MyQSyntaxHighlighter::TextFormatChange);
 }
@@ -39,6 +41,8 @@ void MyQSyntaxHighlighter::TextFormatChange()
     addMTextFormat();
     addRTectFormat();
     NFragmentTextFormat();
+    addRemarkSiemensTextFormat();
+    addRemarkOtherTextFormat();
 
     rehighlight();
 }
@@ -457,12 +461,6 @@ void MyQSyntaxHighlighter::addCustomerKeywordTextFormat()
                 f2.setForeground(color2);
                 r2.format=f2;
 
-                // r1.pattern=QRegularExpression("\\b"+KEY+"\\s(?="+PAR+"\\b");
-                // r2.pattern=QRegularExpression("(?<=\\b"+KEY+"\\s)"+PAR+"\\b");
-
-                //r1.pattern=QRegularExpression("\\b("+QRegularExpression::escape(KEY)+")(?="+QRegularExpression::escape(PAR)+")\\b");//QT的正则表达式版本与javascript版本不一样,单词边界要求两边都有空格
-                //r2.pattern=QRegularExpression("(?<=\\b"+QRegularExpression::escape(KEY)+")("+QRegularExpression::escape(PAR)+")\\b");
-
                 if(TurnIntoLowerCase(PAR)=="number")//该关键字后面要加数字
                 {
                     r1.pattern=QRegularExpression("\\b("+KEY+")(?=[+-]?\\d+(\\.\\d+)?)");
@@ -488,11 +486,49 @@ void MyQSyntaxHighlighter::addCustomerKeywordTextFormat()
                 continue;
             }
         }
-
-        // qDebug()<<"here r1_2"<<" "<<KEY<<" "<<color1;
-        // HR.push_back(r1);
     }
-} 
+}
+
+//西门子用;  发那科等其他大多是用()来框住备注的内容
+void MyQSyntaxHighlighter::addRemarkSiemensTextFormat()
+{
+    QString Keyword=";";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+    newFont.setStrikeOut(SOUL->mEliminateline);
+
+    f1.setFont(newFont);
+    f1.setForeground(QColor(231,231,231));
+    r1.format=f1;
+
+    r1.pattern=QRegularExpression(";.*");
+    HR.push_back(r1);
+}
+
+void MyQSyntaxHighlighter::addRemarkOtherTextFormat()
+{
+    QString Keyword="( )";
+    QTextCharFormat f1;
+    HighlightRule r1;
+
+    QFont newFont(SOUL->mFontFamily,SOUL->mFontSize);
+    newFont.setBold(SOUL->mBold);
+    newFont.setItalic(SOUL->mLean);
+    newFont.setUnderline(SOUL->mUnderline);
+    newFont.setStrikeOut(SOUL->mEliminateline);
+
+    f1.setFont(newFont);
+    f1.setForeground(QColor(231,231,231));
+    r1.format=f1;
+
+    r1.pattern=QRegularExpression("\\(.*\\)");
+    HR.push_back(r1);
+}
 
 void MyQSyntaxHighlighter::G0LineFormat(const QString &text)
 {
@@ -511,7 +547,10 @@ void MyQSyntaxHighlighter::G0LineFormat(const QString &text)
 
     r1.format=f1;
     r1.pattern=QRegularExpression("\\b"+Keyword+"\\b");
-    if(r1.pattern.match(text).hasMatch())
+
+    QRegularExpression remarkSiemens(";.*");
+    QRegularExpression remarkOther("\\(.*\\)");
+    if(r1.pattern.match(text).hasMatch() && !remarkSiemens.match(text).hasMatch() && !remarkOther.match(text).hasMatch())
     {
         this->setFormat(0,text.length(),f1);
     }

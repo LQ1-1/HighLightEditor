@@ -56,6 +56,10 @@ public:
 
     void addCustomerKeywordTextFormat();
 
+    void addRemarkSiemensTextFormat();
+
+    void addRemarkOtherTextFormat();
+
     void G0LineFormat(const QString &text);
 
     void NFragmentTextFormat();

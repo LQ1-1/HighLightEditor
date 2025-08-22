@@ -258,3 +258,49 @@ QString TurnIntoLowerCase(const QString &str)
     QString res=QString::fromStdString(copy);
     return res;
 }
+
+void RegExpGrammerCheck(QString &str)
+{
+    std::string copy=str.toStdString();
+    char backslash=92;//反斜杠的ASCII码
+    int count=0;
+    for(int i=0;i<copy.size();i++)
+    {
+        if(copy[i]==backslash)
+        {
+            count++;
+            continue;
+        }
+
+        else if(copy[i]!=backslash)
+        {
+            if(i==0)
+            {
+                continue;
+            }
+            else
+            {
+                if(copy[i-1]==backslash && count<2)
+                {
+                    copy.insert(i,1,backslash);
+                    count++;
+                    continue;
+                }
+                else if(copy[i-1]==backslash && count==2)
+                {
+                    count=0;
+                    continue;
+                }
+            }
+        }
+    }
+    str=QString::fromStdString(copy);
+}
+
+double MygetRadium(double x1, double y1, double z1, double x2, double y2, double z2)
+{
+    double res=(x1-x2)*(x1-x2)+(y1-y2)*(y1-y2)+(z1-z2)*(z1-z2);
+    double result=sqrt(res);
+    qDebug()<<"result : "<<result;
+    return result;
+}

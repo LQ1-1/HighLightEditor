@@ -200,15 +200,15 @@ void customerkeyworditem::on_btn_color2_clicked()
 void customerkeyworditem::on_btn_regexp_clicked()
 {
     bool confirm;
-    QString regexp_s = QInputDialog::getText(this,"请输入正则表达式","(使用自定义正则表达式仍然需要输入关键字作为组名)\n请输入正则表达式\n请仔细检查正则表达式的语法",QLineEdit::Normal,this->RegExp,&confirm);
+    QString regexp_s = QInputDialog::getText(this,"请输入正则表达式","(使用自定义正则表达式仍然需要输入关键字作为组名,\n请选择颜色1来作为给当前表达式的关键字的颜色)\n请输入正则表达式\n请仔细检查正则表达式的语法",QLineEdit::Normal,this->RegExp,&confirm);
     if(regexp_s.size()==0 || confirm==false)
     {
         return ;
     }
     else
     {
-        //对用户输入的正则表达式进行检查，单\要变成\\
-
+        //对用户输入的正则表达式进行检查，单反斜杠要变成双反斜杠
+        RegExpGrammerCheck(regexp_s);
         this->RegExp=regexp_s;
     }
 }

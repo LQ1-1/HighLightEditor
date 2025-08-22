@@ -530,7 +530,15 @@ void HighLightEditor::openProject()
             QString str="";
             mtew->setContent(str);
             MyFileTools LargeFileTool(newSourceFiles[i]);
-            LargeFileLoader(mtew , LargeFileTool);
+
+            if(temp.suffix()=="txt" || temp.suffix()=="NC")
+            {
+                LargeFileLoader_Utf8(mtew , LargeFileTool);
+            }
+            else if(temp.suffix()=="H" || temp.suffix()=="MPF")
+            {
+                LargeFileLoader_System(mtew , LargeFileTool);
+            }
             //-------------------------------测试MyFileTools-------------------------------//
 
             this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来
@@ -1063,7 +1071,16 @@ void HighLightEditor::openFile()
         QString str="";
         mtew->setContent(str);
         MyFileTools LargeFileTool(newSourceFiles[i]);
-        LargeFileLoader(mtew , LargeFileTool);
+
+        if(temp.suffix()=="txt" || temp.suffix()=="NC")
+        {
+            LargeFileLoader_Utf8(mtew , LargeFileTool);
+        }
+        else if(temp.suffix()=="H" || temp.suffix()=="MPF")
+        {
+            LargeFileLoader_System(mtew , LargeFileTool);
+        }
+
         //-------------------------------测试MyFileTools-------------------------------//
 
         this->FileExists[temp.fileName()]=true;//表面该文件已经被加入了进来

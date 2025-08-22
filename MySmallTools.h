@@ -13,6 +13,7 @@ QString PassWordHash_SHA256(const QString &str);
 QString TurnIntoLowerCase(const QString &str);
 void DateChecker(QString &str);
 void MyStringReverse(QString &str);
+void RegExpGrammerCheck(QString &str);
 
 //一般设置信息
 void SettingsIn(const QString &FulliniFileName,const QString &Group,const QString &Key,const QString &Value);
@@ -22,6 +23,8 @@ void SettingsIn(const QString &FulliniFileName,const QString &Group,const QStrin
 void SettingsIn(const QString &FulliniFileName,const QString &Group,const QString &Key,const bool &Value);
 
 void SettingsIn(const QString &FulliniFileName,const QString &Group,const QString &Key,const std::string &Value);
+
+double MygetRadium(double x1,double y1,double z1,double x2,double y2,double z2);
 
 bool RotateCheck(double x1,double y1,double z1,double x2,double y2,double z2,double r);//出现R2或者R3的时候再往上用最朴素的方法找得了，正则表达式太麻烦了，如果到不了直接警告
 
