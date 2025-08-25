@@ -35,6 +35,7 @@ public:
         if (normal1widget->objectName().isEmpty())
             normal1widget->setObjectName("normal1widget");
         normal1widget->resize(615, 501);
+        normal1widget->setMouseTracking(true);
         lb_colortheme = new QLabel(normal1widget);
         lb_colortheme->setObjectName("lb_colortheme");
         lb_colortheme->setGeometry(QRect(20, 20, 71, 21));
@@ -54,7 +55,8 @@ public:
         chb_canceltoolbar = new QCheckBox(normal1widget);
         chb_canceltoolbar->setObjectName("chb_canceltoolbar");
         chb_canceltoolbar->setGeometry(QRect(20, 110, 91, 19));
-        chb_canceltoolbar->setChecked(true);
+        chb_canceltoolbar->setMouseTracking(true);
+        chb_canceltoolbar->setChecked(false);
         btn_apply = new QPushButton(normal1widget);
         btn_apply->setObjectName("btn_apply");
         btn_apply->setGeometry(QRect(530, 460, 71, 31));

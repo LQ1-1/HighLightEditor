@@ -7,6 +7,7 @@
 *****************************************************************************/
 
 #include "../../../normal2widget.h"
+#include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -46,8 +47,10 @@ template <> constexpr inline auto normal2widget::qt_create_metaobjectdata<qt_met
         "arg1",
         "on_chb_autocompletefiletype_checkStateChanged",
         "Qt::CheckState",
-        "on_checkBox_checkStateChanged",
-        "on_checkBox_2_checkStateChanged"
+        "on_chb_autoaddlinemark_checkStateChanged",
+        "on_chb_rotatechecker_checkStateChanged",
+        "le_defaultTextChange",
+        "on_chb_autoaddprecision_checkStateChanged"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -63,12 +66,18 @@ template <> constexpr inline auto normal2widget::qt_create_metaobjectdata<qt_met
         QtMocHelpers::SlotData<void(const Qt::CheckState &)>(6, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { 0x80000000 | 7, 5 },
         }}),
-        // Slot 'on_checkBox_checkStateChanged'
+        // Slot 'on_chb_autoaddlinemark_checkStateChanged'
         QtMocHelpers::SlotData<void(const Qt::CheckState &)>(8, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { 0x80000000 | 7, 5 },
         }}),
-        // Slot 'on_checkBox_2_checkStateChanged'
+        // Slot 'on_chb_rotatechecker_checkStateChanged'
         QtMocHelpers::SlotData<void(const Qt::CheckState &)>(9, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 7, 5 },
+        }}),
+        // Slot 'le_defaultTextChange'
+        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_chb_autoaddprecision_checkStateChanged'
+        QtMocHelpers::SlotData<void(const Qt::CheckState &)>(11, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { 0x80000000 | 7, 5 },
         }}),
     };
@@ -98,8 +107,10 @@ void normal2widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _i
         case 1: _t->on_btn_apply_clicked(); break;
         case 2: _t->on_comboBox_filetype_currentTextChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         case 3: _t->on_chb_autocompletefiletype_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
-        case 4: _t->on_checkBox_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
-        case 5: _t->on_checkBox_2_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 4: _t->on_chb_autoaddlinemark_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 5: _t->on_chb_rotatechecker_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
+        case 6: _t->le_defaultTextChange(); break;
+        case 7: _t->on_chb_autoaddprecision_checkStateChanged((*reinterpret_cast< std::add_pointer_t<Qt::CheckState>>(_a[1]))); break;
         default: ;
         }
     }
@@ -124,14 +135,14 @@ int normal2widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 6)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 6;
+        _id -= 8;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 6)
+        if (_id < 8)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 6;
+        _id -= 8;
     }
     return _id;
 }

@@ -17,6 +17,8 @@ SOURCES += \
     customerkeyword.cpp \
     customerkeyworditem.cpp \
     customtextedit.cpp \
+    filecomparewindow.cpp \
+    filediff.cpp \
     fontexample.cpp \
     fontfamilywidget.cpp \
     keywordexample.cpp \
@@ -41,6 +43,8 @@ HEADERS += \
     customerkeyword.h \
     customerkeyworditem.h \
     customtextedit.h \
+    filecomparewindow.h \
+    filediff.h \
     fontexample.h \
     fontfamilywidget.h \
     highlighteditor.h \
@@ -62,6 +66,7 @@ FORMS += \
     copilotwidget.ui \
     customerkeyword.ui \
     customerkeyworditem.ui \
+    filecomparewindow.ui \
     fontexample.ui \
     fontfamilywidget.ui \
     highlighteditor.ui \

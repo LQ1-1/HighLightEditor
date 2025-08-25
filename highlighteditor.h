@@ -4,12 +4,15 @@
 #include <QMainWindow>
 #include<QClipboard>
 #include<QPalette>
+#include<QPushButton>
 #include<QFileDialog>
 #include<QFile>
 #include<QMessageBox>
 #include<QStandardItemModel>
+#include<QCloseEvent>
 #include<QInputDialog>
 #include<QSplitter>
+#include"filecomparewindow.h"
 #include"textfont.h"
 #include"palette.h"
 #include"myqsyntaxhighlighter.h"
@@ -31,7 +34,10 @@ class HighLightEditor : public QMainWindow
 {
     Q_OBJECT
 
-
+public:
+    bool EMPTY=true;
+    bool User_Save=false;
+    void closeEvent(QCloseEvent * event)override;
 public:
     void BackgroudColorChange();
 
@@ -58,6 +64,7 @@ public:
     void replace();
 
     //工具
+    void filecompareact();
     void optionact();
 
 public:

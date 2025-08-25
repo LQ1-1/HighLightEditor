@@ -13,8 +13,8 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QTextBrowser>
-#include <QtWidgets/QTextEdit>
 #include <QtWidgets/QWidget>
+#include "customtextedit.h"
 
 QT_BEGIN_NAMESPACE
 
@@ -24,7 +24,7 @@ public:
     QWidget *horizontalLayoutWidget;
     QHBoxLayout *horizontalLayout;
     QTextBrowser *textBrowser;
-    QTextEdit *textEdit;
+    customTextEdit *textEdit;
 
     void setupUi(QWidget *multitexteditwindow)
     {
@@ -42,7 +42,7 @@ public:
 
         horizontalLayout->addWidget(textBrowser);
 
-        textEdit = new QTextEdit(horizontalLayoutWidget);
+        textEdit = new customTextEdit(horizontalLayoutWidget);
         textEdit->setObjectName("textEdit");
 
         horizontalLayout->addWidget(textEdit);

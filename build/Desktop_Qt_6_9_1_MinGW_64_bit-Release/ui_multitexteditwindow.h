@@ -30,7 +30,7 @@ public:
     {
         if (multitexteditwindow->objectName().isEmpty())
             multitexteditwindow->setObjectName("multitexteditwindow");
-        multitexteditwindow->resize(1161, 835);
+        multitexteditwindow->resize(1123, 733);
         horizontalLayoutWidget = new QWidget(multitexteditwindow);
         horizontalLayoutWidget->setObjectName("horizontalLayoutWidget");
         horizontalLayoutWidget->setGeometry(QRect(0, 0, 1031, 631));

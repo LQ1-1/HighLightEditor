@@ -5,6 +5,8 @@ debug/copilotwidget.o
 debug/customerkeyword.o
 debug/customerkeyworditem.o
 debug/customtextedit.o
+debug/filecomparewindow.o
+debug/filediff.o
 debug/fontexample.o
 debug/fontfamilywidget.o
 debug/keywordexample.o
@@ -27,6 +29,7 @@ debug/moc_copilotwidget.o
 debug/moc_customerkeyword.o
 debug/moc_customerkeyworditem.o
 debug/moc_customtextedit.o
+debug/moc_filecomparewindow.o
 debug/moc_fontexample.o
 debug/moc_fontfamilywidget.o
 debug/moc_highlighteditor.o

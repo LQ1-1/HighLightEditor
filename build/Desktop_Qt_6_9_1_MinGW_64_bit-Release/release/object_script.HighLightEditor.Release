@@ -5,6 +5,8 @@ release/copilotwidget.o
 release/customerkeyword.o
 release/customerkeyworditem.o
 release/customtextedit.o
+release/filecomparewindow.o
+release/filediff.o
 release/fontexample.o
 release/fontfamilywidget.o
 release/keywordexample.o
@@ -27,6 +29,7 @@ release/moc_copilotwidget.o
 release/moc_customerkeyword.o
 release/moc_customerkeyworditem.o
 release/moc_customtextedit.o
+release/moc_filecomparewindow.o
 release/moc_fontexample.o
 release/moc_fontfamilywidget.o
 release/moc_highlighteditor.o

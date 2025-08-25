@@ -431,6 +431,7 @@ Makefile: ../../HighLightEditor.pro ../../../../Qt0701/6.9.1/mingw_64/mkspecs/wi
 		../../HighLightEditor.pro \
 		../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Widgets.prl \
 		../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Gui.prl \
+		../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Concurrent.prl \
 		../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Core.prl \
 		../../../../Qt0701/6.9.1/mingw_64/lib/Qt6EntryPoint.prl \
 		../../../../Qt0701/6.9.1/mingw_64/mkspecs/features/build_pass.prf \
@@ -797,6 +798,7 @@ Makefile: ../../HighLightEditor.pro ../../../../Qt0701/6.9.1/mingw_64/mkspecs/wi
 ../../HighLightEditor.pro:
 ../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Widgets.prl:
 ../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Gui.prl:
+../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Concurrent.prl:
 ../../../../Qt0701/6.9.1/mingw_64/lib/Qt6Core.prl:
 ../../../../Qt0701/6.9.1/mingw_64/lib/Qt6EntryPoint.prl:
 ../../../../Qt0701/6.9.1/mingw_64/mkspecs/features/build_pass.prf:

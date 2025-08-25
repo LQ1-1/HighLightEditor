@@ -175,6 +175,13 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     //----------------------------------工具栏目------------------------------------//
 
+    //两文件比对
+    QAction * filecompare=new QAction(QIcon(":assets/compareicon.png"),"对比",toolMenu);
+    connect(filecompare,&QAction::triggered,this,&HighLightEditor::filecompareact);
+    toolMenu->addAction(filecompare);
+    fileToolBar->addAction(filecompare);
+
+    //设置
     QAction * optionact=new QAction(QIcon(":/assets/optionicon.png"),"选项",toolMenu);
     optionact->setShortcut(Qt::Key_O);
     connect(optionact,&QAction::triggered,this,&HighLightEditor::optionact);
@@ -236,6 +243,7 @@ void HighLightEditor::MenuTextStyleSheet(QColor &TextColor,QColor &BackgroundCol
 
 void HighLightEditor::createnewProject()
 {
+    this->EMPTY=false;
     if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
     {
         //让用户自己选择一个路径
@@ -400,6 +408,7 @@ void HighLightEditor::createnewProject()
 //添加多个multitexteditwindow来显示不同文件的内容，在右侧的tree view显示文件名，当点击的时候需要跳转到相应文件页面
 void HighLightEditor::openProject()
 {
+    this->EMPTY=false;
     if(SOUL->mDefaultFilePath.size()==0)//针对第一个创建的第一个文件
     {
         //让用户自己选择一个路径
@@ -554,6 +563,7 @@ void HighLightEditor::openProject()
 
 void HighLightEditor::saveProject()
 {
+    this->User_Save=true;
     for(int i=0;i<SOUL->mAllFiles.size();i++)
     {
         //覆盖掉原来的内容
@@ -584,6 +594,7 @@ void HighLightEditor::saveProject()
 
 void HighLightEditor::saveProjectas()
 {
+    this->User_Save=true;
     //让用户自己选择一个路径
     QString dirpath=QFileDialog::getExistingDirectory(this,"select a file path");
     // qDebug()<<dirpath;
@@ -728,11 +739,48 @@ void HighLightEditor::replace()
     currentmultitexteditwindow->replace();
 }
 
+void HighLightEditor::filecompareact()
+{
+    filecomparewindow * filecomparewindow_s=new filecomparewindow(this);
+    filecomparewindow_s->setWindowModality(Qt::ApplicationModal);
+    filecomparewindow_s->show();
+}
+
 void HighLightEditor::optionact()
 {
     option * optionwindow_s=new option(this);
     optionwindow_s->setWindowModality(Qt::ApplicationModal);
     optionwindow_s->show();
+}
+
+void HighLightEditor::closeEvent(QCloseEvent *event)
+{
+    if(this->EMPTY==true)
+    {
+        deleteLater();
+    }
+    if(this->User_Save==false)
+    {
+        QMessageBox NOTE(QMessageBox::Question,"NOTE","文件尚未保存");
+        QPushButton *savebtn=NOTE.addButton("保存",QMessageBox::ActionRole);
+        QPushButton *saveasbtn=NOTE.addButton("另存为",QMessageBox::ActionRole);
+        QPushButton *cancelbtn=NOTE.addButton("取消",QMessageBox::RejectRole);
+
+        QAbstractButton *abbtn=qobject_cast<QPushButton*>(NOTE.clickedButton());
+        if(abbtn==savebtn)
+        {
+            saveFile();
+        }
+        else if(abbtn==saveasbtn)
+        {
+            saveFileas();
+        }
+        else if(abbtn==cancelbtn)
+        {
+            deleteLater();
+        }
+    }
+    deleteLater();
 }
 
 void HighLightEditor::BackgroudColorChange()
@@ -922,6 +970,7 @@ void HighLightEditor::MysetEncoding(QTextStream &loadin,const QString &suffix)
 
 void HighLightEditor::createFile()
 {
+    this->EMPTY=false;
     bool confirm;
     QString fName = QInputDialog::getText(this,"请输入文件名称","请输入文件名称",QLineEdit::Normal,"NewFile",&confirm);
     if(fName.size()==0 || confirm==false)
@@ -1003,6 +1052,7 @@ void HighLightEditor::createFile()
 
 void HighLightEditor::openFile()
 {
+    this->EMPTY=false;
     QStringList newSourceFiles=QFileDialog::getOpenFileNames(this,"select your files");//新增加的文件
     QStringList newFiles;
 
@@ -1094,6 +1144,7 @@ void HighLightEditor::openFile()
 //打开的文件就是原路保存,新建的文件就是在默认路径下面进行保存或者在当前路径下面保存
 void HighLightEditor::saveFile()
 {
+    this->User_Save=true;
     for(int i=0;i<this->allFileNames.size();i++)
     {
         if(filename_filepath[allFileNames[i]].size()==0)
@@ -1185,6 +1236,7 @@ void HighLightEditor::saveFile()
 
 void HighLightEditor::saveFileas()
 {
+    this->User_Save=true;
     QString newLoc=QFileDialog::getExistingDirectory(this,"select a file path");
     if(newLoc.size()==0)
     {

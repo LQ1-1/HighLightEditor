@@ -24,5 +24,7 @@
         <file>assets/personalityicon.png</file>
         <file>assets/color2icon.png</file>
         <file>assets/reloadhighlightruleicon.png</file>
+        <file>assets/compareicon.png</file>
+        <file>assets/exchangeicon.png</file>
     </qresource>
 </RCC>
