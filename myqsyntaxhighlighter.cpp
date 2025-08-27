@@ -503,7 +503,19 @@ void MyQSyntaxHighlighter::addRemarkSiemensTextFormat()
     newFont.setStrikeOut(SOUL->mEliminateline);
 
     f1.setFont(newFont);
-    f1.setForeground(QColor(231,231,231));
+    QString systemType=QSysInfo::productType();
+    if(systemType=="windows")
+    {
+        f1.setForeground(QColor(231,231,231));//在windows里面看的清楚但是在macOS里面看不清楚
+    }
+    else if(systemType=="macos")
+    {
+        f1.setForeground(QColor(31,31,31));
+    }
+    else
+    {
+        f1.setForeground(QColor(189, 233, 205));
+    }
     r1.format=f1;
 
     r1.pattern=QRegularExpression(";.*");
@@ -523,7 +535,19 @@ void MyQSyntaxHighlighter::addRemarkOtherTextFormat()
     newFont.setStrikeOut(SOUL->mEliminateline);
 
     f1.setFont(newFont);
-    f1.setForeground(QColor(231,231,231));
+    QString systemType=QSysInfo::productType();
+    if(systemType=="windows")
+    {
+        f1.setForeground(QColor(231,231,231));//在windows里面看的清楚但是在macOS里面看不清楚
+    }
+    else if(systemType=="macos")
+    {
+        f1.setForeground(QColor(31,31,31));
+    }
+    else
+    {
+        f1.setForeground(QColor(189, 233, 205));
+    }
     r1.format=f1;
 
     r1.pattern=QRegularExpression("\\(.*\\)");

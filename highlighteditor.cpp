@@ -196,7 +196,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
     //layout自适应窗口变化
     ui->horizontalLayout->setContentsMargins(5, 5, 5, 5); // 布局边缘留边距
     ui->horizontalLayout->setSpacing(0); // 部件间间距
-    ui->centralwidget->setLayout(ui->horizontalLayout);
+    ui->centralwidget->setLayout(ui->horizontalLayout);//设置控件位置自适应窗口的大小
 
     //设置splitter
     ui->horizontalLayout->addWidget(this->splitter);
@@ -221,7 +221,7 @@ HighLightEditor::HighLightEditor(QWidget *parent)
 
     this->WidgetIndex=0;//确保widgetindex的初始值为0;
 
-    setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象
+    // setAttribute(Qt::WA_DeleteOnClose,true);//窗口关闭时销毁该对象，!!!!如果是以指针的方式创建的对象话就用这个，如果不是以指针的方式创建的话不能用这个!!!!!!!否则就在析构函数里面内存溢出
 }
 
 HighLightEditor::~HighLightEditor()
@@ -312,6 +312,7 @@ void HighLightEditor::createnewProject()
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
             this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->IndexWidgetMAP[WidgetIndex]=temp.fileName();
             this->WidgetIndexList.append(this->WidgetIndex);
 
             QTextStream loadin(&newFile);
@@ -383,6 +384,7 @@ void HighLightEditor::createnewProject()
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
             this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->IndexWidgetMAP[WidgetIndex]=temp.fileName();
             this->WidgetIndexList.append(this->WidgetIndex);
 
             QTextStream loadin(&ex);
@@ -507,6 +509,7 @@ void HighLightEditor::openProject()
 
             multitexteditwindow * mtew=new multitexteditwindow(this);
             this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+            this->IndexWidgetMAP[WidgetIndex]=temp.fileName();
             this->WidgetIndexList.append(this->WidgetIndex);
             ui->sw->addWidget(mtew);
 
@@ -741,9 +744,17 @@ void HighLightEditor::replace()
 
 void HighLightEditor::filecompareact()
 {
+    if(this->WidgetIndexList.size()<2)
+    {
+        QMessageBox::information(this,"warning","当前少于两个文件，暂时还无法匹配");
+        return ;
+    }
+
     filecomparewindow * filecomparewindow_s=new filecomparewindow(this);
     filecomparewindow_s->setWindowModality(Qt::ApplicationModal);
+    filecomparewindow_s->iniCombo_Box(this->WidgetIndex,this->IndexWidgetMAP);
     filecomparewindow_s->show();
+    filecomparewindow_s->SweepAway();
 }
 
 void HighLightEditor::optionact()
@@ -753,34 +764,97 @@ void HighLightEditor::optionact()
     optionwindow_s->show();
 }
 
+void HighLightEditor::TextRefine(QWidget *Launcher,QString &FileName1, QString &FileName2)
+{
+    QWidget * fwindow=ui->sw->widget(WidgetIndexMAP[FileName1]);
+    multitexteditwindow * fromwindow=qobject_cast<multitexteditwindow*>(fwindow);
+
+    QWidget * twindow=ui->sw->widget(WidgetIndexMAP[FileName2]);
+    multitexteditwindow * towindow=qobject_cast<multitexteditwindow*>(twindow);
+
+    //一行的提取内容，行号，行代码
+    //from
+    QString alltextfrom=fromwindow->returnContent();//提取文本
+    QStringList fromListtext=alltextfrom.split('\n');//按行的形式分开
+
+    QString alllinenumberfrom=fromwindow->returnLineNumberContent();//提取行号信息
+    QStringList fromListnumber=alllinenumberfrom.split('\n');//按行的形式分开
+
+    //to
+    QString alltextto=towindow->returnContent();
+    QStringList toListtext=alltextto.split('\n');
+
+    QString alllinenumberto=towindow->returnLineNumberContent();
+    QStringList toListnumber=alllinenumberto.split('\n');
+
+    std::vector<FileDiffItem>from;
+    std::vector<FileDiffItem>to;
+    for(int i=0;i<fromListtext.size();i++)
+    {
+        FileDiffItem item;
+        item.lineindicator=MyToNum(fromListnumber[i]);
+        item.text=fromListtext[i];
+        from.push_back(item);
+    }
+
+    for(int i=0;i<toListtext.size();i++)
+    {
+        FileDiffItem item;
+        item.lineindicator=MyToNum(toListnumber[i]);
+        item.text=toListtext[i];
+        to.push_back(item);
+    }
+
+    // qDebug()<<"from : ";
+    // for(auto &e:from)
+    // {
+    //     qDebug()<<QString::number(e.lineindicator)<<" "<<e.operate<<" "<<e.text;
+    // }
+    // qDebug()<<"to : ";
+    // for(auto &e:to)
+    // {
+    //     qDebug()<<QString::number(e.lineindicator)<<" "<<e.operate<<" "<<e.text;
+    // }
+
+    FileDiff temperarytool;
+    std::vector<FileDiffItem>AllText=temperarytool.Prepare(from,to);//完成比对之后的文本
+    filecomparewindow * LauncherWindow=qobject_cast<filecomparewindow*>(Launcher);
+    LauncherWindow->CompareResult(AllText);
+}
+
 void HighLightEditor::closeEvent(QCloseEvent *event)
 {
     if(this->EMPTY==true)
     {
-        deleteLater();
+        QApplication::closeAllWindows();
+        return ;
     }
     if(this->User_Save==false)
     {
         QMessageBox NOTE(QMessageBox::Question,"NOTE","文件尚未保存");
         QPushButton *savebtn=NOTE.addButton("保存",QMessageBox::ActionRole);
         QPushButton *saveasbtn=NOTE.addButton("另存为",QMessageBox::ActionRole);
-        QPushButton *cancelbtn=NOTE.addButton("取消",QMessageBox::RejectRole);
+        QPushButton *cancelbtn=NOTE.addButton("不保存",QMessageBox::RejectRole);
+        NOTE.exec();
 
         QAbstractButton *abbtn=qobject_cast<QPushButton*>(NOTE.clickedButton());
         if(abbtn==savebtn)
         {
             saveFile();
+            QApplication::closeAllWindows();
         }
         else if(abbtn==saveasbtn)
         {
             saveFileas();
+            QApplication::closeAllWindows();
         }
         else if(abbtn==cancelbtn)
         {
-            deleteLater();
+            QApplication::closeAllWindows();
+            return ;
         }
     }
-    deleteLater();
+    QApplication::closeAllWindows();
 }
 
 void HighLightEditor::BackgroudColorChange()
@@ -1037,6 +1111,7 @@ void HighLightEditor::createFile()
 
         multitexteditwindow * mtew=new multitexteditwindow(this);
         this->WidgetIndexMAP[fName]=WidgetIndex;
+        this->IndexWidgetMAP[WidgetIndex]=fName;
         this->WidgetIndexList.append(this->WidgetIndex);
 
 
@@ -1091,6 +1166,7 @@ void HighLightEditor::openFile()
 
         multitexteditwindow * mtew=new multitexteditwindow(this);
         this->WidgetIndexMAP[temp.fileName()]=WidgetIndex;
+        this->IndexWidgetMAP[WidgetIndex]=temp.fileName();
         this->WidgetIndexList.append(this->WidgetIndex);
         ui->sw->addWidget(mtew);
 

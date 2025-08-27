@@ -5,6 +5,7 @@
 #include<QRegularExpression>
 #include<QTextCharFormat>
 #include<QSyntaxHighlighter>
+#include<QSysInfo>
 #include"textfont.h"
 #include"palette.h"
 

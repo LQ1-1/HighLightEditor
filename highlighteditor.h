@@ -12,6 +12,7 @@
 #include<QCloseEvent>
 #include<QInputDialog>
 #include<QSplitter>
+#include"filediff.h"
 #include"filecomparewindow.h"
 #include"textfont.h"
 #include"palette.h"
@@ -67,6 +68,8 @@ public:
     void filecompareact();
     void optionact();
 
+    void TextRefine(QWidget *Launcher,QString &FileName1,QString &FileName2);
+
 public:
     QClipboard * clipboard;
 
@@ -112,8 +115,9 @@ public:
 
     //多个文件，在窗口右侧添加tree view来实现文件的切换(项目)
     std::unordered_map<QString,bool>FileExists;
-    std::unordered_map<QString,int>WidgetIndexMAP;
-    QStandardItemModel * mModel=nullptr;
+    std::unordered_map<QString,int>WidgetIndexMAP;//将文件名于窗口索引挂钩
+    std::unordered_map<int,QString>IndexWidgetMAP;//将窗口索引于文件名挂钩
+    QStandardItemModel * mModel=nullptr;//根模型
     int WidgetIndex=0;
     QList<QStandardItem*>MTEWsItem;
     QList<int>WidgetIndexList;

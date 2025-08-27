@@ -42,6 +42,7 @@ public:
     void ContentAppender(const QString &content);
     // void ContentAppenderBuffer();
     QString returnContent();
+    QString returnLineNumberContent();
 
     //编辑
     void withdraw();

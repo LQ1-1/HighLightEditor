@@ -100,14 +100,15 @@ void multitexteditwindow::ContentAppender(const QString &content)
     ui->textEdit->append(content);
 }
 
-// void multitexteditwindow::ContentAppenderBuffer()
-// {
-
-// }
-
 QString multitexteditwindow::returnContent()
 {
     QString text=ui->textEdit->toPlainText();
+    return text;
+}
+
+QString multitexteditwindow::returnLineNumberContent()
+{
+    QString text=ui->textBrowser->toPlainText();
     return text;
 }
 

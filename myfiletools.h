@@ -5,7 +5,7 @@
 #include<QFile>
 #include<QDebug>
 #include<QByteArray>
-#include<QtConcurrent>
+// #include<QtConcurrent>
 #include<QMessageBox>
 #include<future>
 #include<atomic>
